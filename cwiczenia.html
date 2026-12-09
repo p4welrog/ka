@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pl" data-tytul-pl="Ćwiczenia na zajęciach" data-tytul-en="In-class exercises"
+  data-opis-pl="Formularze do ćwiczeń na zajęciach: odpowiedzi trafiają do prowadzącego, anonimowo."
+  data-opis-en="Forms for in-class exercises: answers go to the instructor, anonymously.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ćwiczenia na zajęciach</title>
+<meta name="description" content="Formularze do ćwiczeń na zajęciach: odpowiedzi trafiają do prowadzącego, anonimowo.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .status { margin: 1.4rem 0 0; padding: 0.8rem 1rem; border-radius: 5px; background: var(--tlo2); color: var(--szary); }
+  .status.blad { background: var(--akcent-jasny); color: var(--czerwony); }
+  .zadanie { margin-top: 1.6rem; }
+  .zadanie[hidden] { display: none; }
+  .pole { margin: 0.9rem 0; }
+  .pole label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+  .pole textarea, .pole input[type=text] { width: 100%; font: inherit; font-size: 1rem; padding: 0.55rem 0.65rem; border: 1.5px solid var(--linia); border-radius: 5px; resize: vertical; }
+  .pole textarea:focus, .pole input:focus { outline: 2px solid var(--granat); border-color: var(--granat); }
+  .licz { font-size: 0.78rem; color: var(--szary); text-align: right; }
+  .wybor { display: flex; flex-direction: column; gap: 0.45rem; margin: 0.8rem 0; }
+  .wybor label { display: flex; gap: 0.6rem; align-items: center; padding: 0.6rem 0.8rem; border: 1.5px solid var(--linia); border-radius: 6px; cursor: pointer; background: #fff; }
+  .wybor input { width: 1.15rem; height: 1.15rem; accent-color: var(--granat); }
+  .wybor label:has(input:checked) { border-color: var(--granat); background: var(--granat-jasny); }
+  .grupy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0.8rem 0; }
+  .grupy label { text-align: center; padding: 0.7rem 0.3rem; border: 1.5px solid var(--linia); border-radius: 6px; cursor: pointer; background: #fff; }
+  .grupy label b { display: block; font-size: 1.6rem; color: var(--granat); line-height: 1.1; }
+  .grupy label span { font-size: 0.82rem; color: var(--szary); }
+  .grupy input { position: absolute; opacity: 0; pointer-events: none; }
+  .grupy label:has(input:checked) { border-color: var(--granat); background: var(--granat-jasny); }
+  .grupy label:has(input:focus-visible) { outline: 2px solid var(--granat); }
+  .streszczenie { border: 1px solid var(--linia); border-radius: 6px; padding: 0.9rem 1rem; background: #fff; line-height: 1.75; }
+  .zd { display: inline; font: inherit; text-align: left; background: none; border: 0; padding: 0.1rem 0.15rem; border-radius: 3px; cursor: pointer; color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .zd:hover { background: var(--tlo2); }
+  .zd[aria-pressed="true"] { background: #fbe3a6; text-decoration: underline wavy var(--akcent); text-underline-offset: 4px; }
+  .zd sup { color: var(--szary); font-size: 0.7em; margin-right: 0.15em; }
+  .poprawka { border-left: 3px solid #e0a800; padding-left: 0.8rem; }
+  .poprawka q { display: block; font-size: 0.9rem; color: var(--szary); margin-bottom: 0.3rem; }
+  .wyslij { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin-top: 0.8rem; }
+  .ok { color: var(--zielony); font-weight: 600; }
+  .zle { color: var(--czerwony); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="marka" href="index.html"><span data-l="pl">Kompetencje akademickie · AI</span><span data-l="en">Academic Skills · AI</span></a>
+  <a href="czytanie.html"><span data-l="pl">Jak czytać pracę naukową</span><span data-l="en">How to read a research paper</span></a>
+  <span class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" aria-pressed="true" lang="pl">PL</button>
+    <button type="button" data-jezyk="en" aria-pressed="false" lang="en">EN</button>
+  </span>
+</nav>
+
+<header class="dzial">
+  <div class="wnetrze">
+    <div class="numer">Z2</div>
+    <h1><span data-l="pl">Ćwiczenia na zajęciach</span><span data-l="en">In-class exercises</span></h1>
+    <p data-l="pl">Zadania pojawiają się tutaj, gdy prowadzący je otworzy. Odpowiedzi są anonimowe — nie podajesz imienia ani nazwiska.</p>
+    <p data-l="en">Exercises appear here when the instructor opens them. Answers are anonymous — you do not give your name.</p>
+  </div>
+</header>
+
+<main>
+  <p class="status" id="status" aria-live="polite"><span data-l="pl">Łączenie…</span><span data-l="en">Connecting…</span></p>
+  <div id="zadania"></div>
+  <p class="maly" style="margin-top:2rem"><span data-l="pl">Praca:</span><span data-l="en">Paper:</span> <span id="praca"></span>. <span data-l="pl">Wpisany tekst zapisuje się w tej przeglądarce, więc nie zginie po odświeżeniu strony.</span><span data-l="en">What you type is saved in this browser, so it will not be lost if you reload the page.</span></p>
+</main>
+
+<footer><span data-l="pl">dr inż. Paweł Róg · Uniwersytet SWPS · materiał do zajęć „Jak czytać pracę naukową”</span><span data-l="en">Paweł Róg, PhD Eng. · SWPS University · material for the session "How to read a research paper"</span></footer>
+
+<script src="jezyk.js"></script>
+<script>KA.start();</script>
+<script type="module">
+import { backend, ZADANIA, KOLEJNOSC, PRACA, MAKS, DEMO, D, esc } from "./cwiczenia.js";
+
+const T = (pl, en) => KA.L === "en" ? en : pl;
+const $ = (s, el = document) => el.querySelector(s);
+const status = $("#status"), kont = $("#zadania");
+$("#praca").textContent = PRACA;
+
+function ustawStatus(html, blad = false) { status.innerHTML = html; status.className = "status" + (blad ? " blad" : ""); status.hidden = !html; }
+
+// ───── szkice w localStorage ─────
+const kluczSzkicu = (runda, zad) => `ka-cw:${runda}:${zad}`;
+const czytajSzkic = (r, z) => { try { return JSON.parse(localStorage.getItem(kluczSzkicu(r, z))) || {}; } catch { return {}; } };
+const piszSzkic = (r, z, v) => { try { localStorage.setItem(kluczSzkicu(r, z), JSON.stringify(v)); } catch { /* brak miejsca */ } };
+
+function poleTekstowe(id, etykieta, wartosc, wiersze = 3) {
+  return `<div class="pole"><label for="${id}">${etykieta}</label>
+    <textarea id="${id}" rows="${wiersze}" maxlength="${MAKS}">${esc(wartosc || "")}</textarea><div class="licz"></div></div>`;
+}
+function licznik(el) {
+  const ta = el.querySelectorAll("textarea");
+  ta.forEach((t) => { const f = () => { t.nextElementSibling.textContent = `${t.value.length} / ${MAKS}`; }; t.addEventListener("input", f); f(); });
+}
+
+// ───── budowanie formularzy (raz na rundę, żeby nie gubić kursora) ─────
+let B, uid, stan = null, zbudowanaRunda = null;
+const sekcje = {};
+
+function zbuduj(runda) {
+  kont.innerHTML = ""; zbudowanaRunda = runda;
+  for (const zad of KOLEJNOSC) {
+    const Z = ZADANIA[zad], sz = czytajSzkic(runda, zad);
+    const sec = document.createElement("section"); sec.className = "zadanie panel"; sec.hidden = true; sec.id = "z-" + zad;
+    let html = `<h2 style="margin-top:0">${D(Z.nazwa)}</h2><p>${D(Z.opis)}</p>`;
+    if (zad === "decyzja") {
+      html += `<div class="wybor" role="radiogroup">${Z.opcje.map((o, k) => `<label><input type="radio" name="dec" value="${k}" ${sz.d === k ? "checked" : ""}>${D(o)}</label>`).join("")}</div>`
+        + `<div class="tlo" ${sz.d === 2 ? "" : "hidden"}>${poleTekstowe("dec-p0", D(Z.tloPole), sz.p0, 2)}</div>`;
+    } else if (zad === "grupy") {
+      html += `<div class="grupy" role="radiogroup">${Object.entries(Z.grupy).map(([g, G]) => `<label><input type="radio" name="gr" value="${g}" ${sz.g === g ? "checked" : ""}><b>${g}</b><span>${D(G.temat)}</span></label>`).join("")}</div><div class="pytgr"></div>`;
+    } else if (zad === "bledy") {
+      html += `<div class="streszczenie"><strong>Zech et al. (2018)</strong><br>${Z.zdania.map((z, k) => `<button type="button" class="zd" data-k="${k}" aria-pressed="${(sz.z || []).includes(k)}"><sup>${k + 1}</sup>${D(z)}</button>`).join(" ")}</div>
+        <p class="maly">${D(["Kliknij zdanie, żeby je zaznaczyć jako błędne; kliknij jeszcze raz, żeby odznaczyć.", "Click a sentence to mark it as wrong; click again to unmark it."])}</p><div class="poprawki"></div>`;
+    }
+    html += `<div class="wyslij"><button type="button" class="glowny">${D(["Wyślij", "Submit"])}</button><span class="info" aria-live="polite"></span></div>`;
+    sec.innerHTML = html; kont.appendChild(sec); sekcje[zad] = sec;
+    podlacz(zad, sec, runda, sz);
+  }
+}
+
+function podlacz(zad, sec, runda, sz) {
+  const Z = ZADANIA[zad], info = $(".info", sec);
+  const zbierz = () => {
+    if (zad === "decyzja") {
+      const r = $("input[name=dec]:checked", sec), d = r ? +r.value : null;
+      $(".tlo", sec).hidden = d !== 2;
+      return { d, p0: d === 2 ? $("#dec-p0", sec).value.trim() : "" };
+    }
+    if (zad === "grupy") {
+      const r = $("input[name=gr]:checked", sec), g = r ? r.value : null, o = { g };
+      if (g) { ZADANIA.grupy.grupy[g].pytania.forEach((_, k) => o["p" + k] = $(`#gr-p${k}`, sec)?.value.trim() ?? ""); o.q = $("#gr-q", sec)?.value.trim() ?? ""; }
+      return o;
+    }
+    if (zad === "bledy") {
+      const z = [...sec.querySelectorAll(".zd[aria-pressed=true]")].map((b) => +b.dataset.k), o = { z };
+      for (const k of z) o["p" + k] = $(`#bl-p${k}`, sec)?.value.trim() ?? "";
+      return o;
+    }
+  };
+  // szkic trzyma też teksty niewysłanych grup/zdań
+  let szkic = { ...sz };
+  const zapisz = () => { const d = zbierz(); szkic = { ...szkic, ...d }; if (zad === "grupy" && d.g) szkic["g" + d.g] = d; piszSzkic(runda, zad, szkic); info.textContent = ""; };
+
+  if (zad === "grupy") {
+    const pyt = $(".pytgr", sec);
+    const pokazGrupe = (g) => {
+      const G = Z.grupy[g], s = szkic["g" + g] || {};
+      pyt.innerHTML = `<div class="ramka" style="margin:0.4rem 0"><span class="tytul">${D(["Gdzie szukać", "Where to look"])}</span><p class="maly">${D(G.gdzie)}</p></div>`
+        + G.pytania.map((p, k) => poleTekstowe(`gr-p${k}`, `${k + 1}. ${D(p)}`, s["p" + k])).join("")
+        + poleTekstowe("gr-q", D(Z.pytanieDod), s.q, 2);
+      licznik(pyt);
+    };
+    sec.querySelectorAll("input[name=gr]").forEach((r) => r.addEventListener("change", () => { pokazGrupe(r.value); zapisz(); }));
+    if (sz.g) pokazGrupe(sz.g);
+  }
+  if (zad === "bledy") {
+    const pop = $(".poprawki", sec);
+    const odswiez = () => {
+      const stare = {}; pop.querySelectorAll("textarea").forEach((t) => stare[t.id] = t.value);
+      const z = [...sec.querySelectorAll(".zd[aria-pressed=true]")].map((b) => +b.dataset.k);
+      pop.innerHTML = z.map((k) => `<div class="poprawka">${poleTekstowe(`bl-p${k}`, `${D(["Zdanie", "Sentence"])} ${k + 1}: ${D(Z.poprawkaPole)}`, stare[`bl-p${k}`] ?? szkic["p" + k], 2)}</div>`).join("");
+      licznik(pop);
+    };
+    sec.querySelectorAll(".zd").forEach((b) => b.addEventListener("click", () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); zapisz(); odswiez(); zapisz(); }));
+    odswiez();
+  }
+  sec.addEventListener("input", zapisz);
+  sec.addEventListener("change", zapisz);
+  licznik(sec);
+
+  $(".wyslij button", sec).addEventListener("click", async () => {
+    const d = zbierz();
+    const blad = (pl, en) => { info.innerHTML = `<span class="zle">${D([pl, en])}</span>`; };
+    if (zad === "decyzja" && d.d === null) return blad("Wybierz jedną odpowiedź.", "Choose one answer.");
+    if (zad === "grupy" && !d.g) return blad("Wybierz grupę.", "Choose your group.");
+    if (zad === "grupy" && !Object.keys(d).some((k) => /^p\d|^q$/.test(k) && d[k])) return blad("Wpisz przynajmniej jedną odpowiedź.", "Enter at least one answer.");
+    if (zad === "bledy" && !d.z.length) return blad("Zaznacz przynajmniej jedno zdanie.", "Mark at least one sentence.");
+    for (const k of Object.keys(d)) if (d[k] === "" || d[k] === null) delete d[k];
+    try {
+      await B.wyslij(runda, zad, d);
+      info.innerHTML = `<span class="ok">✓ ${D(["Wysłano. Możesz poprawić i wysłać ponownie, dopóki zadanie jest otwarte.", "Sent. You can edit and send again while the exercise is open."])}</span>`;
+    } catch (e) {
+      console.error(e);
+      blad("Nie udało się wysłać — zadanie mogło zostać zamknięte. Twój tekst jest zapisany w przeglądarce.", "Could not send — the exercise may have been closed. Your text is saved in the browser.");
+    }
+  });
+}
+
+function pokaz() {
+  if (!stan || !stan.runda) { ustawStatus(D(["Prowadzący nie otworzył jeszcze żadnego zadania. Ta strona odświeży się sama.", "The instructor has not opened any exercise yet. This page will update by itself."])); kont.innerHTML = ""; zbudowanaRunda = null; return; }
+  if (zbudowanaRunda !== stan.runda) zbuduj(stan.runda);
+  let ile = 0;
+  for (const zad of KOLEJNOSC) { const o = !!stan.otwarte?.[zad]; sekcje[zad].hidden = !o; ile += o; }
+  ustawStatus(ile ? "" : D(["Wszystkie zadania są teraz zamknięte. Poczekaj, aż prowadzący otworzy następne.", "All exercises are closed right now. Wait for the instructor to open the next one."]));
+}
+
+try {
+  B = await backend();
+  uid = await B.zalogujAnonimowo();
+  B.sluchajSali((s) => { stan = s; pokaz(); }, (e) => { console.error(e); ustawStatus(D(["Brak połączenia z serwerem. Odśwież stronę.", "No connection to the server. Reload the page."]), true); });
+  if (DEMO) document.title += " (demo)";
+} catch (e) {
+  console.error(e);
+  ustawStatus(D(["Nie udało się połączyć. Sprawdź internet i odśwież stronę.", "Could not connect. Check your internet connection and reload the page."]), true);
+}
+</script>
+</body>
+</html>

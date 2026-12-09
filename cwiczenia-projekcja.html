@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ćwiczenia · projekcja</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; overflow: hidden; font-size: clamp(14px, min(1.6vw, 2.8vh), 30px); }
+  main#ekran { max-width: none; margin: 0; padding: 3vh 2vw 2vh 3.5vw; overflow-y: auto; }
+  main#ekran h2 { margin-top: 0; font-size: 1.5em; }
+  .bok { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.4em; padding: 0 2.5vw 4vh 1vw; text-align: center; color: var(--szary); font-size: 0.85em; }
+  .bok img { width: 8em; height: 8em; background: #fff; padding: 0.3em; border-radius: 0.3em; border: 1px solid var(--linia); }
+  .bok .adr { font-weight: 700; color: var(--tekst); }
+  #czekaj { color: var(--szary); font-size: 1.3em; }
+  #pomoc { position: fixed; top: 8px; right: 12px; font-size: 13px; color: var(--szary); }
+  :fullscreen #pomoc { display: none; }
+  /* te same klasy co w panelu prowadzącego */
+  .slupki { display: grid; grid-template-columns: minmax(0, 26em) minmax(0, 1fr) 5em; gap: 0.45em 0.8em; align-items: center; }
+  .slupki .tor { height: 1.5em; background: var(--tlo2); border-radius: 3px; overflow: hidden; }
+  .slupki .tor i { display: block; height: 100%; background: var(--granat); transition: width 0.4s; }
+  .slupki .tor i.blad { background: var(--akcent); }
+  .slupki .wart { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .slupki .et { font-size: 0.9em; }
+  .slupki .et.dobrze { color: var(--akcent); font-weight: 600; }
+  .kolumny { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; align-items: start; }
+  .kol h3 { margin: 0 0 0.3em; color: var(--granat); }
+  .pyt { margin: 0.7em 0 0.25em; font-weight: 600; font-size: 0.9em; }
+  .odp { margin: 0.2em 0; padding: 0.3em 0.55em; background: var(--tlo2); border-radius: 4px; font-size: 0.9em; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .odp button, .odp.ukryta, .qr { display: none !important; }
+  .pusto { color: var(--szary); font-style: italic; font-size: 0.9em; }
+  .klucz { font-size: 0.88em; color: var(--akcent); margin: 0.2em 0 0.4em; }
+  .maly { font-size: 0.8em; }
+</style>
+</head>
+<body>
+<div id="pomoc"><span data-l="pl">Przeciągnij okno na rzutnik, potem F lub dwuklik = pełny ekran</span><span data-l="en">Drag this window to the projector, then F or double-click = full screen</span></div>
+<main id="ekran"><p id="czekaj"><span data-l="pl">Czekam na panel prowadzącego…</span><span data-l="en">Waiting for the instructor panel…</span></p></main>
+<div class="bok" id="bok">
+  <img src="cwiczenia-qr.svg" alt="QR">
+  <div><span data-l="pl">Odpowiadaj na telefonie lub laptopie:</span><span data-l="en">Answer on your phone or laptop:</span><br><span class="adr" id="adr"></span></div>
+</div>
+<script type="module">
+import { SALA, ADRES } from "./cwiczenia.js";
+const $ = (id) => document.getElementById(id);
+$("adr").textContent = ADRES + (SALA !== "czytanie" ? "?sala=" + SALA : "");
+
+// Okno nie łączy się z bazą: dostaje gotowy widok od panelu prowadzącego w tej samej przeglądarce.
+const kanal = new BroadcastChannel("ka-cw-projekcja:" + SALA);
+kanal.onmessage = ({ data: d }) => {
+  if (!d || d.typ !== "widok") return;
+  document.documentElement.lang = d.lang === "en" ? "en" : "pl";
+  document.title = d.lang === "en" ? "Exercises · projection" : "Ćwiczenia · projekcja";
+  $("ekran").innerHTML = d.html || `<p id="czekaj">${d.lang === "en" ? "The session will start in a moment." : "Za chwilę zaczynamy."}</p>`;
+};
+kanal.postMessage({ typ: "witaj" });
+
+const pelny = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "f") pelny(); });
+document.addEventListener("dblclick", pelny);
+</script>
+</body>
+</html>

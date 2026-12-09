@@ -69,8 +69,8 @@
   <div class="wnetrze">
     <div class="numer">Z2</div>
     <h1><span data-l="pl">Ćwiczenia — panel prowadzącego</span><span data-l="en">Exercises — instructor panel</span></h1>
-    <p data-l="pl">Otwieraj i zamykaj zadania, śledź odpowiedzi na żywo. Klawisz P — tryb projekcji.</p>
-    <p data-l="en">Open and close exercises and follow the answers live. Key P — projection mode.</p>
+    <p data-l="pl">Otwieraj i zamykaj zadania, śledź odpowiedzi na żywo. Klawisz P — projekcja w tym oknie, W — osobne okno projekcji na drugi ekran.</p>
+    <p data-l="en">Open and close exercises and follow the answers live. Key P — projection in this window, W — separate projection window for a second screen.</p>
   </div>
 </header>
 
@@ -91,9 +91,11 @@
         <button type="button" id="csv"><span data-l="pl">Pobierz CSV</span><span data-l="en">Download CSV</span></button>
         <button type="button" id="nowaRunda"></button>
         <button type="button" id="przyklady" hidden><span data-l="pl">Dodaj przykładowe odpowiedzi</span><span data-l="en">Add sample answers</span></button>
+        <button type="button" id="oknoBtn"><span data-l="pl">Okno projekcji (W)</span><span data-l="en">Projection window (W)</span></button>
         <button type="button" id="projBtn"><span data-l="pl">Projekcja (P)</span><span data-l="en">Projection (P)</span></button>
       </div>
       <div class="sterowanie" id="sterowanie"></div>
+      <p class="maly" id="oknoBlad" style="color:var(--czerwony);margin:0"></p>
       <div class="pasek">
         <label style="display:flex;gap:0.4rem;align-items:center"><input type="checkbox" id="pokazKlucz"> <span data-l="pl">Pokaż klucz (błędne zdania i odpowiedzi)</span><span data-l="en">Show the key (wrong sentences and answers)</span></label>
       </div>
@@ -107,12 +109,33 @@
 <script src="jezyk.js"></script>
 <script>KA.start();</script>
 <script type="module">
-import { backend, ZADANIA, KOLEJNOSC, podsumuj, ADRES, DEMO, D, esc } from "./cwiczenia.js";
+import { backend, ZADANIA, KOLEJNOSC, podsumuj, ADRES, DEMO, SALA, D, esc } from "./cwiczenia.js";
 
 const $ = (s) => document.querySelector(s);
 const J = () => KA.L === "en" ? 1 : 0;
 let B, stan = null, odp = [], widok = "decyzja", przestan = null, potwierdz = false;
 const ukryte = new Set();
+
+// ───── okno projekcji (ta sama przeglądarka; panel wysyła gotowy widok przez BroadcastChannel) ─────
+const kanalOkna = new BroadcastChannel("ka-cw-projekcja:" + SALA);
+let ostatniWidok = { typ: "widok", html: "", lang: "pl", qr: true };
+function nadaj(v) { ostatniWidok = v; kanalOkna.postMessage(v); }
+kanalOkna.onmessage = ({ data }) => { if (data?.typ === "witaj") kanalOkna.postMessage(ostatniWidok); };
+async function otworzOkno() {
+  const url = "cwiczenia-projekcja.html" + location.search;
+  let cechy = "popup,width=1280,height=720";
+  // Chrome/Edge: jeśli przeglądarka zna drugi ekran, okno otwiera się od razu na nim (jednorazowa zgoda).
+  try {
+    if ("getScreenDetails" in window) {
+      const d = await window.getScreenDetails();
+      const inny = d.screens.find((x) => x !== d.currentScreen);
+      if (inny) cechy = `popup,left=${inny.availLeft},top=${inny.availTop},width=${inny.availWidth},height=${inny.availHeight}`;
+    }
+  } catch { /* brak zgody — zwykłe okno */ }
+  const w = window.open(url, "ka-cw-projekcja", cechy);
+  $("#oknoBlad").innerHTML = w ? "" : D(["Przeglądarka zablokowała okno — zezwól na wyskakujące okna dla tej strony.", "The browser blocked the window — allow pop-ups for this site."]);
+}
+$("#oknoBtn").onclick = otworzOkno;
 
 // ───── logowanie ─────
 try { B = await backend(); } catch (e) { blad(e); throw e; }
@@ -160,8 +183,10 @@ $("#projBtn").onclick = projekcja;
 document.addEventListener("keydown", (e) => {
   if (e.target.matches("input, textarea")) return;
   if (e.key === "p" || e.key === "P") projekcja();
+  if (e.key === "w" || e.key === "W") otworzOkno();
   if (e.key === "Escape") { document.body.classList.remove("projekcja"); rysuj(); }
 });
+
 
 // ───── rysowanie ─────
 function rysuj() {
@@ -190,7 +215,7 @@ function odpowiedz(id, tekst) {
 function rysujWyniki() {
   const el = $("#wyniki"), Z = ZADANIA[widok], P = podsumuj(widok, odp), klucz = $("#pokazKlucz").checked;
   let h = `<h2 style="margin-top:0">${D(Z.nazwa)}</h2>`;
-  if (!stan?.runda) { el.innerHTML = h + `<p class="pusto">${D(["Kliknij „Rozpocznij zajęcia”.", "Click “Start the session”."])}</p>`; return; }
+  if (!stan?.runda) { el.innerHTML = h + `<p class="pusto">${D(["Kliknij „Rozpocznij zajęcia”.", "Click “Start the session”."])}</p>`; nadaj({ typ: "widok", html: "", lang: KA.L, qr: true }); return; }
   if (!P.ile) h += `<div class="qr"><img src="cwiczenia-qr.svg" alt="QR"><div><p style="font-size:1.3em;margin:0"><strong>${ADRES}</strong></p><p class="pusto">${D(["Czekam na odpowiedzi…", "Waiting for answers…"])}</p></div></div>`;
   if (widok === "decyzja") {
     h += `<div class="slupki">` + Z.opcje.map((o, k) => `<div class="et">${D(o)}</div><div class="tor"><i style="width:${P.ile ? 100 * P.n[k] / P.ile : 0}%"></i></div><div class="wart">${P.n[k]} · ${proc(P.n[k], P.ile)}</div>`).join("") + `</div>`;
@@ -226,6 +251,7 @@ function rysujWyniki() {
     });
   }
   el.innerHTML = h;
+  nadaj({ typ: "widok", html: h, lang: KA.L, qr: !P.ile });
   el.querySelectorAll("[data-ukryj]").forEach((b) => b.onclick = () => { const id = b.dataset.ukryj; ukryte.has(id) ? ukryte.delete(id) : ukryte.add(id); rysuj(); });
 }
 KA.naZmiane(() => rysuj());

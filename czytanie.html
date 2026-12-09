@@ -7,6 +7,10 @@
 <meta name="description" content="Materiał do zajęć 2: metoda trzech przejść, 5 C, pułapki na wykresach i streszczenie z błędami.">
 <link rel="stylesheet" href="style.css">
 <style>
+  html[lang="pl"] [data-l="en"], html[lang="en"] [data-l="pl"] { display: none !important; }
+  .jezyk { display: inline-flex; border: 1.5px solid var(--granat); border-radius: 4px; overflow: hidden; }
+  .jezyk button { border: 0; border-radius: 0; padding: 0.2rem 0.6rem; font-size: 0.85rem; font-weight: 700; }
+  .jezyk button[aria-pressed="true"] { background: var(--granat); color: #fff; }
   .minutnik { font-family: var(--mono); font-size: 2.6rem; font-weight: 700; color: var(--akcent); }
   .lista-krokow label { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.3rem 0; cursor: pointer; }
   .lista-krokow input { margin-top: 0.35rem; accent-color: var(--akcent); width: 1.05rem; height: 1.05rem; }
@@ -35,16 +39,20 @@
 <body>
 
 <nav class="nav">
-  <a class="marka" href="index.html">Kompetencje akademickie · AI</a>
-  <a href="index.html#zajecia1">Zajęcia 1</a>
-  <a href="czytanie.html">Jak czytać pracę naukową</a>
+  <a class="marka" href="index.html"><span data-l="pl">Kompetencje akademickie · AI</span><span data-l="en">Academic Skills · AI</span></a>
+  <a href="index.html#zajecia1"><span data-l="pl">Zajęcia 1</span><span data-l="en">Session 1 (PL)</span></a>
+  <span class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" aria-pressed="true" lang="pl">PL</button>
+    <button type="button" data-jezyk="en" aria-pressed="false" lang="en">EN</button>
+  </span>
 </nav>
 
 <header class="dzial">
   <div class="wnetrze">
     <div class="numer">Z2</div>
-    <h1>Jak czytać pracę naukową</h1>
-    <p>Pracy naukowej nie czyta się jak powieści, tylko w kilku przejściach, za każdym razem głębiej — i po każdym decyduje się, czy czytać dalej.</p>
+    <h1><span data-l="pl">Jak czytać pracę naukową</span><span data-l="en">How to read a research paper</span></h1>
+    <p data-l="pl">Pracy naukowej nie czyta się jak powieści, tylko w kilku przejściach, za każdym razem głębiej — i po każdym decyduje się, czy czytać dalej.</p>
+    <p data-l="en">A research paper is not read like a novel. It is read in several passes, each one deeper — and after each pass you decide whether to keep reading.</p>
   </div>
 </header>
 
@@ -52,45 +60,57 @@
 
 <!-- ============================================================ -->
 <section id="przejscia">
-  <h2><span class="krok">Krok 1</span>Trzy przejścia</h2>
+  <h2><span class="krok"><span data-l="pl">Krok 1</span><span data-l="en">Step 1</span></span><span data-l="pl">Trzy przejścia</span><span data-l="en">Three passes</span></h2>
   <div class="karty">
-    <div class="karta"><h3>1. Przegląd</h3><p><strong>5–10 minut.</strong> Tytuł, abstrakt, wprowadzenie, nagłówki sekcji, wnioski, rzut oka na bibliografię. Wynik: odpowiedzi na 5 C.</p></div>
-    <div class="karta"><h3>2. Treść</h3><p><strong>Do godziny.</strong> Uważnie, ale bez szczegółów takich jak dowody. Rysunki i tabele dokładnie. Notatki na marginesie.</p></div>
-    <div class="karta"><h3>3. Rekonstrukcja</h3><p><strong>Kilka godzin.</strong> Odtwórz pracę przy tych samych założeniach co autorzy — tak widać ukryte założenia i słabe miejsca.</p></div>
+    <div class="karta">
+      <h3><span data-l="pl">1. Przegląd</span><span data-l="en">1. Overview</span></h3>
+      <p data-l="pl"><strong>5–10 minut.</strong> Tytuł, abstrakt, wprowadzenie, nagłówki sekcji, wnioski, rzut oka na bibliografię. Wynik: odpowiedzi na 5 C.</p>
+      <p data-l="en"><strong>5–10 minutes.</strong> Title, abstract, introduction, section headings, conclusions, a glance at the references. Outcome: answers to the 5 Cs.</p>
+    </div>
+    <div class="karta">
+      <h3><span data-l="pl">2. Treść</span><span data-l="en">2. Content</span></h3>
+      <p data-l="pl"><strong>Do godziny.</strong> Uważnie, ale bez szczegółów takich jak dowody. Rysunki i tabele dokładnie. Notatki na marginesie.</p>
+      <p data-l="en"><strong>Up to an hour.</strong> Carefully, but without details such as proofs. Figures and tables closely. Notes in the margins.</p>
+    </div>
+    <div class="karta">
+      <h3><span data-l="pl">3. Rekonstrukcja</span><span data-l="en">3. Reconstruction</span></h3>
+      <p data-l="pl"><strong>Kilka godzin.</strong> Odtwórz pracę przy tych samych założeniach co autorzy — tak widać ukryte założenia i słabe miejsca.</p>
+      <p data-l="en"><strong>Several hours.</strong> Re-create the work under the same assumptions as the authors — this reveals hidden assumptions and weak points.</p>
+    </div>
   </div>
-  <p class="maly">Według: S. Keshav, „How to Read a Paper”, <em>ACM SIGCOMM Computer Communication Review</em> 37(3), 2007, <a href="https://doi.org/10.1145/1273445.1273458">doi:10.1145/1273445.1273458</a>. Tekst ma dwie strony — warto przeczytać w całości.</p>
+  <p class="maly"><span data-l="pl">Według:</span><span data-l="en">After:</span> S. Keshav, "How to Read a Paper", <em>ACM SIGCOMM Computer Communication Review</em> 37(3), 2007, <a href="https://doi.org/10.1145/1273445.1273458">doi:10.1145/1273445.1273458</a>. <span data-l="pl">Tekst ma dwie strony — warto przeczytać w całości.</span><span data-l="en">The text is two pages long — worth reading in full.</span></p>
 
-  <h3>Pierwsze przejście z minutnikiem</h3>
+  <h3><span data-l="pl">Pierwsze przejście z minutnikiem</span><span data-l="en">First pass with a timer</span></h3>
   <div class="panel">
     <div class="uklad">
       <div class="lista-krokow" id="kroki">
-        <label><input type="checkbox"> Tytuł, abstrakt i wprowadzenie</label>
-        <label><input type="checkbox"> Nagłówki sekcji — tylko nagłówki</label>
-        <label><input type="checkbox"> Wnioski</label>
-        <label><input type="checkbox"> Bibliografia — co już znam?</label>
-        <label><input type="checkbox"> Odpowiedzi na 5 C (poniżej)</label>
+        <label><input type="checkbox"> <span data-l="pl">Tytuł, abstrakt i wprowadzenie</span><span data-l="en">Title, abstract and introduction</span></label>
+        <label><input type="checkbox"> <span data-l="pl">Nagłówki sekcji — tylko nagłówki</span><span data-l="en">Section headings — headings only</span></label>
+        <label><input type="checkbox"> <span data-l="pl">Wnioski</span><span data-l="en">Conclusions</span></label>
+        <label><input type="checkbox"> <span data-l="pl">Bibliografia — co już znam?</span><span data-l="en">References — what do I already know?</span></label>
+        <label><input type="checkbox"> <span data-l="pl">Odpowiedzi na 5 C (poniżej)</span><span data-l="en">Answers to the 5 Cs (below)</span></label>
       </div>
       <div style="text-align:center">
         <div class="minutnik" id="czas" aria-live="polite">10:00</div>
         <div class="przyciski" style="justify-content:center">
-          <button class="glowny" id="start">Start</button>
-          <button id="reset">Od nowa</button>
+          <button class="glowny" id="start"></button>
+          <button id="reset"></button>
         </div>
         <div id="komMin" class="komunikat"></div>
       </div>
     </div>
   </div>
 
-  <h3>5 C — co wiesz po pierwszym przejściu</h3>
+  <h3><span data-l="pl">5 C — co wiesz po pierwszym przejściu</span><span data-l="en">The 5 Cs — what you know after the first pass</span></h3>
   <div class="tabela-zawijana">
     <table>
-      <thead><tr><th>C</th><th>Pytanie</th></tr></thead>
+      <thead><tr><th>C</th><th><span data-l="pl">Pytanie</span><span data-l="en">Question</span></th></tr></thead>
       <tbody>
-        <tr><td><strong>Kategoria</strong> <span class="maly">(Category)</span></td><td>Jaki to typ pracy? Nowa metoda, pomiar, analiza istniejącego systemu, przegląd?</td></tr>
-        <tr><td><strong>Kontekst</strong> <span class="maly">(Context)</span></td><td>Z jakimi pracami się wiąże? Na jakich podstawach stoi?</td></tr>
-        <tr><td><strong>Poprawność</strong> <span class="maly">(Correctness)</span></td><td>Czy założenia wyglądają rozsądnie?</td></tr>
-        <tr><td><strong>Wkład</strong> <span class="maly">(Contributions)</span></td><td>Co jest głównym wkładem pracy?</td></tr>
-        <tr><td><strong>Klarowność</strong> <span class="maly">(Clarity)</span></td><td>Czy praca jest dobrze napisana?</td></tr>
+        <tr><td><strong data-l="pl">Kategoria</strong> <span class="maly" data-l="pl">(Category)</span><strong data-l="en">Category</strong></td><td><span data-l="pl">Jaki to typ pracy? Nowa metoda, pomiar, analiza istniejącego systemu, przegląd?</span><span data-l="en">What type of paper is it? A new method, a measurement, an analysis of an existing system, a survey?</span></td></tr>
+        <tr><td><strong data-l="pl">Kontekst</strong> <span class="maly" data-l="pl">(Context)</span><strong data-l="en">Context</strong></td><td><span data-l="pl">Z jakimi pracami się wiąże? Na jakich podstawach stoi?</span><span data-l="en">Which other papers is it related to? Which bases does it rest on?</span></td></tr>
+        <tr><td><strong data-l="pl">Poprawność</strong> <span class="maly" data-l="pl">(Correctness)</span><strong data-l="en">Correctness</strong></td><td><span data-l="pl">Czy założenia wyglądają rozsądnie?</span><span data-l="en">Do the assumptions appear to be valid?</span></td></tr>
+        <tr><td><strong data-l="pl">Wkład</strong> <span class="maly" data-l="pl">(Contributions)</span><strong data-l="en">Contributions</strong></td><td><span data-l="pl">Co jest głównym wkładem pracy?</span><span data-l="en">What are the paper's main contributions?</span></td></tr>
+        <tr><td><strong data-l="pl">Klarowność</strong> <span class="maly" data-l="pl">(Clarity)</span><strong data-l="en">Clarity</strong></td><td><span data-l="pl">Czy praca jest dobrze napisana?</span><span data-l="en">Is the paper well written?</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -98,70 +118,154 @@
 
 <!-- ============================================================ -->
 <section id="abstrakty">
-  <h2><span class="krok">Krok 2</span>Rozbierz abstrakt</h2>
-  <p>Większość abstraktów ma te same części: <strong>kontekst → luka → metoda → wynik → znaczenie</strong>. Przypisz każdemu zdaniu jego rolę, a potem wybierz kategorię pracy.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 2</span><span data-l="en">Step 2</span></span><span data-l="pl">Rozbierz abstrakt</span><span data-l="en">Take an abstract apart</span></h2>
+  <p data-l="pl">Większość abstraktów ma te same części: <strong>kontekst → luka → metoda → wynik → znaczenie</strong>. Przypisz każdemu zdaniu jego rolę, a potem wybierz kategorię pracy.</p>
+  <p data-l="en">Most abstracts have the same parts: <strong>context → gap → method → result → significance</strong>. Assign each sentence its role, then choose the category of the paper.</p>
   <div id="abstraktyLista"></div>
-  <p class="maly">Abstrakty są fikcyjne — napisane do ćwiczenia, nie pochodzą z prawdziwych prac.</p>
+  <p class="maly"><span data-l="pl">Abstrakty są fikcyjne — napisane do ćwiczenia, nie pochodzą z prawdziwych prac.</span><span data-l="en">The abstracts are fictional — written for this exercise, not taken from real papers.</span></p>
   <details>
-    <summary>Która część abstraktu najczęściej przesadza?</summary>
-    <div class="odp"><p><strong>Znaczenie</strong> — ostatnie zdanie. Tam autorzy uogólniają: „może ułatwić”, „sugeruje, że”. Wynik jest tym, co sprawdzili; znaczenie jest tym, co z tego, ich zdaniem, wynika. Nagłówki prasowe zwykle powstają ze znaczenia.</p></div>
+    <summary><span data-l="pl">Która część abstraktu najczęściej przesadza?</span><span data-l="en">Which part of an abstract most often overstates?</span></summary>
+    <div class="odp">
+      <p data-l="pl"><strong>Znaczenie</strong> — ostatnie zdanie. Tam autorzy uogólniają: „może ułatwić”, „sugeruje, że”. Wynik jest tym, co sprawdzili; znaczenie jest tym, co z tego, ich zdaniem, wynika. Nagłówki prasowe zwykle powstają ze znaczenia.</p>
+      <p data-l="en"><strong>Significance</strong> — the last sentence. That is where authors generalise: "may help", "suggests that". The result is what they checked; the significance is what, in their view, follows from it. Press headlines usually come from the significance.</p>
+    </div>
   </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="wykresy">
-  <h2><span class="krok">Krok 3</span>Pułapki na wykresach</h2>
-  <p>Trzy pytania do każdego wykresu: <strong>od czego zaczyna się oś?</strong> · <strong>czy widać rozrzut?</strong> · <strong>czy pokazano wszystko?</strong> Dane na wykresach są wymyślone do ćwiczenia.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 3</span><span data-l="en">Step 3</span></span><span data-l="pl">Pułapki na wykresach</span><span data-l="en">Traps in figures</span></h2>
+  <p data-l="pl">Trzy pytania do każdego wykresu: <strong>od czego zaczyna się oś?</strong> · <strong>czy widać rozrzut?</strong> · <strong>czy pokazano wszystko?</strong> Dane na wykresach są wymyślone do ćwiczenia.</p>
+  <p data-l="en">Three questions for every figure: <strong>where does the axis start?</strong> · <strong>is the spread shown?</strong> · <strong>is everything shown?</strong> The data in these charts are invented for the exercise.</p>
 
-  <h3>Pułapka 1: ucięta oś</h3>
+  <h3><span data-l="pl">Pułapka 1: ucięta oś</span><span data-l="en">Trap 1: a truncated axis</span></h3>
   <div class="panel">
-    <svg class="wykres" id="w1" viewBox="0 0 640 300" role="img" aria-label="Wykres słupkowy dwóch modeli z regulowanym początkiem osi"></svg>
-    <div class="suwak"><label for="osMin">oś od</label><input id="osMin" type="range" min="0" max="0.91" step="0.01" value="0.9"><output id="oOs">0,90</output></div>
+    <svg class="wykres" id="w1" viewBox="0 0 640 300" role="img"></svg>
+    <div class="suwak"><label for="osMin"><span data-l="pl">oś od</span><span data-l="en">axis from</span></label><input id="osMin" type="range" min="0" max="0.91" step="0.01" value="0.9"><output id="oOs"></output></div>
     <div id="kom1" class="komunikat"></div>
-    <p class="maly">Model A: 0,912, model B: 0,918. Przesuń suwak do zera.</p>
+    <p class="maly"><span data-l="pl">Model A: 0,912, model B: 0,918. Przesuń suwak do zera.</span><span data-l="en">Model A: 0.912, model B: 0.918. Move the slider to zero.</span></p>
   </div>
 
-  <h3>Pułapka 2: jeden przebieg zamiast kilku</h3>
+  <h3><span data-l="pl">Pułapka 2: jeden przebieg zamiast kilku</span><span data-l="en">Trap 2: one run instead of several</span></h3>
   <div class="panel">
-    <svg class="wykres" id="w2" viewBox="0 0 640 300" role="img" aria-label="Wyniki pojedynczych przebiegów dwóch modeli"></svg>
+    <svg class="wykres" id="w2" viewBox="0 0 640 300" role="img"></svg>
     <div class="przyciski">
-      <button class="glowny" id="losuj2">Powtórz eksperyment (nowe przebiegi)</button>
-      <button id="rozrzut">Pokaż średnią ± odchylenie</button>
+      <button class="glowny" id="losuj2"></button>
+      <button id="rozrzut"></button>
     </div>
     <div id="kom2" class="komunikat"></div>
     <p class="maly" id="sym2"></p>
   </div>
 
-  <h3>Pułapka 3: wybrane zbiory danych</h3>
+  <h3><span data-l="pl">Pułapka 3: wybrane zbiory danych</span><span data-l="en">Trap 3: selected datasets</span></h3>
   <div class="panel">
-    <svg class="wykres" id="w3" viewBox="0 0 640 300" role="img" aria-label="Przewaga metody nad punktem odniesienia na zbiorach danych"></svg>
-    <div class="przyciski"><button class="glowny" id="wszystkie">Pokaż wszystkie 10 zbiorów</button></div>
+    <svg class="wykres" id="w3" viewBox="0 0 640 300" role="img"></svg>
+    <div class="przyciski"><button class="glowny" id="wszystkie"></button></div>
     <div id="kom3" class="komunikat"></div>
   </div>
 </section>
 
 <!-- ============================================================ -->
 <section id="streszczenie">
-  <h2><span class="krok">Krok 4</span>Streszczenie z błędami</h2>
-  <p>To ćwiczenie z zajęć. Poniżej jest streszczenie pracy Zecha i in. (2018) o wykrywaniu zapalenia płuc na zdjęciach rentgenowskich — takie, jakie mógłby przygotować asystent AI. Są w nim <strong>trzy błędy</strong>. Otwórz pracę (<a href="https://doi.org/10.1371/journal.pmed.1002683">PLOS Medicine, otwarty dostęp</a>), znajdź błędne zdania i kliknij je, a potem „Sprawdź”.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 4</span><span data-l="en">Step 4</span></span><span data-l="pl">Streszczenie z błędami</span><span data-l="en">A summary with errors</span></h2>
+  <p data-l="pl">To ćwiczenie z zajęć. Poniżej jest streszczenie pracy Zecha i in. (2018) o wykrywaniu zapalenia płuc na zdjęciach rentgenowskich — takie, jakie mógłby przygotować asystent AI. Są w nim <strong>trzy błędy</strong>. Otwórz pracę (<a href="https://doi.org/10.1371/journal.pmed.1002683">PLOS Medicine, otwarty dostęp</a>), znajdź błędne zdania i kliknij je, a potem „Sprawdź”.</p>
+  <p data-l="en">This is the exercise from class. Below is a summary of Zech et al. (2018) on detecting pneumonia in chest X-rays — of the kind an AI assistant might produce. It contains <strong>three errors</strong>. Open the paper (<a href="https://doi.org/10.1371/journal.pmed.1002683">PLOS Medicine, open access</a>), find the wrong sentences, click them, then press "Check".</p>
   <div class="panel">
     <p class="streszczenie" id="str"></p>
-    <div class="przyciski"><button class="glowny" id="sprawdzStr">Sprawdź</button><button id="resetStr">Od nowa</button></div>
+    <div class="przyciski"><button class="glowny" id="sprawdzStr"></button><button id="resetStr"></button></div>
     <div id="komStr" class="komunikat"></div>
     <div id="wyjStr"></div>
   </div>
-  <p class="maly">Streszczenie napisane do ćwiczenia; celowo zawiera błędy typowe dla automatycznych streszczeń.</p>
+  <p class="maly"><span data-l="pl">Streszczenie napisane do ćwiczenia; celowo zawiera błędy typowe dla automatycznych streszczeń.</span><span data-l="en">Summary written for this exercise; it deliberately contains errors typical of automatic summaries.</span></p>
   <div class="ramka akcent">
-    <span class="tytul">AI przy czytaniu</span>
-    <p>Najpierw własne pierwsze przejście i notatka, potem — jeśli sylabus na to pozwala — porównanie z AI. Nie odwrotnie. Za każdą liczbę i każdy cytat w Twojej pracy odpowiadasz Ty, nie narzędzie (Polityka AI SWPS, pkt 2.2).</p>
+    <span class="tytul"><span data-l="pl">AI przy czytaniu</span><span data-l="en">AI while reading</span></span>
+    <p data-l="pl">Najpierw własne pierwsze przejście i notatka, potem — jeśli sylabus na to pozwala — porównanie z AI. Nie odwrotnie. Za każdą liczbę i każdy cytat w Twojej pracy odpowiadasz Ty, nie narzędzie (Polityka AI SWPS, pkt 2.2).</p>
+    <p data-l="en">First your own first pass and note, then — if the syllabus allows it — a comparison with AI. Not the other way round. You, not the tool, are responsible for every number and quotation in your work (SWPS AI Policy, section 2.2).</p>
   </div>
 </section>
 
 <!-- ============================================================ -->
 <section id="notatka">
-  <h2><span class="krok">Krok 5</span>Notatka w 5 minut</h2>
-  <p>Skopiuj szablon do swoich notatek albo do wpisu w menedżerze bibliografii (np. Zotero). Przy każdej liczbie zapisuj, <strong>skąd</strong> jest.</p>
-  <textarea class="szablon" id="szablon" aria-label="Szablon notatki" readonly># [Autorzy, rok] — [skrócony tytuł]
+  <h2><span class="krok"><span data-l="pl">Krok 5</span><span data-l="en">Step 5</span></span><span data-l="pl">Notatka w 5 minut</span><span data-l="en">A 5-minute note</span></h2>
+  <p data-l="pl">Skopiuj szablon do swoich notatek albo do wpisu w menedżerze bibliografii (np. Zotero). Przy każdej liczbie zapisuj, <strong>skąd</strong> jest.</p>
+  <p data-l="en">Copy the template into your notes or into a reference manager entry (e.g. Zotero). For every number, write down <strong>where</strong> it comes from.</p>
+  <textarea class="szablon" id="szablon" readonly></textarea>
+  <div class="przyciski"><button id="kopiuj"></button></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="zadanie">
+  <h2><span data-l="pl">Zadanie na następne zajęcia</span><span data-l="en">Homework for next session</span></h2>
+  <ol data-l="pl">
+    <li>Przeczytaj tekst Keshava „How to Read a Paper” (2 strony).</li>
+    <li>Wybierz jedną pracę z listy i zrób jej <strong>pierwsze przejście</strong> z minutnikiem.</li>
+    <li>Przynieś wypełnioną kartę 5 C i notatkę.</li>
+  </ol>
+  <ol data-l="en">
+    <li>Read Keshav's text "How to Read a Paper" (2 pages).</li>
+    <li>Pick one paper from the list and do its <strong>first pass</strong> with the timer.</li>
+    <li>Bring the completed 5 Cs card and note.</li>
+  </ol>
+  <ul class="prace">
+    <li><strong>Bastani et al. (2025).</strong> Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em> 122(26), e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122">doi:10.1073/pnas.2422633122</a></li>
+    <li><strong>Geirhos et al. (2020).</strong> Shortcut learning in deep neural networks. <em>Nature Machine Intelligence</em> 2(11), 665–673. <span data-l="pl">Wersja otwarta:</span><span data-l="en">Open version:</span> <a href="https://arxiv.org/abs/2004.07780">arXiv:2004.07780</a></li>
+    <li><strong>Kapoor, Narayanan (2023).</strong> Leakage and the reproducibility crisis in machine-learning-based science. <em>Patterns</em>. <a href="https://doi.org/10.1016/j.patter.2023.100804">doi:10.1016/j.patter.2023.100804</a></li>
+    <li><strong>Goodfellow, Shlens, Szegedy (2015).</strong> Explaining and harnessing adversarial examples. ICLR 2015. <a href="https://arxiv.org/abs/1412.6572">arXiv:1412.6572</a></li>
+    <li><strong>Kosmyna et al. (2025).</strong> Your brain on ChatGPT: Accumulation of cognitive debt when using an AI assistant for essay writing task. Preprint, <a href="https://arxiv.org/abs/2506.08872">arXiv:2506.08872</a></li>
+  </ul>
+  <p class="maly"><span data-l="pl">Prace są różnych kategorii — eksperyment, przegląd, preprint. Kategoria to pierwsze z 5 C.</span><span data-l="en">The papers are of different categories — experiment, perspective, preprint. Category is the first of the 5 Cs.</span></p>
+</section>
+
+</main>
+
+<footer><span data-l="pl">dr inż. Paweł Róg · Uniwersytet SWPS · materiał do zajęć „Jak czytać pracę naukową”</span><span data-l="en">Paweł Róg, PhD Eng. · SWPS University · material for the session "How to read a research paper"</span></footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let L = "pl";
+
+// ================= teksty =================
+const T = {
+  pl: {
+    tytul: "Jak czytać pracę naukową",
+    opis: "Materiał do zajęć 2: metoda trzech przejść, 5 C, pułapki na wykresach i streszczenie z błędami.",
+    start: "Start", pauza: "Pauza", wznow: "Wznów", odNowa: "Od nowa",
+    koniecMin: "Koniec! Odpowiedz na 5 C i zdecyduj: czytam dalej czy nie?",
+    role: ["kontekst", "luka", "metoda", "wynik", "znaczenie"], wybierz: "— wybierz rolę —",
+    kat: ["nowa metoda", "pomiar / eksperyment", "przegląd"], katTyt: "Kategoria pracy:", sprawdz: "Sprawdź",
+    wynikAbs: (ok, kOk, k) => `Role: ${ok} / 5. Kategoria: ${kOk ? "dobrze" : "to " + k}.` + (ok === 5 && kOk ? " Świetnie!" : ""),
+    abstrakt: "Abstrakt",
+    ABS: [
+      ["Rozpoznawanie pisma odręcznego wymaga dużych zbiorów oznaczonych danych.", "Dla rzadkich alfabetów takich zbiorów zwykle brakuje.", "Proponujemy metodę, która uczy się na kilkuset przykładach, tworząc dodatkowe próbki przez deformację znaków.", "Na trzech zbiorach danych metoda poprawia trafność o 4–7 punktów procentowych względem tego samego modelu bez deformacji.", "Metoda może ułatwić digitalizację archiwów w językach o niewielkiej liczbie użytkowników."],
+      ["Studenci coraz częściej używają asystentów AI do pisania kodu.", "Niewiele wiadomo o tym, jak wpływa to na umiejętność samodzielnego szukania błędów.", "Porównaliśmy dwie grupy studentów pierwszego roku (łącznie 120 osób): jedna przez semestr mogła korzystać z asystenta, druga nie.", "W końcowym teście bez asystenta grupa, która z niego korzystała, znajdowała o 18% mniej błędów w kodzie.", "Wyniki sugerują, że kursy programowania powinny jasno określać, kiedy korzystanie z asystenta jest dozwolone."],
+      ["Modele uczenia maszynowego bywają oceniane na danych, które nie oddają warunków ich użycia.", "Problemy te są opisywane w różnych dziedzinach pod różnymi nazwami, co utrudnia ich porównanie.", "Przeglądamy 85 prac z medycyny, finansów i przetwarzania języka i porządkujemy opisane w nich błędy oceny modeli w jedną klasyfikację.", "Wyróżniamy pięć typów błędów; najczęstszy jest wyciek informacji między danymi treningowymi a testowymi.", "Proponujemy listę kontrolną dla autorów i recenzentów."],
+    ],
+    w1aria: "Wykres słupkowy dwóch modeli z regulowanym początkiem osi",
+    w1kom: r => `Słupek B jest ${r} razy wyższy niż słupek A — a różnica wyników to tylko 0,006.`,
+    losuj: "Powtórz eksperyment (nowe przebiegi)", pokazRozrzut: "Pokaż średnią ± odchylenie", jedenPrzebieg: "Pokaż tylko jeden przebieg",
+    w2jeden: m => `W tym przebiegu lepszy wyszedł model ${m}. Kliknij „Powtórz” kilka razy.`,
+    w2nakl: "Kropki to pojedyncze przebiegi. Słupki błędu (± odchylenie) się nakładają — sama różnica średnich nie wystarcza, żeby uznać jeden model za lepszy.",
+    w2rozl: "Kropki to pojedyncze przebiegi. Tym razem słupki błędu się nie nakładają. Powtórz eksperyment kilka razy — czy zawsze tak jest?",
+    sym: (a, b) => `Symulacja 20 000 powtórzeń eksperymentu: przy jednym przebiegu słabszy model A wygrywa w ok. ${a}% powtórzeń, przy średniej z 5 przebiegów — w ok. ${b}%. Model B jest naprawdę nieco lepszy (średnio 0,918 wobec 0,912).`,
+    w2aria: "Wyniki pojedynczych przebiegów dwóch modeli",
+    pokazWszystkie: "Pokaż wszystkie 10 zbiorów", pokazWybrane: "Pokaż tylko zbiory z artykułu", zbior: "zbiór danych",
+    w3wsz: (w, s) => `Na wszystkich 10 zbiorach metoda wygrywa tylko w ${w} przypadkach. Średnia przewaga: ${s}.`,
+    w3wyb: (w, n) => `W artykule pokazano 3 zbiory i metoda wygrywa na każdym (${w} na ${n}). Czy to wszystkie zbiory, które sprawdzono?`,
+    w3aria: "Przewaga metody nad punktem odniesienia na zbiorach danych",
+    STR: [
+      ["Autorzy sprawdzili, czy sieci konwolucyjne wykrywające zapalenie płuc na zdjęciach rentgenowskich klatki piersiowej działają równie dobrze w szpitalach, z których nie pochodziły dane treningowe.", null],
+      ["Wykorzystali ponad 158 tysięcy zdjęć z pięciu szpitali w Stanach Zjednoczonych.", "Zdjęcia pochodziły z <strong>trzech</strong> systemów szpitalnych (NIH, Mount Sinai, Indiana University). „Pięć” to liczba porównań wewnętrzny–zewnętrzny. Typ błędu: pomylona liczba."],
+      ["Model (sieć DenseNet-121) trenowano na danych z jednego albo dwóch systemów szpitalnych i testowano zarówno na danych z tych samych szpitali, jak i z pozostałych.", null],
+      ["W trzech z pięciu porównań skuteczność na danych zewnętrznych była istotnie niższa.", null],
+      ["Na danych z własnych szpitali model wykrywał zapalenie płuc z dokładnością 99,95%.", "99,95% to odsetek zdjęć z NIH, dla których model rozpoznał <strong>szpital</strong>, a nie chorobę. Skuteczność w wykrywaniu zapalenia płuc (AUC) na danych wewnętrznych wynosiła od 0,750 do 0,931. Typ błędu: prawdziwa liczba przypisana do złej rzeczy — najtrudniejszy do wychwycenia."],
+      ["Autorzy zauważyli też, że szpitale bardzo różnią się częstością zapalenia płuc, co może zawyżać wyniki modelu.", null],
+      ["Na tej podstawie autorzy dowodzą, że sieci neuronowe nie nadają się do diagnostyki medycznej.", "Autorzy zalecają sprawdzanie modeli na danych z innych miejsc przed użyciem klinicznym; <strong>nie</strong> twierdzą, że sieci się nie nadają. Typ błędu: uogólnienie mocniejsze niż w pracy."],
+    ],
+    strWynik: (t, z) => `Znalezione błędy: ${t} z 3` + (z ? `, zdania poprawne oznaczone jako błędne: ${z}.` : "."),
+    strLegenda: "Zielone — trafione, różowe — poprawne zdania oznaczone jako błędne, czerwone podkreślenie — pominięty błąd.",
+    kopiuj: "Kopiuj szablon", skopiowano: "Skopiowano", zaznaczono: "Zaznaczono — Ctrl+C",
+    SZABLON: `# [Autorzy, rok] — [skrócony tytuł]
 
 Dane bibliograficzne:
   autorzy, rok, tytuł, czasopismo/konferencja, tom(numer), strony, DOI
@@ -179,122 +283,137 @@ Do zacytowania — i skąd dokładnie (sekcja, strona, rysunek, tabela):
 
 Do przeczytania z bibliografii:
   -
-</textarea>
-  <div class="przyciski"><button id="kopiuj">Kopiuj szablon</button></div>
-</section>
+`,
+    szablonAria: "Szablon notatki",
+  },
+  en: {
+    tytul: "How to read a research paper",
+    opis: "Material for session 2: the three-pass method, the 5 Cs, traps in figures and a summary with errors.",
+    start: "Start", pauza: "Pause", wznow: "Resume", odNowa: "Reset",
+    koniecMin: "Time's up! Answer the 5 Cs and decide: keep reading or not?",
+    role: ["context", "gap", "method", "result", "significance"], wybierz: "— choose a role —",
+    kat: ["new method", "measurement / experiment", "survey"], katTyt: "Category of the paper:", sprawdz: "Check",
+    wynikAbs: (ok, kOk, k) => `Roles: ${ok} / 5. Category: ${kOk ? "correct" : "it is " + k}.` + (ok === 5 && kOk ? " Well done!" : ""),
+    abstrakt: "Abstract",
+    ABS: [
+      ["Handwriting recognition requires large labelled datasets.", "For rare alphabets such datasets are usually missing.", "We propose a method that learns from a few hundred examples by creating additional samples through character deformation.", "On three datasets the method improves accuracy by 4–7 percentage points over the same model without deformation.", "The method may help digitise archives in languages with few speakers."],
+      ["Students increasingly use AI assistants to write code.", "Little is known about how this affects their ability to find bugs on their own.", "We compared two groups of first-year students (120 in total): one could use an assistant for a semester, the other could not.", "In a final test without the assistant, the group that had used it found 18% fewer bugs in code.", "The results suggest that programming courses should state clearly when using an assistant is allowed."],
+      ["Machine learning models are sometimes evaluated on data that do not reflect the conditions of their use.", "These problems are described in different fields under different names, which makes them hard to compare.", "We review 85 papers from medicine, finance and language processing and organise the evaluation errors they describe into a single classification.", "We identify five types of errors; the most common is information leakage between training and test data.", "We propose a checklist for authors and reviewers."],
+    ],
+    w1aria: "Bar chart of two models with an adjustable axis start",
+    w1kom: r => `Bar B is ${r} times taller than bar A — yet the difference in results is only 0.006.`,
+    losuj: "Repeat the experiment (new runs)", pokazRozrzut: "Show mean ± standard deviation", jedenPrzebieg: "Show a single run only",
+    w2jeden: m => `In this run, model ${m} came out better. Click "Repeat" a few times.`,
+    w2nakl: "The dots are individual runs. The error bars (± standard deviation) overlap — the difference in means alone is not enough to call one model better.",
+    w2rozl: "The dots are individual runs. This time the error bars do not overlap. Repeat the experiment a few times — is it always like this?",
+    sym: (a, b) => `Simulation of 20,000 repetitions of the experiment: with a single run, the weaker model A wins in about ${a}% of repetitions; with the mean of 5 runs, in about ${b}%. Model B really is slightly better (0.918 vs 0.912 on average).`,
+    w2aria: "Results of individual runs of two models",
+    pokazWszystkie: "Show all 10 datasets", pokazWybrane: "Show only the datasets from the paper", zbior: "dataset",
+    w3wsz: (w, s) => `Across all 10 datasets the method wins in only ${w} cases. Mean advantage: ${s}.`,
+    w3wyb: (w, n) => `The paper shows 3 datasets and the method wins on each (${w} of ${n}). Are these all the datasets that were tried?`,
+    w3aria: "Advantage of the method over the baseline across datasets",
+    STR: [
+      ["The authors examined whether convolutional networks that detect pneumonia in chest X-rays work equally well in hospitals that did not provide the training data.", null],
+      ["They used more than 158,000 images from five hospitals in the United States.", "The images came from <strong>three</strong> hospital systems (NIH, Mount Sinai, Indiana University). \"Five\" is the number of internal–external comparisons. Error type: a mixed-up number."],
+      ["The model (a DenseNet-121 network) was trained on data from one or two hospital systems and tested both on data from the same hospitals and on data from the others.", null],
+      ["In three out of five comparisons, performance on external data was significantly lower.", null],
+      ["On data from its own hospitals, the model detected pneumonia with 99.95% accuracy.", "99.95% is the share of NIH images for which the model recognised the <strong>hospital</strong>, not the disease. Pneumonia detection performance (AUC) on internal data ranged from 0.750 to 0.931. Error type: a real number attached to the wrong thing — the hardest to catch."],
+      ["The authors also noted that the hospitals differ greatly in pneumonia prevalence, which may inflate the model's results.", null],
+      ["On this basis, the authors prove that neural networks are unsuitable for medical diagnosis.", "The authors recommend testing models on data from other sites before clinical use; they do <strong>not</strong> claim that networks are unsuitable. Error type: a generalisation stronger than in the paper."],
+    ],
+    strWynik: (t, z) => `Errors found: ${t} of 3` + (z ? `; correct sentences marked as wrong: ${z}.` : "."),
+    strLegenda: "Green — found, pink — correct sentences marked as wrong, red underline — missed error.",
+    kopiuj: "Copy template", skopiowano: "Copied", zaznaczono: "Selected — Ctrl+C",
+    SZABLON: `# [Authors, year] — [short title]
 
-<!-- ============================================================ -->
-<section id="zadanie">
-  <h2>Zadanie na następne zajęcia</h2>
-  <ol>
-    <li>Przeczytaj tekst Keshava „How to Read a Paper” (2 strony).</li>
-    <li>Wybierz jedną pracę z listy i zrób jej <strong>pierwsze przejście</strong> z minutnikiem.</li>
-    <li>Przynieś wypełnioną kartę 5 C i notatkę.</li>
-  </ol>
-  <ul class="prace">
-    <li><strong>Bastani i in. (2025).</strong> Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em> 122(26), e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122">doi:10.1073/pnas.2422633122</a></li>
-    <li><strong>Geirhos i in. (2020).</strong> Shortcut learning in deep neural networks. <em>Nature Machine Intelligence</em> 2(11), 665–673. Wersja otwarta: <a href="https://arxiv.org/abs/2004.07780">arXiv:2004.07780</a></li>
-    <li><strong>Kapoor, Narayanan (2023).</strong> Leakage and the reproducibility crisis in machine-learning-based science. <em>Patterns</em>. <a href="https://doi.org/10.1016/j.patter.2023.100804">doi:10.1016/j.patter.2023.100804</a></li>
-    <li><strong>Goodfellow, Shlens, Szegedy (2015).</strong> Explaining and harnessing adversarial examples. ICLR 2015. <a href="https://arxiv.org/abs/1412.6572">arXiv:1412.6572</a></li>
-    <li><strong>Kosmyna i in. (2025).</strong> Your brain on ChatGPT: Accumulation of cognitive debt when using an AI assistant for essay writing task. Preprint, <a href="https://arxiv.org/abs/2506.08872">arXiv:2506.08872</a></li>
-  </ul>
-  <p class="maly">Prace są różnych kategorii — eksperyment, przegląd, preprint. Kategoria to pierwsze z 5 C.</p>
-</section>
+Bibliographic data:
+  authors, year, title, journal/conference, volume(issue), pages, DOI
 
-</main>
+Main claim (one sentence, in your own words):
 
-<footer>dr inż. Paweł Róg · Uniwersytet SWPS · materiał do zajęć „Jak czytać pracę naukową”</footer>
+What it rests on (data, method, metric, comparison):
 
-<script>
-"use strict";
-const $ = id => document.getElementById(id);
-const pl = (v, d) => v.toFixed(d).replace(".", ",");
+Limitations (given by the authors / noticed by me):
+
+My assessment (strengths, weaknesses):
+
+To cite — and exactly where from (section, page, figure, table):
+  -
+
+To read from the references:
+  -
+`,
+    szablonAria: "Note template",
+  },
+};
+const t = k => T[L][k];
+const liczba = (v, d) => { const s = v.toFixed(d).replace("-", "−"); return L === "pl" ? s.replace(".", ",") : s; };
 
 // ================= minutnik =================
 let pozostalo = 600, zegar = null;
 function pokazCzas() { $("czas").textContent = `${String(Math.floor(pozostalo / 60)).padStart(2, "0")}:${String(pozostalo % 60).padStart(2, "0")}`; }
+function etykietaStart() { $("start").textContent = zegar ? t("pauza") : (pozostalo < 600 && pozostalo > 0 ? t("wznow") : t("start")); }
 $("start").onclick = () => {
-  if (zegar) { clearInterval(zegar); zegar = null; $("start").textContent = "Wznów"; return; }
-  $("start").textContent = "Pauza"; $("komMin").textContent = "";
+  if (zegar) { clearInterval(zegar); zegar = null; etykietaStart(); return; }
+  $("komMin").textContent = "";
   zegar = setInterval(() => {
     pozostalo--; pokazCzas();
-    if (pozostalo <= 0) { clearInterval(zegar); zegar = null; $("start").textContent = "Start"; $("start").disabled = true;
-      $("komMin").textContent = "Koniec! Odpowiedz na 5 C i zdecyduj: czytam dalej czy nie?"; $("komMin").className = "komunikat ok"; }
+    if (pozostalo <= 0) { clearInterval(zegar); zegar = null; etykietaStart(); $("start").disabled = true;
+      $("komMin").dataset.koniec = 1; $("komMin").textContent = t("koniecMin"); $("komMin").className = "komunikat ok"; }
   }, 1000);
+  etykietaStart();
 };
-$("reset").onclick = () => { clearInterval(zegar); zegar = null; pozostalo = 600; pokazCzas(); $("start").textContent = "Start"; $("start").disabled = false; $("komMin").textContent = "";
-  document.querySelectorAll("#kroki input").forEach(c => c.checked = false); };
+$("reset").onclick = () => { clearInterval(zegar); zegar = null; pozostalo = 600; pokazCzas(); $("start").disabled = false; delete $("komMin").dataset.koniec; $("komMin").textContent = "";
+  document.querySelectorAll("#kroki input").forEach(c => c.checked = false); etykietaStart(); };
 
 // ================= abstrakty =================
-const ROLE = ["kontekst", "luka", "metoda", "wynik", "znaczenie"];
-const KAT = ["nowa metoda", "pomiar / eksperyment", "przegląd"];
-const ABSTRAKTY = [
-  { t: "Abstrakt A", kat: 0, z: [
-    ["Rozpoznawanie pisma odręcznego wymaga dużych zbiorów oznaczonych danych.", 0],
-    ["Dla rzadkich alfabetów takich zbiorów zwykle brakuje.", 1],
-    ["Proponujemy metodę, która uczy się na kilkuset przykładach, tworząc dodatkowe próbki przez deformację znaków.", 2],
-    ["Na trzech zbiorach danych metoda poprawia trafność o 4–7 punktów procentowych względem tego samego modelu bez deformacji.", 3],
-    ["Metoda może ułatwić digitalizację archiwów w językach o niewielkiej liczbie użytkowników.", 4],
-  ]},
-  { t: "Abstrakt B", kat: 1, z: [
-    ["Studenci coraz częściej używają asystentów AI do pisania kodu.", 0],
-    ["Niewiele wiadomo o tym, jak wpływa to na umiejętność samodzielnego szukania błędów.", 1],
-    ["Porównaliśmy dwie grupy studentów pierwszego roku (łącznie 120 osób): jedna przez semestr mogła korzystać z asystenta, druga nie.", 2],
-    ["W końcowym teście bez asystenta grupa, która z niego korzystała, znajdowała o 18% mniej błędów w kodzie.", 3],
-    ["Wyniki sugerują, że kursy programowania powinny jasno określać, kiedy korzystanie z asystenta jest dozwolone.", 4],
-  ]},
-  { t: "Abstrakt C", kat: 2, z: [
-    ["Modele uczenia maszynowego bywają oceniane na danych, które nie oddają warunków ich użycia.", 0],
-    ["Problemy te są opisywane w różnych dziedzinach pod różnymi nazwami, co utrudnia ich porównanie.", 1],
-    ["Przeglądamy 85 prac z medycyny, finansów i przetwarzania języka i porządkujemy opisane w nich błędy oceny modeli w jedną klasyfikację.", 2],
-    ["Wyróżniamy pięć typów błędów; najczęstszy jest wyciek informacji między danymi treningowymi a testowymi.", 3],
-    ["Proponujemy listę kontrolną dla autorów i recenzentów.", 4],
-  ]},
-];
-// zdania w pomieszanej kolejności? Nie — kolejność jest częścią struktury; mieszamy tylko odpowiedzi do wyboru.
-ABSTRAKTY.forEach((a, ai) => {
-  const el = document.createElement("div"); el.className = "abstrakt";
-  el.innerHTML = `<h3>${a.t}</h3>` + a.z.map(([t], zi) =>
-    `<div class="zdanie"><div>${t}</div><select aria-label="rola zdania ${zi + 1}"><option value="">— wybierz rolę —</option>${ROLE.map((r, k) => `<option value="${k}">${r}</option>`).join("")}</select></div>`).join("") +
-    `<p style="margin:0.8rem 0 0.2rem"><strong>Kategoria pracy:</strong></p><div class="kategorie">${KAT.map((k, i) => `<label><input type="radio" name="kat${ai}" value="${i}"> ${k}</label>`).join("")}</div>
-     <div class="przyciski"><button class="glowny">Sprawdź</button></div><div class="komunikat"></div>`;
-  const kom = el.querySelector(".komunikat");
-  el.querySelector("button").onclick = () => {
-    let ok = 0;
-    el.querySelectorAll("select").forEach((s, i) => { const d = +s.value === a.z[i][1] && s.value !== ""; s.className = d ? "ok" : "zle"; if (d) ok++; });
-    const kw = el.querySelector(`input[name=kat${ai}]:checked`), kOk = kw && +kw.value === a.kat;
-    kom.textContent = `Role: ${ok} / 5. Kategoria: ${kOk ? "dobrze" : "to " + KAT[a.kat]}.` + (ok === 5 && kOk ? " Świetnie!" : "");
-    kom.className = "komunikat " + (ok === 5 && kOk ? "ok" : "");
-  };
-  $("abstraktyLista").appendChild(el);
-});
+const KAT_OK = [0, 1, 2];   // abstrakt A — nowa metoda, B — pomiar, C — przegląd
+const stanAbs = [0, 1, 2].map(() => ({ role: Array(5).fill(""), kat: null, sprawdzone: false }));
+function rysujAbstrakty() {
+  const lista = $("abstraktyLista"); lista.innerHTML = "";
+  ["A", "B", "C"].forEach((lit, ai) => {
+    const st = stanAbs[ai], el = document.createElement("div"); el.className = "abstrakt";
+    el.innerHTML = `<h3>${t("abstrakt")} ${lit}</h3>` + t("ABS")[ai].map((zd, zi) =>
+      `<div class="zdanie"><div>${zd}</div><select aria-label="${t("abstrakt")} ${lit}, ${zi + 1}"><option value="">${t("wybierz")}</option>${t("role").map((r, k) => `<option value="${k}">${r}</option>`).join("")}</select></div>`).join("") +
+      `<p style="margin:0.8rem 0 0.2rem"><strong>${t("katTyt")}</strong></p><div class="kategorie">${t("kat").map((k, i) => `<label><input type="radio" name="kat${ai}" value="${i}"> ${k}</label>`).join("")}</div>
+       <div class="przyciski"><button class="glowny">${t("sprawdz")}</button></div><div class="komunikat"></div>`;
+    const sels = el.querySelectorAll("select"), kom = el.querySelector(".komunikat");
+    sels.forEach((s, i) => { s.value = st.role[i]; s.onchange = () => { st.role[i] = s.value; }; });
+    el.querySelectorAll(`input[name=kat${ai}]`).forEach(r => { if (st.kat !== null && +r.value === st.kat) r.checked = true; r.onchange = () => { st.kat = +r.value; }; });
+    const ocen = () => {
+      let ok = 0;
+      sels.forEach((s, i) => { const d = s.value !== "" && +s.value === i; s.className = d ? "ok" : "zle"; if (d) ok++; });
+      const kOk = st.kat === KAT_OK[ai];
+      kom.textContent = t("wynikAbs")(ok, kOk, t("kat")[KAT_OK[ai]]);
+      kom.className = "komunikat " + (ok === 5 && kOk ? "ok" : "");
+    };
+    el.querySelector("button").onclick = () => { st.sprawdzone = true; ocen(); };
+    if (st.sprawdzone) ocen();
+    lista.appendChild(el);
+  });
+}
 
 // ================= wykresy (SVG) =================
-const NS = "http://www.w3.org/2000/svg";
-function svg(el, html) { el.innerHTML = html; }
 const KOL = { a: "#4f7aa3", b: "#c6505f", g: "#2e7d32", s: "#6b7280", siatka: "#e3e5e8" };
 function osY(x0, x1, Y, ticks, fmt) {
   return ticks.map(v => `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="${KOL.siatka}"/><text x="${x0 - 8}" y="${Y(v) + 4}" font-size="12" fill="${KOL.s}" text-anchor="end">${fmt(v)}</text>`).join("");
 }
-function zakresTicks(lo, hi, n = 5) { const t = []; for (let i = 0; i <= n; i++) t.push(lo + (hi - lo) * i / n); return t; }
+const zakres = (lo, hi, n = 5) => Array.from({ length: n + 1 }, (_, i) => lo + (hi - lo) * i / n);
 
-// Pułapka 1
 function w1() {
   const lo = +$("osMin").value, hi = lo >= 0.9 ? 0.92 : 1, x0 = 70, x1 = 620, y0 = 260, y1 = 20;
-  $("oOs").textContent = pl(lo, 2);
+  $("oOs").textContent = liczba(lo, 2);
   const Y = v => y0 - (v - lo) / (hi - lo) * (y0 - y1);
-  const d = [["Model A", 0.912, KOL.a], ["Model B", 0.918, KOL.b]];
-  let h = osY(x0, x1, Y, zakresTicks(lo, hi), v => pl(v, hi - lo < 0.1 ? 3 : 2));
-  d.forEach(([n, v, k], i) => { const x = x0 + 90 + i * 240; h += `<rect x="${x}" y="${Y(v)}" width="150" height="${y0 - Y(v)}" fill="${k}"/><text x="${x + 75}" y="${y0 + 22}" font-size="14" text-anchor="middle">${n}</text><text x="${x + 75}" y="${Y(v) - 6}" font-size="13" text-anchor="middle" fill="${KOL.s}">${pl(v, 3)}</text>`; });
+  let h = osY(x0, x1, Y, zakres(lo, hi), v => liczba(v, hi - lo < 0.1 ? 3 : 2));
+  [["Model A", 0.912, KOL.a], ["Model B", 0.918, KOL.b]].forEach(([n, v, k], i) => { const x = x0 + 90 + i * 240;
+    h += `<rect x="${x}" y="${Y(v)}" width="150" height="${y0 - Y(v)}" fill="${k}"/><text x="${x + 75}" y="${y0 + 22}" font-size="14" text-anchor="middle">${n}</text><text x="${x + 75}" y="${Y(v) - 6}" font-size="13" text-anchor="middle" fill="${KOL.s}">${liczba(v, 3)}</text>`; });
   h += `<line x1="${x0}" x2="${x0}" y1="${y1}" y2="${y0}" stroke="${KOL.s}"/>`;
-  const ratio = (0.918 - lo) / (0.912 - lo);
-  svg($("w1"), h);
-  $("kom1").textContent = `Słupek B jest ${pl(ratio, 2)} razy wyższy niż słupek A — a różnica wyników to tylko 0,006.`;
+  $("w1").innerHTML = h; $("w1").setAttribute("aria-label", t("w1aria"));
+  $("kom1").textContent = t("w1kom")(liczba((0.918 - lo) / (0.912 - lo), 2));
 }
-$("osMin").addEventListener("input", w1); w1();
+$("osMin").addEventListener("input", w1);
 
-// Pułapka 2
-function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function gauss() { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
 const MA = 0.912, SA = 0.006, MB = 0.918, SB = 0.007, N = 5;
 let przebA = [], przebB = [], pokazRozrzut = false;
 function losuj2() { przebA = Array.from({ length: N }, () => MA + SA * gauss()); przebB = Array.from({ length: N }, () => MB + SB * gauss()); }
@@ -302,103 +421,116 @@ const srednia = a => a.reduce((s, v) => s + v, 0) / a.length;
 const odch = a => { const m = srednia(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); };
 function w2() {
   const lo = 0.89, hi = 0.94, x0 = 70, x1 = 620, y0 = 260, y1 = 20, Y = v => y0 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (y0 - y1);
-  let h = osY(x0, x1, Y, zakresTicks(lo, hi, 5), v => pl(v, 2)) + `<line x1="${x0}" x2="${x0}" y1="${y1}" y2="${y0}" stroke="${KOL.s}"/>`;
+  let h = osY(x0, x1, Y, zakres(lo, hi, 5), v => liczba(v, 2)) + `<line x1="${x0}" x2="${x0}" y1="${y1}" y2="${y0}" stroke="${KOL.s}"/>`;
   [["Model A", przebA, KOL.a], ["Model B", przebB, KOL.b]].forEach(([n, p, k], i) => {
     const xc = x0 + 165 + i * 240;
     if (!pokazRozrzut) {
       const v = p[0];
-      h += `<rect x="${xc - 75}" y="${Y(v)}" width="150" height="${y0 - Y(v)}" fill="${k}"/><text x="${xc}" y="${Y(v) - 6}" font-size="13" text-anchor="middle" fill="${KOL.s}">${pl(v, 3)}</text>`;
+      h += `<rect x="${xc - 75}" y="${Y(v)}" width="150" height="${y0 - Y(v)}" fill="${k}"/><text x="${xc}" y="${Y(v) - 6}" font-size="13" text-anchor="middle" fill="${KOL.s}">${liczba(v, 3)}</text>`;
     } else {
       const m = srednia(p), s = odch(p);
       h += `<rect x="${xc - 75}" y="${Y(m)}" width="150" height="${y0 - Y(m)}" fill="${k}" opacity="0.35"/>`;
       p.forEach((v, j) => h += `<circle cx="${xc - 40 + j * 20}" cy="${Y(v)}" r="5" fill="${k}" stroke="#fff" stroke-width="1.5"/>`);
       h += `<line x1="${xc}" x2="${xc}" y1="${Y(m + s)}" y2="${Y(m - s)}" stroke="#111" stroke-width="2"/><line x1="${xc - 14}" x2="${xc + 14}" y1="${Y(m + s)}" y2="${Y(m + s)}" stroke="#111" stroke-width="2"/><line x1="${xc - 14}" x2="${xc + 14}" y1="${Y(m - s)}" y2="${Y(m - s)}" stroke="#111" stroke-width="2"/>`;
-      h += `<text x="${xc + 80}" y="${Y(m) + 4}" font-size="13" fill="${KOL.s}">${pl(m, 3)} ± ${pl(s, 3)}</text>`;
+      h += `<text x="${xc + 80}" y="${Y(m) + 4}" font-size="13" fill="${KOL.s}">${liczba(m, 3)} ± ${liczba(s, 3)}</text>`;
     }
     h += `<text x="${xc}" y="${y0 + 22}" font-size="14" text-anchor="middle">${n}</text>`;
   });
-  svg($("w2"), h);
-  const k = $("kom2");
-  if (!pokazRozrzut) { const lepszy = przebB[0] > przebA[0] ? "B" : "A"; k.textContent = `W tym przebiegu lepszy wyszedł model ${lepszy}. Kliknij „Powtórz” kilka razy.`; k.className = "komunikat"; }
-  else {
-    const ma = srednia(przebA), mb = srednia(przebB), sa = odch(przebA), sb = odch(przebB), nakl = ma + sa >= mb - sb && mb + sb >= ma - sa;
-    k.textContent = "Kropki to pojedyncze przebiegi. " + (nakl
-      ? "Słupki błędu (± odchylenie) się nakładają — sama różnica średnich nie wystarcza, żeby uznać jeden model za lepszy."
-      : "Tym razem słupki błędu się nie nakładają. Powtórz eksperyment kilka razy — czy zawsze tak jest?");
-    k.className = "komunikat";
-  }
+  $("w2").innerHTML = h; $("w2").setAttribute("aria-label", t("w2aria"));
+  $("losuj2").textContent = t("losuj");
+  $("rozrzut").textContent = pokazRozrzut ? t("jedenPrzebieg") : t("pokazRozrzut");
+  if (!pokazRozrzut) $("kom2").textContent = t("w2jeden")(przebB[0] > przebA[0] ? "B" : "A");
+  else { const ma = srednia(przebA), mb = srednia(przebB), sa = odch(przebA), sb = odch(przebB);
+    $("kom2").textContent = (ma + sa >= mb - sb && mb + sb >= ma - sa) ? t("w2nakl") : t("w2rozl"); }
+  $("sym2").textContent = t("sym")(symulacja[0], symulacja[1]);
 }
 $("losuj2").onclick = () => { losuj2(); w2(); };
-$("rozrzut").onclick = () => { pokazRozrzut = !pokazRozrzut; $("rozrzut").textContent = pokazRozrzut ? "Pokaż tylko jeden przebieg" : "Pokaż średnią ± odchylenie"; w2(); };
-// symulacja: jak często A wygrywa
-(() => {
+$("rozrzut").onclick = () => { pokazRozrzut = !pokazRozrzut; w2(); };
+const symulacja = (() => {
   let raz = 0, piec = 0; const R = 20000;
   for (let r = 0; r < R; r++) {
     if (MA + SA * gauss() > MB + SB * gauss()) raz++;
     let sa = 0, sb = 0; for (let i = 0; i < N; i++) { sa += MA + SA * gauss(); sb += MB + SB * gauss(); }
     if (sa > sb) piec++;
   }
-  $("sym2").textContent = `Symulacja 20 000 powtórzeń eksperymentu: przy jednym przebiegu słabszy model A wygrywa w ok. ${Math.round(100 * raz / R)}% powtórzeń, przy średniej z 5 przebiegów — w ok. ${Math.round(100 * piec / R)}%. Model B jest naprawdę nieco lepszy (średnio 0,918 wobec 0,912).`;
+  return [Math.round(100 * raz / R), Math.round(100 * piec / R)];
 })();
-losuj2(); w2();
+losuj2();
 
-// Pułapka 3
 const ZB = [0.06, -0.03, -0.02, 0.04, -0.04, 0.01, 0.05, -0.05, -0.01, -0.02], WYBRANE = [0, 3, 6];
 let wszystkie = false;
 function w3() {
   const idx = wszystkie ? ZB.map((_, i) => i) : WYBRANE, lo = -0.07, hi = 0.07, x0 = 70, x1 = 620, y0 = 260, y1 = 20;
   const Y = v => y0 - (v - lo) / (hi - lo) * (y0 - y1), szer = (x1 - x0) / idx.length;
-  let h = osY(x0, x1, Y, [-0.06, -0.03, 0, 0.03, 0.06], v => (v > 0.0001 ? "+" : "") + pl(v, 2));
+  let h = osY(x0, x1, Y, [-0.06, -0.03, 0, 0.03, 0.06], v => (v > 0.0001 ? "+" : "") + liczba(v, 2));
   h += `<line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="#111"/>`;
   idx.forEach((i, j) => { const v = ZB[i], x = x0 + j * szer + szer * 0.2, w = szer * 0.6;
     h += `<rect x="${x}" y="${Math.min(Y(v), Y(0))}" width="${w}" height="${Math.abs(Y(v) - Y(0))}" fill="${v > 0 ? KOL.g : KOL.b}"/><text x="${x + w / 2}" y="${y0 + 22}" font-size="13" text-anchor="middle">${i + 1}</text>`; });
-  h += `<text x="${x0}" y="${y0 + 40}" font-size="12" fill="${KOL.s}">zbiór danych</text>`;
-  svg($("w3"), h);
+  h += `<text x="${x0}" y="${y0 + 40}" font-size="12" fill="${KOL.s}">${t("zbior")}</text>`;
+  $("w3").innerHTML = h; $("w3").setAttribute("aria-label", t("w3aria"));
   const wyg = idx.filter(i => ZB[i] > 0).length;
-  $("kom3").textContent = wszystkie
-    ? `Na wszystkich 10 zbiorach metoda wygrywa tylko w ${wyg} przypadkach. Średnia przewaga: ${pl(ZB.reduce((s, v) => s + v, 0) / ZB.length, 3).replace("-", "−")}.`
-    : `W artykule pokazano 3 zbiory i metoda wygrywa na każdym (${wyg} na ${idx.length}). Czy to wszystkie zbiory, które sprawdzono?`;
+  $("kom3").textContent = wszystkie ? t("w3wsz")(wyg, liczba(ZB.reduce((s, v) => s + v, 0) / ZB.length, 3)) : t("w3wyb")(wyg, idx.length);
   $("kom3").className = "komunikat " + (wszystkie ? "zle" : "");
-  $("wszystkie").textContent = wszystkie ? "Pokaż tylko zbiory z artykułu" : "Pokaż wszystkie 10 zbiorów";
+  $("wszystkie").textContent = wszystkie ? t("pokazWybrane") : t("pokazWszystkie");
 }
-$("wszystkie").onclick = () => { wszystkie = !wszystkie; w3(); }; w3();
+$("wszystkie").onclick = () => { wszystkie = !wszystkie; w3(); };
 
 // ================= streszczenie z błędami =================
-const STR = [
-  ["Autorzy sprawdzili, czy sieci konwolucyjne wykrywające zapalenie płuc na zdjęciach rentgenowskich klatki piersiowej działają równie dobrze w szpitalach, z których nie pochodziły dane treningowe.", null],
-  ["Wykorzystali ponad 158 tysięcy zdjęć z pięciu szpitali w Stanach Zjednoczonych.", "Zdjęcia pochodziły z <strong>trzech</strong> systemów szpitalnych (NIH, Mount Sinai, Indiana University). „Pięć” to liczba porównań wewnętrzny–zewnętrzny. Typ błędu: pomylona liczba."],
-  ["Model (sieć DenseNet-121) trenowano na danych z jednego albo dwóch systemów szpitalnych i testowano zarówno na danych z tych samych szpitali, jak i z pozostałych.", null],
-  ["W trzech z pięciu porównań skuteczność na danych zewnętrznych była istotnie niższa.", null],
-  ["Na danych z własnych szpitali model wykrywał zapalenie płuc z dokładnością 99,95%.", "99,95% to odsetek zdjęć z NIH, dla których model rozpoznał <strong>szpital</strong>, a nie chorobę. Skuteczność w wykrywaniu zapalenia płuc (AUC) na danych wewnętrznych wynosiła od 0,750 do 0,931. Typ błędu: prawdziwa liczba przypisana do złej rzeczy — najtrudniejszy do wychwycenia."],
-  ["Autorzy zauważyli też, że szpitale bardzo różnią się częstością zapalenia płuc, co może zawyżać wyniki modelu.", null],
-  ["Na tej podstawie autorzy dowodzą, że sieci neuronowe nie nadają się do diagnostyki medycznej.", "Autorzy zalecają sprawdzanie modeli na danych z innych miejsc przed użyciem klinicznym; <strong>nie</strong> twierdzą, że sieci się nie nadają. Typ błędu: uogólnienie mocniejsze niż w pracy."],
-];
+let wybraneStr = new Set(), sprawdzoneStr = false;
 function rysujStr() {
-  $("str").innerHTML = STR.map(([t], i) => `<span class="zd" data-i="${i}" tabindex="0" role="button" aria-pressed="false">${t}</span>`).join(" ");
-  $("str").querySelectorAll(".zd").forEach(s => {
-    const przel = () => { if ($("str").dataset.sprawdzone) return; s.classList.toggle("wybrane"); s.setAttribute("aria-pressed", s.classList.contains("wybrane")); };
+  const STR = t("STR");
+  $("str").innerHTML = STR.map(([zd], i) => `<span class="zd" data-i="${i}" tabindex="0" role="button" aria-pressed="${wybraneStr.has(i)}">${zd}</span>`).join(" ");
+  const spans = [...$("str").querySelectorAll(".zd")];
+  spans.forEach((s, i) => {
+    if (!sprawdzoneStr && wybraneStr.has(i)) s.classList.add("wybrane");
+    const przel = () => { if (sprawdzoneStr) return; wybraneStr.has(i) ? wybraneStr.delete(i) : wybraneStr.add(i); s.classList.toggle("wybrane"); s.setAttribute("aria-pressed", wybraneStr.has(i)); };
     s.onclick = przel; s.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); przel(); } };
   });
-  delete $("str").dataset.sprawdzone; $("komStr").textContent = ""; $("wyjStr").innerHTML = "";
-}
-$("sprawdzStr").onclick = () => {
-  const spans = [...$("str").querySelectorAll(".zd")]; let traf = 0, zle = 0;
-  spans.forEach((s, i) => { const wyb = s.classList.contains("wybrane"), blad = STR[i][1] !== null; s.classList.remove("wybrane");
+  $("sprawdzStr").textContent = t("sprawdz"); $("resetStr").textContent = t("odNowa");
+  if (!sprawdzoneStr) { $("komStr").textContent = ""; $("wyjStr").innerHTML = ""; return; }
+  let traf = 0, zle = 0;
+  spans.forEach((s, i) => { const wyb = wybraneStr.has(i), blad = STR[i][1] !== null;
     if (wyb && blad) { s.classList.add("trafione"); traf++; } else if (wyb && !blad) { s.classList.add("chybione"); zle++; } else if (!wyb && blad) s.classList.add("pominiete"); });
-  $("str").dataset.sprawdzone = 1;
-  $("komStr").textContent = `Znalezione błędy: ${traf} z 3` + (zle ? `, zdania poprawne oznaczone jako błędne: ${zle}.` : ".");
+  $("komStr").textContent = t("strWynik")(traf, zle);
   $("komStr").className = "komunikat " + (traf === 3 && !zle ? "ok" : "");
-  $("wyjStr").innerHTML = "<ol>" + STR.filter(([, w]) => w).map(([t, w]) => `<li><em>„${t}”</em><br>${w}</li>`).join("") + "</ol><p class='maly'>Zielone — trafione, różowe — poprawne zdania oznaczone jako błędne, czerwone podkreślenie — pominięty błąd.</p>";
-};
-$("resetStr").onclick = rysujStr; rysujStr();
+  $("wyjStr").innerHTML = "<ol>" + STR.filter(([, w]) => w).map(([zd, w]) => `<li><em>${L === "pl" ? "„" + zd + "”" : "“" + zd + "”"}</em><br>${w}</li>`).join("") + `</ol><p class="maly">${t("strLegenda")}</p>`;
+}
+$("sprawdzStr").onclick = () => { sprawdzoneStr = true; rysujStr(); };
+$("resetStr").onclick = () => { sprawdzoneStr = false; wybraneStr = new Set(); rysujStr(); };
 
 // ================= szablon =================
 $("kopiuj").onclick = async () => {
   const b = $("kopiuj");
-  try { await navigator.clipboard.writeText($("szablon").value); b.textContent = "Skopiowano"; }
-  catch { $("szablon").select(); b.textContent = "Zaznaczono — Ctrl+C"; }
-  setTimeout(() => b.textContent = "Kopiuj szablon", 1800);
+  try { await navigator.clipboard.writeText($("szablon").value); b.textContent = t("skopiowano"); }
+  catch { $("szablon").select(); b.textContent = t("zaznaczono"); }
+  setTimeout(() => b.textContent = t("kopiuj"), 1800);
 };
+
+// ================= przełącznik języka =================
+function ustawJezyk(j, zapisz) {
+  L = j === "en" ? "en" : "pl";
+  document.documentElement.lang = L;
+  document.title = t("tytul");
+  document.querySelector('meta[name="description"]').setAttribute("content", t("opis"));
+  document.querySelectorAll("[data-jezyk]").forEach(b => b.setAttribute("aria-pressed", b.dataset.jezyk === L));
+  etykietaStart(); $("reset").textContent = t("odNowa");
+  if ($("komMin").dataset.koniec) $("komMin").textContent = t("koniecMin");
+  rysujAbstrakty(); w1(); w2(); w3(); rysujStr();
+  $("szablon").value = t("SZABLON"); $("szablon").setAttribute("aria-label", t("szablonAria"));
+  $("kopiuj").textContent = t("kopiuj");
+  if (zapisz) {
+    try { localStorage.setItem("ka-jezyk", L); } catch {}
+    const u = new URL(location.href); if (L === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+    try { history.replaceState(null, "", u); } catch {}
+  }
+}
+document.querySelectorAll("[data-jezyk]").forEach(b => b.onclick = () => ustawJezyk(b.dataset.jezyk, true));
+let poczatkowy = "pl";
+try { poczatkowy = localStorage.getItem("ka-jezyk") || "pl"; } catch {}
+const zAdresu = new URLSearchParams(location.search).get("lang");
+if (zAdresu === "en" || zAdresu === "pl") poczatkowy = zAdresu;
+pokazCzas();
+ustawJezyk(poczatkowy, false);
 </script>
 </body>
 </html>

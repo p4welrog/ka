@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-tytul-pl="Jak oceniać twierdzenia o AI" data-tytul-en="How to evaluate claims about AI"
+  data-opis-pl="Interaktywny materiał do wykładu: pięć pytań, czerwone flagi, hierarchia źródeł i sprawdzanie cytowań."
+  data-opis-en="Interactive lecture material: five questions, red flags, the hierarchy of sources and checking citations.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,6 +29,7 @@
   .zrodla-lista button.wybrany .poz { background: var(--granat); color: #fff; }
   .cyt { font-size: 0.95rem; padding: 0.6rem 0.8rem; border: 1px solid var(--linia); border-radius: 5px; margin: 0.5rem 0; display: flex; gap: 0.7rem; align-items: flex-start; }
   .cyt button { flex: none; font-size: 0.85rem; padding: 0.25rem 0.6rem; }
+  .cyt > div { min-width: 0; overflow-wrap: anywhere; }
   .cyt.dobrze { background: #e5f1e6; border-color: var(--zielony); }
   .cyt.zle { background: var(--akcent-jasny); border-color: var(--czerwony); }
 </style>
@@ -34,20 +37,25 @@
 <body>
 
 <nav class="nav">
-  <a class="marka" href="index.html">Kompetencje akademickie · AI</a>
-  <a href="reprezentacja.html">Reprezentacja</a>
-  <a href="przeszukiwanie.html">Przeszukiwanie</a>
-  <a href="uczenie.html">Uczenie</a>
-  <a href="pulapki.html">Pułapki</a>
-  <a href="ocena.html">Ocena twierdzeń</a>
-  <a href="ai-w-nauce.html">AI w nauce</a>
+  <a class="marka" href="index.html"><span data-l="pl">Kompetencje akademickie · AI</span><span data-l="en">Academic Skills · AI</span></a>
+  <a href="reprezentacja.html"><span data-l="pl">Reprezentacja</span><span data-l="en">Representation</span></a>
+  <a href="przeszukiwanie.html"><span data-l="pl">Przeszukiwanie</span><span data-l="en">Search</span></a>
+  <a href="uczenie.html"><span data-l="pl">Uczenie</span><span data-l="en">Learning</span></a>
+  <a href="pulapki.html"><span data-l="pl">Pułapki</span><span data-l="en">Pitfalls</span></a>
+  <a href="ocena.html"><span data-l="pl">Ocena twierdzeń</span><span data-l="en">Evaluating claims</span></a>
+  <a href="ai-w-nauce.html"><span data-l="pl">AI w nauce</span><span data-l="en">AI in learning</span></a>
+  <span class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" aria-pressed="true" lang="pl">PL</button>
+    <button type="button" data-jezyk="en" aria-pressed="false" lang="en">EN</button>
+  </span>
 </nav>
 
 <header class="dzial">
   <div class="wnetrze">
     <div class="numer">6</div>
-    <h1>Jak oceniać twierdzenia o AI</h1>
-    <p>Pięć pytań, osiem czerwonych flag i jedno ćwiczenie ze zmyślonym cytatem. Narzędzia, które przydadzą Ci się przy każdej pracy naukowej — nie tylko o AI.</p>
+    <h1><span data-l="pl">Jak oceniać twierdzenia o AI</span><span data-l="en">How to evaluate claims about AI</span></h1>
+    <p data-l="pl">Pięć pytań, osiem czerwonych flag i jedno ćwiczenie ze zmyślonym cytatem. Narzędzia, które przydadzą Ci się przy każdej pracy naukowej — nie tylko o AI.</p>
+    <p data-l="en">Five questions, eight red flags and one exercise with a made-up citation. Tools you will need for every research paper — not only about AI.</p>
   </div>
 </header>
 
@@ -55,109 +63,143 @@
 
 <!-- ============================================================ -->
 <section id="piec">
-  <h2><span class="krok">Krok 1</span>Pięć pytań do każdej pracy i każdego nagłówka</h2>
-  <div class="karty pytania">
+  <h2><span class="krok"><span data-l="pl">Krok 1</span><span data-l="en">Step 1</span></span><span data-l="pl">Pięć pytań do każdej pracy i każdego nagłówka</span><span data-l="en">Five questions for every paper and every headline</span></h2>
+  <div class="karty pytania" data-l="pl">
     <div class="karta"><h3>Twierdzenie</h3><p>Co dokładnie twierdzą autorzy? Czy nagłówek mówi to samo?</p></div>
     <div class="karta"><h3>Dane</h3><p>Skąd pochodzą? Ile ich jest? Czy dane testowe są naprawdę oddzielone od treningowych?</p></div>
     <div class="karta"><h3>Punkt odniesienia</h3><p>W porównaniu z czym? Z prostym modelem, z człowiekiem, z losowaniem?</p></div>
     <div class="karta"><h3>Miara</h3><p>Trafność, czułość, precyzja…? Czy pasuje do problemu?</p></div>
     <div class="karta"><h3>Ablacje i powtórzenia</h3><p>Co się dzieje, gdy usuniemy jeden element? Przy innym losowaniu? Na innych danych?</p></div>
   </div>
+  <div class="karty pytania" data-l="en">
+    <div class="karta"><h3>Claim</h3><p>What exactly do the authors claim? Does the headline say the same?</p></div>
+    <div class="karta"><h3>Data</h3><p>Where do they come from? How much is there? Is the test data really separate from the training data?</p></div>
+    <div class="karta"><h3>Baseline</h3><p>Compared with what? A simple model, a human, chance?</p></div>
+    <div class="karta"><h3>Metric</h3><p>Accuracy, sensitivity, precision…? Does it fit the problem?</p></div>
+    <div class="karta"><h3>Ablations and repeats</h3><p>What happens when one component is removed? With another random draw? On other data?</p></div>
+  </div>
 </section>
 
 <!-- ============================================================ -->
 <section id="przypadki">
-  <h2><span class="krok">Krok 2</span>Znajdź czerwone flagi</h2>
-  <p>Przy każdym przypadku zaznacz flagi, które widzisz, i kliknij „Sprawdź”. Nagłówki są <strong>przykładowe</strong> — tak mogłyby wyglądać w mediach. Opisy badań są prawdziwe, z wyjątkiem przypadku oznaczonego jako fikcyjny.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 2</span><span data-l="en">Step 2</span></span><span data-l="pl">Znajdź czerwone flagi</span><span data-l="en">Find the red flags</span></h2>
+  <p data-l="pl">Przy każdym przypadku zaznacz flagi, które widzisz, i kliknij „Sprawdź”. Nagłówki są <strong>przykładowe</strong> — tak mogłyby wyglądać w mediach. Opisy badań są prawdziwe, z wyjątkiem przypadku oznaczonego jako fikcyjny.</p>
+  <p data-l="en">For each case tick the flags you see and click "Check". The headlines are <strong>examples</strong> — this is how they might look in the media. The study descriptions are real, except for the case marked as fictional.</p>
   <div id="przyp"></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="hierarchia">
-  <h2><span class="krok">Krok 3</span>Ile kontroli przeszło to twierdzenie?</h2>
-  <p>Ułóż źródła od tego, które przeszło <strong>najwięcej</strong> niezależnej kontroli, do tego, które przeszło <strong>najmniej</strong>. Klikaj po kolei.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 3</span><span data-l="en">Step 3</span></span><span data-l="pl">Ile kontroli przeszło to twierdzenie?</span><span data-l="en">How much checking has this claim been through?</span></h2>
+  <p data-l="pl">Ułóż źródła od tego, które przeszło <strong>najwięcej</strong> niezależnej kontroli, do tego, które przeszło <strong>najmniej</strong>. Klikaj po kolei.</p>
+  <p data-l="en">Order the sources from the one that has been through the <strong>most</strong> independent checking to the one that has been through the <strong>least</strong>. Click them in turn.</p>
   <div class="panel">
     <div class="zrodla-lista" id="zrodla"></div>
-    <div class="przyciski"><button id="zrodlaReset">Od nowa</button></div>
+    <div class="przyciski"><button id="zrodlaReset"><span data-l="pl">Od nowa</span><span data-l="en">Start again</span></button></div>
     <div id="komZr" class="komunikat"></div>
   </div>
-  <details>
+  <details data-l="pl">
     <summary>Czy recenzowana praca zawsze jest wiarygodna?</summary>
     <div class="odp"><p>Nie. Recenzja to kontrola, nie gwarancja — prace z wyciekiem danych (zobacz <a href="pulapki.html">materiał 5</a>) przechodziły recenzję w dobrych czasopismach. A preprint może być znakomity. Hierarchia mówi, <strong>ile niezależnych osób sprawdziło</strong> twierdzenie, zanim do Ciebie dotarło — i jak ostrożnie je traktować.</p></div>
+  </details>
+  <details data-l="en">
+    <summary>Is a peer-reviewed paper always reliable?</summary>
+    <div class="odp"><p>No. Peer review is a check, not a guarantee — papers with data leakage (see <a href="pulapki.html">material 5</a>) passed review in good journals. And a preprint can be excellent. The hierarchy tells you <strong>how many independent people checked</strong> a claim before it reached you — and how cautiously to treat it.</p></div>
   </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="cytaty">
-  <h2><span class="krok">Krok 4</span>Która pozycja jest zmyślona?</h2>
-  <p>Poprosiliśmy o literaturę na temat wiarygodności modeli AI i dostaliśmy trzy pozycje. <strong>Jedną z nich wymyśliliśmy celowo na potrzeby tego ćwiczenia.</strong> Która to? Zanim klikniesz — spróbuj ją sprawdzić w wyszukiwarce.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 4</span><span data-l="en">Step 4</span></span><span data-l="pl">Która pozycja jest zmyślona?</span><span data-l="en">Which reference is made up?</span></h2>
+  <p data-l="pl">Poprosiliśmy o literaturę na temat wiarygodności modeli AI i dostaliśmy trzy pozycje. <strong>Jedną z nich wymyśliliśmy celowo na potrzeby tego ćwiczenia.</strong> Która to? Zanim klikniesz — spróbuj ją sprawdzić w wyszukiwarce.</p>
+  <p data-l="en">We asked for literature on the reliability of AI models and got three references. <strong>We made one of them up on purpose for this exercise.</strong> Which one? Before you click — try checking it in a search engine.</p>
   <div class="panel" id="cytLista"></div>
   <div id="komCyt" class="komunikat"></div>
   <div class="ramka">
-    <span class="tytul">Jak sprawdzić pozycję bibliograficzną w 2 minuty</span>
-    <ol>
+    <span class="tytul"><span data-l="pl">Jak sprawdzić pozycję bibliograficzną w 2 minuty</span><span data-l="en">How to check a reference in 2 minutes</span></span>
+    <ol data-l="pl">
       <li>Jeśli ma <strong>DOI</strong> — wklej go po adresie <code>https://doi.org/</code>. Musi otworzyć się strona wydawcy z <strong>tym samym</strong> tytułem i autorami.</li>
       <li>Wyszukaj <strong>dokładny tytuł</strong> w cudzysłowie w Google Scholar.</li>
       <li>Sprawdź, czy <strong>czasopismo istnieje</strong> i czy w podanym tomie jest ten artykuł.</li>
       <li>Jeśli cytujesz konkretne twierdzenie — otwórz pracę i znajdź je w tekście. Model potrafi przypisać prawdziwej pracy coś, czego w niej nie ma.</li>
+    </ol>
+    <ol data-l="en">
+      <li>If it has a <strong>DOI</strong> — paste it after <code>https://doi.org/</code>. The publisher's page must open with <strong>the same</strong> title and authors.</li>
+      <li>Search for the <strong>exact title</strong> in quotation marks in Google Scholar.</li>
+      <li>Check that the <strong>journal exists</strong> and that the given volume contains this article.</li>
+      <li>If you cite a specific claim — open the paper and find it in the text. A model can attribute to a real paper something that is not in it.</li>
     </ol>
   </div>
 </section>
 
 </main>
 
-<footer>dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</footer>
+<footer><span data-l="pl">dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</span><span data-l="en">Paweł Róg, PhD Eng. · SWPS University · material for the lecture "AI is computer science in action"</span></footer>
 
+
+<script src="jezyk.js"></script>
 <script>
 "use strict";
+// Oba języki są w DOM (data-l); przełącznik tylko pokazuje właściwy.
+const D = ([pl, en]) => `<span data-l="pl">${pl}</span><span data-l="en">${en}</span>`;
+const DB = ([pl, en]) => `<div data-l="pl">${pl}</div><div data-l="en">${en}</div>`;
+
 // ================= KROK 2: przypadki =================
 const FLAGI = [
-  "Wynik tylko na danych, na których model był rozwijany (albo wyciek danych)",
-  "Brak punktu odniesienia albo słaby punkt odniesienia",
-  "Sama trafność przy rzadkim zjawisku",
-  "Wybrane przykłady zamiast statystyk",
-  "Mała próba albo jeden przebieg, bez rozrzutu wyników",
-  "Słowa „rozumie”, „myśli”, „niszczy” bez definicji",
-  "Nagłówek mocniejszy niż wnioski samej pracy",
-  "Źródło nie przeszło recenzji",
+  ["Wynik tylko na danych, na których model był rozwijany (albo wyciek danych)", "Results only on the data the model was developed on (or data leakage)"],
+  ["Brak punktu odniesienia albo słaby punkt odniesienia", "No baseline, or a weak baseline"],
+  ["Sama trafność przy rzadkim zjawisku", "Accuracy alone for a rare event"],
+  ["Wybrane przykłady zamiast statystyk", "Hand-picked examples instead of statistics"],
+  ["Mała próba albo jeden przebieg, bez rozrzutu wyników", "A small sample or a single run, with no spread of results"],
+  ["Słowa „rozumie”, „myśli”, „niszczy” bez definicji", "Words like \"understands\", \"thinks\", \"destroys\" without definitions"],
+  ["Nagłówek mocniejszy niż wnioski samej pracy", "A headline stronger than the paper's own conclusions"],
+  ["Źródło nie przeszło recenzji", "The source has not been peer reviewed"],
 ];
 const PRZYPADKI = [
   {
-    n: "„ChatGPT niszczy mózg. Naukowcy z MIT mają dowody”",
-    f: `<p>Preprint w serwisie arXiv (2025): Kosmyna i in., „Your Brain on ChatGPT”. Uczestnicy pisali eseje w trzech grupach: z modelem językowym, z wyszukiwarką albo bez narzędzi; mierzono aktywność mózgu (EEG). W sesjach 1–3 brały udział <strong>54 osoby</strong>, w sesji 4, na której opierają się wnioski o „długu poznawczym”, tylko <strong>18 osób</strong>.</p>`,
+    n: ["„ChatGPT niszczy mózg. Naukowcy z MIT mają dowody”", "\"ChatGPT destroys your brain. MIT scientists have proof\""],
+    f: [`<p>Preprint w serwisie arXiv (2025): Kosmyna i in., „Your Brain on ChatGPT”. Uczestnicy pisali eseje w trzech grupach: z modelem językowym, z wyszukiwarką albo bez narzędzi; mierzono aktywność mózgu (EEG). W sesjach 1–3 brały udział <strong>54 osoby</strong>, w sesji 4, na której opierają się wnioski o „długu poznawczym”, tylko <strong>18 osób</strong>.</p>`,
+        `<p>A preprint on arXiv (2025): Kosmyna et al., "Your Brain on ChatGPT". Participants wrote essays in three groups: with a language model, with a search engine or with no tools; brain activity was measured (EEG). Sessions 1–3 involved <strong>54 people</strong>; session 4, on which the conclusions about "cognitive debt" rest, only <strong>18 people</strong>.</p>`],
     ok: [4, 5, 6, 7],
-    k: "Praca mówi o mniejszym zaangażowaniu poznawczym (łączność EEG) w jednym typie zadania, a nie o „niszczeniu mózgu”. Najmocniejszy wniosek oparty jest na 18 osobach, a praca nie przeszła recenzji. To nie znaczy, że jest zła — znaczy, że nagłówek idzie dużo dalej niż dane.",
+    k: ["Praca mówi o mniejszym zaangażowaniu poznawczym (łączność EEG) w jednym typie zadania, a nie o „niszczeniu mózgu”. Najmocniejszy wniosek oparty jest na 18 osobach, a praca nie przeszła recenzji. To nie znaczy, że jest zła — znaczy, że nagłówek idzie dużo dalej niż dane.",
+        "The paper reports lower cognitive engagement (EEG connectivity) in one type of task, not \"destroying the brain\". The strongest conclusion rests on 18 people, and the paper has not been peer reviewed. This does not mean it is bad — it means the headline goes much further than the data."],
     zr: "arXiv:2506.08872",
   },
   {
-    n: "„Sztuczna inteligencja szkodzi uczniom!”",
-    f: `<p>Artykuł w recenzowanym czasopiśmie <em>PNAS</em> (2025): Bastani i in. Ok. <strong>1000 licealistów</strong>, eksperyment z <strong>grupą kontrolną</strong>. Uczniowie z GPT-4 bez ograniczeń lepiej rozwiązywali ćwiczenia (+48%), ale gorzej wypadli na egzaminie bez AI (−17%). Wersja „tutor”, która podpowiadała zamiast dawać gotowe odpowiedzi, takiego spadku nie powodowała.</p>`,
+    n: ["„Sztuczna inteligencja szkodzi uczniom!”", "\"Artificial intelligence harms students!\""],
+    f: [`<p>Artykuł w recenzowanym czasopiśmie <em>PNAS</em> (2025): Bastani i in. Ok. <strong>1000 licealistów</strong>, eksperyment z <strong>grupą kontrolną</strong>. Uczniowie z GPT-4 bez ograniczeń lepiej rozwiązywali ćwiczenia (+48%), ale gorzej wypadli na egzaminie bez AI (−17%). Wersja „tutor”, która podpowiadała zamiast dawać gotowe odpowiedzi, takiego spadku nie powodowała.</p>`,
+        `<p>An article in the peer-reviewed journal <em>PNAS</em> (2025): Bastani et al. About <strong>1,000 high-school students</strong>, an experiment with a <strong>control group</strong>. Students with unrestricted GPT-4 did better on practice problems (+48%) but worse in an exam without AI (−17%). The "tutor" version, which gave hints instead of ready answers, did not cause such a drop.</p>`],
     ok: [6],
-    k: "To mocne badanie: recenzja, duża próba, grupa kontrolna, porównanie dwóch wersji narzędzia. Problemem jest tylko nagłówek — zgubił najciekawszy wynik: AI użyte jako tutor nie szkodziło. Brak czerwonych flag w badaniu nie oznacza, że każdy nagłówek o nim jest prawdziwy.",
+    k: ["To mocne badanie: recenzja, duża próba, grupa kontrolna, porównanie dwóch wersji narzędzia. Problemem jest tylko nagłówek — zgubił najciekawszy wynik: AI użyte jako tutor nie szkodziło. Brak czerwonych flag w badaniu nie oznacza, że każdy nagłówek o nim jest prawdziwy.",
+        "This is a strong study: peer review, a large sample, a control group, a comparison of two versions of the tool. The only problem is the headline — it lost the most interesting result: AI used as a tutor did no harm. No red flags in a study does not mean that every headline about it is true."],
     zr: "doi:10.1073/pnas.2422633122",
   },
   {
-    n: "„Uczenie maszynowe przewiduje wojny domowe dużo lepiej niż tradycyjne metody”",
-    f: `<p>Kilka prac w czołowych czasopismach politologicznych twierdziło, że złożone modele (np. lasy losowe) przewidują wybuch wojny domowej wyraźnie lepiej niż klasyczna regresja logistyczna. Kapoor i Narayanan (<em>Patterns</em>, 2023) powtórzyli te analizy i znaleźli w nich <strong>wycieki danych</strong> — informacja z danych testowych przedostawała się do treningu. Po poprawieniu błędów przewaga złożonych modeli praktycznie zniknęła.</p>`,
+    n: ["„Uczenie maszynowe przewiduje wojny domowe dużo lepiej niż tradycyjne metody”", "\"Machine learning predicts civil wars far better than traditional methods\""],
+    f: [`<p>Kilka prac w czołowych czasopismach politologicznych twierdziło, że złożone modele (np. lasy losowe) przewidują wybuch wojny domowej wyraźnie lepiej niż klasyczna regresja logistyczna. Kapoor i Narayanan (<em>Patterns</em>, 2023) powtórzyli te analizy i znaleźli w nich <strong>wycieki danych</strong> — informacja z danych testowych przedostawała się do treningu. Po poprawieniu błędów przewaga złożonych modeli praktycznie zniknęła.</p>`,
+        `<p>Several papers in leading political science journals claimed that complex models (e.g. random forests) predict the outbreak of civil war clearly better than classical logistic regression. Kapoor and Narayanan (<em>Patterns</em>, 2023) repeated these analyses and found <strong>data leakage</strong> in them — information from the test data was getting into training. Once the errors were corrected, the advantage of the complex models practically disappeared.</p>`],
     ok: [0],
-    k: "Punkt odniesienia był (regresja logistyczna), prace przeszły recenzję — a mimo to wynik był błędny przez wyciek danych. To przykład, dlaczego pytanie „czy test jest naprawdę oddzielony od treningu?” jest tak ważne.",
+    k: ["Punkt odniesienia był (regresja logistyczna), prace przeszły recenzję — a mimo to wynik był błędny przez wyciek danych. To przykład, dlaczego pytanie „czy test jest naprawdę oddzielony od treningu?” jest tak ważne.",
+        "There was a baseline (logistic regression) and the papers passed peer review — and yet the result was wrong because of data leakage. This is an example of why the question \"is the test really separate from training?\" matters so much."],
     zr: "doi:10.1016/j.patter.2023.100804",
   },
   {
-    n: "„Nowa aplikacja wykrywa rzadką chorobę skóry z 99% trafnością”",
-    f: `<p><strong>Przypadek fikcyjny.</strong> Wpis na blogu firmy, która sprzedaje aplikację. Choroba dotyczy ok. 1 na 100 badanych. Model testowano na zdjęciach z tej samej kliniki, z której pochodziły zdjęcia treningowe. Podano tylko trafność. Wpis ilustruje pięć zdjęć, które aplikacja rozpoznała poprawnie. Nie porównano wyników z oceną lekarzy.</p>`,
+    n: ["„Nowa aplikacja wykrywa rzadką chorobę skóry z 99% trafnością”", "\"New app detects rare skin disease with 99% accuracy\""],
+    f: [`<p><strong>Przypadek fikcyjny.</strong> Wpis na blogu firmy, która sprzedaje aplikację. Choroba dotyczy ok. 1 na 100 badanych. Model testowano na zdjęciach z tej samej kliniki, z której pochodziły zdjęcia treningowe. Podano tylko trafność. Wpis ilustruje pięć zdjęć, które aplikacja rozpoznała poprawnie. Nie porównano wyników z oceną lekarzy.</p>`,
+        `<p><strong>A fictional case.</strong> A blog post by the company that sells the app. The disease affects about 1 in 100 people tested. The model was tested on images from the same clinic that supplied the training images. Only accuracy is reported. The post is illustrated with five images the app recognised correctly. The results were not compared with doctors' assessments.</p>`],
     ok: [0, 1, 2, 3, 7],
-    k: "Prawie wszystko naraz: rzadka choroba i sama trafność (model „zawsze zdrowy” też ma 99%), test na danych z tego samego źródła, brak porównania z lekarzami, pięć wybranych przykładów i blog firmy zamiast recenzowanej pracy. Takie twierdzenie nie mówi praktycznie nic.",
+    k: ["Prawie wszystko naraz: rzadka choroba i sama trafność (model „zawsze zdrowy” też ma 99%), test na danych z tego samego źródła, brak porównania z lekarzami, pięć wybranych przykładów i blog firmy zamiast recenzowanej pracy. Takie twierdzenie nie mówi praktycznie nic.",
+        "Almost everything at once: a rare disease and accuracy alone (the \"always healthy\" model also scores 99%), a test on data from the same source, no comparison with doctors, five hand-picked examples and a company blog instead of a peer-reviewed paper. Such a claim says practically nothing."],
     zr: "",
   },
 ];
 const kont = document.getElementById("przyp");
 PRZYPADKI.forEach((c, i) => {
   const el = document.createElement("div"); el.className = "przypadek";
-  el.innerHTML = `<div class="naglowek">${c.n}<small>przykładowy nagłówek</small></div>
-    <div class="fakty">${c.f}${c.zr ? `<p class="maly">Źródło: ${c.zr}</p>` : ""}</div>
-    <div class="flagi">${FLAGI.map((f, k) => `<label><input type="checkbox" value="${k}"><span>${f}</span></label>`).join("")}</div>
-    <div class="przyciski"><button class="glowny">Sprawdź</button></div>
+  el.innerHTML = `<div class="naglowek">${D(c.n)}<small>${D(["przykładowy nagłówek", "example headline"])}</small></div>
+    <div class="fakty">${DB(c.f)}${c.zr ? `<p class="maly">${D(["Źródło", "Source"])}: ${c.zr}</p>` : ""}</div>
+    <div class="flagi">${FLAGI.map((f, k) => `<label><input type="checkbox" value="${k}"><span>${D(f)}</span></label>`).join("")}</div>
+    <div class="przyciski"><button class="glowny">${D(["Sprawdź", "Check"])}</button></div>
     <div class="komentarz"></div>`;
   const btn = el.querySelector("button"), kom = el.querySelector(".komentarz");
   btn.onclick = () => {
@@ -169,19 +211,20 @@ PRZYPADKI.forEach((c, i) => {
       else if (!zazn.has(k) && ok.has(k)) { l.classList.add("pominiete"); pom++; }
       else if (zazn.has(k) && !ok.has(k)) { l.classList.add("zbedne"); zb++; }
     });
-    const ocena = pom === 0 && zb === 0 ? "Dokładnie tak." : `Trafione: ${traf}, pominięte: ${pom} (żółte), nadmiarowe: ${zb} (różowe).`;
-    kom.innerHTML = `<p><strong>${ocena}</strong> ${c.k}</p>`; kom.classList.add("widoczny");
+    const ocena = pom === 0 && zb === 0 ? ["Dokładnie tak.", "Exactly right."]
+      : [`Trafione: ${traf}, pominięte: ${pom} (żółte), nadmiarowe: ${zb} (różowe).`, `Correct: ${traf}, missed: ${pom} (yellow), extra: ${zb} (pink).`];
+    kom.innerHTML = `<p data-l="pl"><strong>${ocena[0]}</strong> ${c.k[0]}</p><p data-l="en"><strong>${ocena[1]}</strong> ${c.k[1]}</p>`; kom.classList.add("widoczny");
   };
   kont.appendChild(el);
 });
 
 // ================= KROK 3: hierarchia =================
 const ZRODLA = [
-  "Recenzowana praca w czasopiśmie lub na konferencji",
-  "Preprint (np. arXiv) — bez recenzji",
-  "Blog lub raport firmy, która sprzedaje produkt",
-  "Artykuł prasowy o badaniu",
-  "Post w mediach społecznościowych",
+  ["Recenzowana praca w czasopiśmie lub na konferencji", "Peer-reviewed paper in a journal or at a conference"],
+  ["Preprint (np. arXiv) — bez recenzji", "Preprint (e.g. arXiv) — not peer reviewed"],
+  ["Blog lub raport firmy, która sprzedaje produkt", "Blog or report by the company selling the product"],
+  ["Artykuł prasowy o badaniu", "Press article about a study"],
+  ["Post w mediach społecznościowych", "Social media post"],
 ];
 const kolej = [3, 0, 4, 2, 1];   // stała, pomieszana kolejność wyświetlania
 let wybrane = [];
@@ -190,7 +233,7 @@ function krok3() {
   zEl.innerHTML = "";
   kolej.forEach(k => {
     const b = document.createElement("button"), poz = wybrane.indexOf(k);
-    b.innerHTML = `<span class="poz">${poz >= 0 ? poz + 1 : ""}</span><span>${ZRODLA[k]}</span>`;
+    b.innerHTML = `<span class="poz">${poz >= 0 ? poz + 1 : ""}</span><span>${D(ZRODLA[k])}</span>`;
     if (poz >= 0) { b.classList.add("wybrany"); b.disabled = true; }
     b.onclick = () => { wybrane.push(k); krok3(); };
     zEl.appendChild(b);
@@ -198,12 +241,12 @@ function krok3() {
   const kom = document.getElementById("komZr");
   if (wybrane.length < ZRODLA.length) { kom.textContent = ""; kom.className = "komunikat"; return; }
   const dobrze = wybrane.every((k, i) => k === i);
-  if (dobrze) { kom.textContent = "Dobrze. Każdy kolejny szczebel to mniej niezależnej kontroli i często więcej uproszczeń."; kom.className = "komunikat ok"; }
+  if (dobrze) { kom.innerHTML = D(["Dobrze. Każdy kolejny szczebel to mniej niezależnej kontroli i często więcej uproszczeń.", "Correct. Each step down means less independent checking and often more simplification."]); kom.className = "komunikat ok"; }
   else {
     // blog firmy i artykuł prasowy można uzasadnić w obu kolejnościach
     const alt = [0, 1, 3, 2, 4];
-    if (wybrane.every((k, i) => k === alt[i])) { kom.textContent = "Można bronić tej kolejności: artykuł prasowy bywa rzetelny, a blog firmy bywa szczegółowy. Zwykle jednak stawiamy blog wyżej, bo pochodzi bezpośrednio od autorów — pamiętając, że są stroną zainteresowaną."; kom.className = "komunikat ok"; }
-    else { kom.textContent = "Nie całkiem. Właściwa kolejność: recenzowana praca, preprint, blog lub raport firmy, artykuł prasowy, post w mediach społecznościowych."; kom.className = "komunikat zle"; }
+    if (wybrane.every((k, i) => k === alt[i])) { kom.innerHTML = D(["Można bronić tej kolejności: artykuł prasowy bywa rzetelny, a blog firmy bywa szczegółowy. Zwykle jednak stawiamy blog wyżej, bo pochodzi bezpośrednio od autorów — pamiętając, że są stroną zainteresowaną.", "This order can be defended: a press article can be reliable, and a company blog can be detailed. Usually, though, we rank the blog higher because it comes directly from the authors — remembering that they are an interested party."]); kom.className = "komunikat ok"; }
+    else { kom.innerHTML = D(["Nie całkiem. Właściwa kolejność: recenzowana praca, preprint, blog lub raport firmy, artykuł prasowy, post w mediach społecznościowych.", "Not quite. The right order: peer-reviewed paper, preprint, company blog or report, press article, social media post."]); kom.className = "komunikat zle"; }
   }
 }
 document.getElementById("zrodlaReset").onclick = () => { wybrane = []; krok3(); };
@@ -212,28 +255,29 @@ krok3();
 // ================= KROK 4: cytowania =================
 const CYT = [
   { t: "Kapoor, S., Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. <em>Patterns</em>, 100804. doi:10.1016/j.patter.2023.100804", z: false,
-    w: "Prawdziwa. DOI prowadzi na stronę czasopisma <em>Patterns</em> (Cell Press) z tym tytułem i autorami." },
+    w: ["Prawdziwa. DOI prowadzi na stronę czasopisma <em>Patterns</em> (Cell Press) z tym tytułem i autorami.", "Real. The DOI leads to the page of the journal <em>Patterns</em> (Cell Press) with this title and these authors."] },
   { t: "Kowalczyk, M., Brandt, L. (2024). Large language models reliably detect their own hallucinations. <em>Journal of Machine Cognition</em>, 12(4), 233–251.", z: true,
-    w: "Zmyślona — wymyśliliśmy ją na potrzeby ćwiczenia. Nie ma DOI, tytułu nie znajdziesz w Google Scholar, a o czasopiśmie nic nie wiadomo. Zwróć uwagę, jak wiarygodnie wygląda: nazwiska, tom, strony. Dokładnie tak wyglądają cytowania zmyślone przez modele językowe." },
+    w: ["Zmyślona — wymyśliliśmy ją na potrzeby ćwiczenia. Nie ma DOI, tytułu nie znajdziesz w Google Scholar, a o czasopiśmie nic nie wiadomo. Zwróć uwagę, jak wiarygodnie wygląda: nazwiska, tom, strony. Dokładnie tak wyglądają cytowania zmyślone przez modele językowe.", "Made up — we invented it for this exercise. It has no DOI, you will not find the title in Google Scholar, and nothing is known about the journal. Notice how credible it looks: names, volume, pages. This is exactly what citations made up by language models look like."] },
   { t: "Goodfellow, I. J., Shlens, J., Szegedy, C. (2015). Explaining and harnessing adversarial examples. <em>ICLR 2015</em>. arXiv:1412.6572", z: false,
-    w: "Prawdziwa. Praca jest dostępna w serwisie arXiv pod podanym numerem i była prezentowana na konferencji ICLR 2015." },
+    w: ["Prawdziwa. Praca jest dostępna w serwisie arXiv pod podanym numerem i była prezentowana na konferencji ICLR 2015.", "Real. The paper is available on arXiv under the given number and was presented at the ICLR 2015 conference."] },
 ];
 const cEl = document.getElementById("cytLista");
 CYT.forEach(c => {
   const d = document.createElement("div"); d.className = "cyt";
-  d.innerHTML = `<button>To zmyślone</button><div><div>${c.t}</div><div class="maly wyj" style="display:none;margin-top:0.3rem"></div></div>`;
+  d.innerHTML = `<button>${D(["To zmyślone", "This is made up"])}</button><div><div>${c.t}</div><div class="maly wyj" style="display:none;margin-top:0.3rem"></div></div>`;
   d.querySelector("button").onclick = () => {
     cEl.querySelectorAll(".cyt").forEach((x, k) => {
       x.querySelector("button").disabled = true; const w = x.querySelector(".wyj");
-      w.innerHTML = CYT[k].w; w.style.display = "block"; if (CYT[k].z) x.classList.add("dobrze");
+      w.innerHTML = D(CYT[k].w); w.style.display = "block"; if (CYT[k].z) x.classList.add("dobrze");
     });
     if (!c.z) d.classList.add("zle");
     const kom = document.getElementById("komCyt");
-    kom.textContent = c.z ? "Tak, to ta." : "Nie — ta pozycja istnieje. Zmyślona jest zaznaczona na zielono.";
+    kom.innerHTML = c.z ? D(["Tak, to ta.", "Yes, that's the one."]) : D(["Nie — ta pozycja istnieje. Zmyślona jest zaznaczona na zielono.", "No — this reference exists. The made-up one is marked in green."]);
     kom.className = "komunikat " + (c.z ? "ok" : "zle");
   };
   cEl.appendChild(d);
 });
+KA.start();
 </script>
 </body>
 </html>

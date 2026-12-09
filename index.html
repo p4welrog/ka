@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-tytul-pl="Kompetencje akademickie" data-tytul-en="Academic Skills"
+  data-opis-pl="Materiały do pracy po zajęciach z Kompetencji akademickich: jak działa AI, jak mądrze z niej korzystać i jak czytać prace naukowe."
+  data-opis-en="Materials for self-study after the Academic Skills sessions: how AI works, how to use it wisely and how to read research papers.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,48 +19,74 @@
 </head>
 <body>
 
+<nav class="nav">
+  <span class="marka"><span data-l="pl">Kompetencje akademickie · AI</span><span data-l="en">Academic Skills · AI</span></span>
+  <span class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" aria-pressed="true" lang="pl">PL</button>
+    <button type="button" data-jezyk="en" aria-pressed="false" lang="en">EN</button>
+  </span>
+</nav>
+
 <header class="dzial">
   <div class="wnetrze">
     <div class="numer">KA</div>
-    <h1>Kompetencje akademickie</h1>
-    <p>Materiały do pracy po zajęciach. Wszystko działa w przeglądarce — bez instalowania czegokolwiek i bez programowania.</p>
+    <h1><span data-l="pl">Kompetencje akademickie</span><span data-l="en">Academic Skills</span></h1>
+    <p data-l="pl">Materiały do pracy po zajęciach. Wszystko działa w przeglądarce — bez instalowania czegokolwiek i bez programowania.</p>
+    <p data-l="en">Materials for self-study after class. Everything runs in the browser — no installation and no programming needed.</p>
   </div>
 </header>
 
 <main>
 <section id="zajecia1">
-  <h2><span class="krok">Zajęcia 1</span>AI to informatyka w działaniu</h2>
-  <p>Każdy system „sztucznej inteligencji” składa się z czterech elementów. Każdy z nich to zwykły dział informatyki:</p>
+  <h2><span class="krok"><span data-l="pl">Zajęcia 1</span><span data-l="en">Session 1</span></span><span data-l="pl">AI to informatyka w działaniu</span><span data-l="en">AI is computer science in action</span></h2>
+  <p data-l="pl">Każdy system „sztucznej inteligencji” składa się z czterech elementów. Każdy z nich to zwykły dział informatyki:</p>
+  <p data-l="en">Every "artificial intelligence" system is made of four elements. Each of them is an ordinary area of computer science:</p>
   <div class="filary">
-    <div class="filar"><b>Reprezentacja</b><span>świat zapisany jako liczby</span></div>
-    <div class="filar"><b>Przeszukiwanie</b><span>graf stanów i heurystyka</span></div>
-    <div class="filar"><b>Uczenie</b><span>błąd i krok w dół</span></div>
-    <div class="filar"><b>Skala</b><span>miliardy parametrów, tysiące kart GPU</span></div>
+    <div class="filar"><b><span data-l="pl">Reprezentacja</span><span data-l="en">Representation</span></b><span data-l="pl">świat zapisany jako liczby</span><span data-l="en">the world written as numbers</span></div>
+    <div class="filar"><b><span data-l="pl">Przeszukiwanie</span><span data-l="en">Search</span></b><span data-l="pl">graf stanów i heurystyka</span><span data-l="en">state graph and heuristic</span></div>
+    <div class="filar"><b><span data-l="pl">Uczenie</span><span data-l="en">Learning</span></b><span data-l="pl">błąd i krok w dół</span><span data-l="en">error and a step downhill</span></div>
+    <div class="filar"><b><span data-l="pl">Skala</span><span data-l="en">Scale</span></b><span data-l="pl">miliardy parametrów, tysiące kart GPU</span><span data-l="en">billions of parameters, thousands of GPUs</span></div>
   </div>
 </section>
 
 <section>
-  <h3>Materiały do zajęć 1</h3>
+  <h3><span data-l="pl">Materiały do zajęć 1</span><span data-l="en">Materials for session 1</span></h3>
   <div class="karty">
-    <a class="karta" href="reprezentacja.html"><div class="nr">1</div><h3>Reprezentacja</h3><p class="maly">Narysuj cyfrę i zobacz, jak widzi ją komputer. Filtr CNN na Twoim rysunku, tokenizer i graf wiedzy.</p></a>
-    <a class="karta" href="przeszukiwanie.html"><div class="nr">2</div><h3>Przeszukiwanie</h3><p class="maly">Ułóż przesuwankę, zobacz graf stanów i porównaj cztery algorytmy, w tym A*.</p></a>
-    <a class="karta" href="uczenie.html"><div class="nr">3</div><h3>Uczenie to optymalizacja</h3><p class="maly">Dopasuj prostą sam, potem zobacz, jak robi to komputer. Za mały i za duży krok uczenia.</p></a>
-    <a class="karta" href="pulapki.html"><div class="nr">5</div><h3>Gdzie AI zawodzi</h3><p class="maly">Skąd się bierze fałszywe „99% skuteczności”, wyciek danych i niewidoczne zmiany, które mylą model.</p></a>
-    <a class="karta" href="ocena.html"><div class="nr">6</div><h3>Jak oceniać twierdzenia o AI</h3><p class="maly">Pięć pytań, czerwone flagi w prawdziwych przypadkach i zmyślony cytat do wykrycia.</p></a>
-    <a class="karta" href="ai-w-nauce.html"><div class="nr">7</div><h3>AI w Twojej nauce</h3><p class="maly">Kiedy AI pomaga, a kiedy szkodzi. Sygnalizacja świetlna i zasady SWPS w przykładach.</p></a>
+    <a class="karta" href="reprezentacja.html"><div class="nr">1</div><h3><span data-l="pl">Reprezentacja</span><span data-l="en">Representation</span></h3>
+      <p class="maly" data-l="pl">Narysuj cyfrę i zobacz, jak widzi ją komputer. Filtr CNN na Twoim rysunku, tokenizer i graf wiedzy.</p>
+      <p class="maly" data-l="en">Draw a digit and see how a computer sees it. A CNN filter on your drawing, a tokenizer and a knowledge graph.</p></a>
+    <a class="karta" href="przeszukiwanie.html"><div class="nr">2</div><h3><span data-l="pl">Przeszukiwanie</span><span data-l="en">Search</span></h3>
+      <p class="maly" data-l="pl">Ułóż przesuwankę, zobacz graf stanów i porównaj cztery algorytmy, w tym A*.</p>
+      <p class="maly" data-l="en">Solve a sliding puzzle, see the state graph and compare four algorithms, including A*.</p></a>
+    <a class="karta" href="uczenie.html"><div class="nr">3</div><h3><span data-l="pl">Uczenie to optymalizacja</span><span data-l="en">Learning is optimisation</span></h3>
+      <p class="maly" data-l="pl">Dopasuj prostą sam, potem zobacz, jak robi to komputer. Za mały i za duży krok uczenia.</p>
+      <p class="maly" data-l="en">Fit a line yourself, then see how the computer does it. Learning steps that are too small and too large.</p></a>
+    <a class="karta" href="pulapki.html"><div class="nr">5</div><h3><span data-l="pl">Gdzie AI zawodzi</span><span data-l="en">Where AI fails</span></h3>
+      <p class="maly" data-l="pl">Skąd się bierze fałszywe „99% skuteczności”, wyciek danych i niewidoczne zmiany, które mylą model.</p>
+      <p class="maly" data-l="en">Where a misleading "99% effective" comes from, data leakage, and invisible changes that fool a model.</p></a>
+    <a class="karta" href="ocena.html"><div class="nr">6</div><h3><span data-l="pl">Jak oceniać twierdzenia o AI</span><span data-l="en">How to evaluate claims about AI</span></h3>
+      <p class="maly" data-l="pl">Pięć pytań, czerwone flagi w prawdziwych przypadkach i zmyślony cytat do wykrycia.</p>
+      <p class="maly" data-l="en">Five questions, red flags in real cases and a made-up citation to spot.</p></a>
+    <a class="karta" href="ai-w-nauce.html"><div class="nr">7</div><h3><span data-l="pl">AI w Twojej nauce</span><span data-l="en">AI in your learning</span></h3>
+      <p class="maly" data-l="pl">Kiedy AI pomaga, a kiedy szkodzi. Sygnalizacja świetlna i zasady SWPS w przykładach.</p>
+      <p class="maly" data-l="en">When AI helps and when it harms. The traffic-light model and SWPS rules in examples.</p></a>
   </div>
 </section>
 
 <section id="zajecia2">
-  <h2><span class="krok">Zajęcia 2</span>Jak czytać pracę naukową</h2>
-  <p>Metoda trzech przejść, 5 C, pułapki na wykresach i ćwiczenie na prawdziwej pracy.</p>
+  <h2><span class="krok"><span data-l="pl">Zajęcia 2</span><span data-l="en">Session 2</span></span><span data-l="pl">Jak czytać pracę naukową</span><span data-l="en">How to read a research paper</span></h2>
+  <p data-l="pl">Metoda trzech przejść, 5 C, pułapki na wykresach i ćwiczenie na prawdziwej pracy.</p>
+  <p data-l="en">The three-pass method, the 5 Cs, traps in figures and an exercise on a real paper.</p>
   <div class="karty">
-    <a class="karta" href="czytanie.html"><div class="nr">Z2</div><h3>Jak czytać pracę naukową</h3><p class="maly">Pierwsze przejście z minutnikiem, rozbieranie abstraktu, trzy pułapki na wykresach, streszczenie z błędami, szablon notatki i lista prac do zadania.</p></a>
+    <a class="karta" href="czytanie.html"><div class="nr">Z2</div><h3><span data-l="pl">Jak czytać pracę naukową</span><span data-l="en">How to read a research paper</span></h3>
+      <p class="maly" data-l="pl">Pierwsze przejście z minutnikiem, rozbieranie abstraktu, trzy pułapki na wykresach, streszczenie z błędami, szablon notatki i lista prac do zadania.</p>
+      <p class="maly" data-l="en">A first pass with a timer, taking an abstract apart, three traps in figures, a summary with errors, a note template and a reading list for homework.</p></a>
   </div>
-  <p class="maly">English version: <a href="czytanie.html?lang=en">How to read a research paper</a>.</p>
 </section>
 </main>
 
-<footer>dr inż. Paweł Róg · Uniwersytet SWPS · Wydział Projektowania</footer>
+<footer><span data-l="pl">dr inż. Paweł Róg · Uniwersytet SWPS · Wydział Projektowania</span><span data-l="en">Paweł Róg, PhD Eng. · SWPS University · Faculty of Design</span></footer>
+<script src="jezyk.js"></script>
+<script>KA.start();</script>
 </body>
 </html>

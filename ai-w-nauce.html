@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-tytul-pl="AI w Twojej nauce" data-tytul-en="AI in your learning"
+  data-opis-pl="Kiedy AI pomaga w nauce, a kiedy szkodzi, i co mówią zasady Uniwersytetu SWPS."
+  data-opis-en="When AI helps learning and when it harms it, and what SWPS University's rules say.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,221 +43,275 @@
 <body>
 
 <nav class="nav">
-  <a class="marka" href="index.html">Kompetencje akademickie · AI</a>
-  <a href="reprezentacja.html">Reprezentacja</a>
-  <a href="przeszukiwanie.html">Przeszukiwanie</a>
-  <a href="uczenie.html">Uczenie</a>
-  <a href="pulapki.html">Pułapki</a>
-  <a href="ocena.html">Ocena twierdzeń</a>
-  <a href="ai-w-nauce.html">AI w nauce</a>
+  <a class="marka" href="index.html"><span data-l="pl">Kompetencje akademickie · AI</span><span data-l="en">Academic Skills · AI</span></a>
+  <a href="reprezentacja.html"><span data-l="pl">Reprezentacja</span><span data-l="en">Representation</span></a>
+  <a href="przeszukiwanie.html"><span data-l="pl">Przeszukiwanie</span><span data-l="en">Search</span></a>
+  <a href="uczenie.html"><span data-l="pl">Uczenie</span><span data-l="en">Learning</span></a>
+  <a href="pulapki.html"><span data-l="pl">Pułapki</span><span data-l="en">Pitfalls</span></a>
+  <a href="ocena.html"><span data-l="pl">Ocena twierdzeń</span><span data-l="en">Evaluating claims</span></a>
+  <a href="ai-w-nauce.html"><span data-l="pl">AI w nauce</span><span data-l="en">AI in learning</span></a>
+  <span class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" aria-pressed="true" lang="pl">PL</button>
+    <button type="button" data-jezyk="en" aria-pressed="false" lang="en">EN</button>
+  </span>
 </nav>
 
 <header class="dzial">
   <div class="wnetrze">
     <div class="numer">7</div>
-    <h1>AI w Twojej nauce</h1>
-    <p>Kiedy AI pomaga Ci się nauczyć, a kiedy robi to za Ciebie — i co na ten temat mówią zasady Uniwersytetu SWPS.</p>
+    <h1><span data-l="pl">AI w Twojej nauce</span><span data-l="en">AI in your learning</span></h1>
+    <p data-l="pl">Kiedy AI pomaga Ci się nauczyć, a kiedy robi to za Ciebie — i co na ten temat mówią zasady Uniwersytetu SWPS.</p>
+    <p data-l="en">When AI helps you learn, and when it does the work for you — and what SWPS University's rules say about it.</p>
   </div>
 </header>
 
 <main>
 
 <div class="ramka akcent" style="margin-top:1.6rem">
-  <span class="tytul">Najważniejsze na początek</span>
-  <p>O tym, czy i jak wolno używać AI w danym zadaniu, decyduje <strong>sylabus przedmiotu albo instrukcja zadania</strong>. Ta strona pomaga zrozumieć zasady, ale ich nie zastępuje. W razie wątpliwości — zapytaj prowadzącego, zanim zaczniesz.</p>
+  <span class="tytul"><span data-l="pl">Najważniejsze na początek</span><span data-l="en">The most important thing first</span></span>
+  <p data-l="pl">O tym, czy i jak wolno używać AI w danym zadaniu, decyduje <strong>sylabus przedmiotu albo instrukcja zadania</strong>. Ta strona pomaga zrozumieć zasady, ale ich nie zastępuje. W razie wątpliwości — zapytaj prowadzącego, zanim zaczniesz.</p>
+  <p data-l="en">Whether and how you may use AI in a given assignment is decided by the <strong>course syllabus or the assignment instructions</strong>. This page helps you understand the rules but does not replace them. If in doubt, ask your instructor before you start. The SWPS documents cited here are in Polish; the descriptions below are translated summaries.</p>
 </div>
 
 <!-- ============================================================ -->
 <section id="badania">
-  <h2><span class="krok">1</span>Co mówią badania</h2>
-  <p>Ok. 1000 licealistów w Turcji ćwiczyło matematykę. Jedna grupa miała dostęp do GPT-4 bez ograniczeń, druga do „GPT Tutora”, który podpowiadał zamiast dawać gotowe rozwiązania, trzecia — bez AI (grupa kontrolna). Potem wszyscy pisali egzamin <strong>bez AI</strong>.</p>
+  <h2><span class="krok">1</span><span data-l="pl">Co mówią badania</span><span data-l="en">What research says</span></h2>
+  <p data-l="pl">Ok. 1000 licealistów w Turcji ćwiczyło matematykę. Jedna grupa miała dostęp do GPT-4 bez ograniczeń, druga do „GPT Tutora”, który podpowiadał zamiast dawać gotowe rozwiązania, trzecia — bez AI (grupa kontrolna). Potem wszyscy pisali egzamin <strong>bez AI</strong>.</p>
+  <p data-l="en">About 1,000 high-school students in Turkey practised mathematics. One group had unrestricted access to GPT-4, the second to a "GPT Tutor" that gave hints instead of ready solutions, and the third had no AI (the control group). Then everyone took an exam <strong>without AI</strong>.</p>
 
   <div class="panel">
     <div class="slupki" id="slupki"></div>
-    <p class="maly">Zmiana wyniku względem grupy kontrolnej; „≈ 0” — brak istotnej różnicy. Bastani i in., <em>PNAS</em> 122(26), 2025, <a href="https://doi.org/10.1073/pnas.2422633122">doi:10.1073/pnas.2422633122</a>.</p>
+    <p class="maly"><span data-l="pl">Zmiana wyniku względem grupy kontrolnej; „≈ 0” — brak istotnej różnicy. Bastani i in.</span><span data-l="en">Change in score relative to the control group; "≈ 0" — no significant difference. Bastani et al.</span>, <em>PNAS</em> 122(26), 2025, <a href="https://doi.org/10.1073/pnas.2422633122">doi:10.1073/pnas.2422633122</a>.</p>
   </div>
 
   <div class="ramka">
-    <span class="tytul">Wniosek</span>
-    <p>AI, które <strong>myśli za Ciebie</strong>, poprawia wynik dziś i pogarsza jutro. AI, które <strong>zmusza Cię do myślenia</strong>, nie szkodzi. Zasady SWPS nazywają to obroną „pożądanego trudu” — wysiłku, bez którego nie rozwijają się Twoje umiejętności.</p>
+    <span class="tytul"><span data-l="pl">Wniosek</span><span data-l="en">Conclusion</span></span>
+    <p data-l="pl">AI, które <strong>myśli za Ciebie</strong>, poprawia wynik dziś i pogarsza jutro. AI, które <strong>zmusza Cię do myślenia</strong>, nie szkodzi. Zasady SWPS nazywają to obroną „pożądanego trudu” — wysiłku, bez którego nie rozwijają się Twoje umiejętności.</p>
+    <p data-l="en">AI that <strong>thinks for you</strong> improves your score today and lowers it tomorrow. AI that <strong>makes you think</strong> does no harm. The SWPS rules call this protecting "desirable difficulty" — the effort without which your skills do not develop.</p>
   </div>
 </section>
 
 <!-- ============================================================ -->
 <section id="swiatla">
-  <h2><span class="krok">2</span>Sygnalizacja świetlna</h2>
-  <p>Polityka AI Uniwersytetu SWPS dzieli zadania na trzy poziomy. Poziom każdego zadania znajdziesz w sylabusie lub instrukcji.</p>
+  <h2><span class="krok">2</span><span data-l="pl">Sygnalizacja świetlna</span><span data-l="en">Traffic lights</span></h2>
+  <p data-l="pl">Polityka AI Uniwersytetu SWPS dzieli zadania na trzy poziomy. Poziom każdego zadania znajdziesz w sylabusie lub instrukcji.</p>
+  <p data-l="en">The SWPS University AI Policy divides assignments into three levels. You will find the level of each assignment in the syllabus or the instructions.</p>
   <div class="karty swiatla">
     <div class="karta" style="--k:var(--czerwony)">
-      <h3><span class="kropka"></span>Czerwony — zakaz AI</h3>
-      <p>Praca samodzielna, „analogowa” albo w kontrolowanym środowisku.</p>
-      <p class="maly">Np. egzamin ustny, esej pisany w sali, rysunek z natury.</p>
+      <h3><span class="kropka"></span><span data-l="pl">Czerwony — zakaz AI</span><span data-l="en">Red — no AI</span></h3>
+      <p data-l="pl">Praca samodzielna, „analogowa” albo w kontrolowanym środowisku.</p>
+      <p data-l="en">Independent, "analogue" work, or work in a controlled environment.</p>
+      <p class="maly"><span data-l="pl">Np. egzamin ustny, esej pisany w sali, rysunek z natury.</span><span data-l="en">E.g. an oral exam, an essay written in class, drawing from life.</span></p>
     </div>
     <div class="karta" style="--k:var(--zolty)">
-      <h3><span class="kropka"></span>Żółty — AI jako asystent</h3>
-      <p>AI wspiera i inspiruje, ale forma i decyzje są Twoje.</p>
-      <p class="maly">Np. wstępny research, tłumaczenie, korekta językowa, burza mózgów.</p>
+      <h3><span class="kropka"></span><span data-l="pl">Żółty — AI jako asystent</span><span data-l="en">Yellow — AI as an assistant</span></h3>
+      <p data-l="pl">AI wspiera i inspiruje, ale forma i decyzje są Twoje.</p>
+      <p data-l="en">AI supports and inspires, but the form and the decisions are yours.</p>
+      <p class="maly"><span data-l="pl">Np. wstępny research, tłumaczenie, korekta językowa, burza mózgów.</span><span data-l="en">E.g. initial research, translation, language editing, brainstorming.</span></p>
     </div>
     <div class="karta" style="--k:var(--zielony)">
-      <h3><span class="kropka"></span>Zielony — AI pożądane lub wymagane</h3>
-      <p>Praca z AI jest częścią tego, czego masz się nauczyć.</p>
-      <p class="maly">Np. analiza danych, projekty multimedialne, praca z promptami.</p>
+      <h3><span class="kropka"></span><span data-l="pl">Zielony — AI pożądane lub wymagane</span><span data-l="en">Green — AI desired or required</span></h3>
+      <p data-l="pl">Praca z AI jest częścią tego, czego masz się nauczyć.</p>
+      <p data-l="en">Working with AI is part of what you are meant to learn.</p>
+      <p class="maly"><span data-l="pl">Np. analiza danych, projekty multimedialne, praca z promptami.</span><span data-l="en">E.g. data analysis, multimedia projects, working with prompts.</span></p>
     </div>
   </div>
-  <p class="maly">Zarządzenie nr 55/2026 Rektora Uniwersytetu SWPS, pkt 3 i 3.1.</p>
+  <p class="maly"><span data-l="pl">Zarządzenie nr 55/2026 Rektora Uniwersytetu SWPS, pkt 3 i 3.1.</span><span data-l="en">SWPS University Rector's Order No. 55/2026, sections 3 and 3.1.</span></p>
 </section>
 
 <!-- ============================================================ -->
 <section id="scenariusze">
-  <h2><span class="krok">3</span>Co byś zrobił?</h2>
-  <p>Przy każdej sytuacji wybierz odpowiedź. Wyjaśnienie pojawi się po kliknięciu.</p>
+  <h2><span class="krok">3</span><span data-l="pl">Co byś zrobił?</span><span data-l="en">What would you do?</span></h2>
+  <p data-l="pl">Przy każdej sytuacji wybierz odpowiedź. Wyjaśnienie pojawi się po kliknięciu.</p>
+  <p data-l="en">Choose an answer for each situation. The explanation appears after you click.</p>
   <div id="scen"></div>
   <p class="wynik-quizu" id="wynik"></p>
-  <p class="maly">Odpowiedzi to interpretacja Polityki AI SWPS. Jeśli prowadzący w sylabusie lub instrukcji określił zasady inaczej, obowiązują jego zasady.</p>
+  <p class="maly" data-l="pl">Odpowiedzi to interpretacja Polityki AI SWPS. Jeśli prowadzący w sylabusie lub instrukcji określił zasady inaczej, obowiązują jego zasady.</p>
+  <p class="maly" data-l="en">The answers are an interpretation of the SWPS AI Policy. If your instructor has set different rules in the syllabus or the instructions, their rules apply.</p>
 </section>
 
 <!-- ============================================================ -->
 <section id="tutor">
-  <h2><span class="krok">4</span>AI jako tutor, nie wykonawca</h2>
-  <p>To samo pytanie z wykładu, zadane na dwa sposoby:</p>
+  <h2><span class="krok">4</span><span data-l="pl">AI jako tutor, nie wykonawca</span><span data-l="en">AI as a tutor, not a doer</span></h2>
+  <p data-l="pl">To samo pytanie z wykładu, zadane na dwa sposoby:</p>
+  <p data-l="en">The same question from the lecture, asked in two ways:</p>
   <div class="uklad">
     <div class="dialog ramka akcent">
-      <span class="tytul">Wykonawca</span>
-      <div class="ja"><span class="kto">Ty</span>Dlaczego model, który zawsze mówi „zdrowy”, ma 99% trafności?</div>
-      <div class="ai"><span class="kto">AI</span>Bo choroba dotyczy 1% osób. Model trafia w 99 przypadkach na 100, ale nie wykrywa żadnego chorego. Dlatego przy rzadkich zjawiskach patrzy się na czułość…</div>
-      <p class="maly" style="margin-bottom:0">Masz odpowiedź. Na egzaminie jej nie odtworzysz.</p>
+      <span class="tytul"><span data-l="pl">Wykonawca</span><span data-l="en">Doer</span></span>
+      <div class="ja"><span class="kto"><span data-l="pl">Ty</span><span data-l="en">You</span></span><span data-l="pl">Dlaczego model, który zawsze mówi „zdrowy”, ma 99% trafności?</span><span data-l="en">Why does a model that always says "healthy" have 99% accuracy?</span></div>
+      <div class="ai"><span class="kto">AI</span><span data-l="pl">Bo choroba dotyczy 1% osób. Model trafia w 99 przypadkach na 100, ale nie wykrywa żadnego chorego. Dlatego przy rzadkich zjawiskach patrzy się na czułość…</span><span data-l="en">Because the disease affects 1% of people. The model is right in 99 cases out of 100, but it does not detect a single ill person. That is why for rare events we look at sensitivity…</span></div>
+      <p class="maly" style="margin-bottom:0"><span data-l="pl">Masz odpowiedź. Na egzaminie jej nie odtworzysz.</span><span data-l="en">You have an answer. You will not be able to reproduce it in the exam.</span></p>
     </div>
     <div class="dialog ramka zielona">
       <span class="tytul">Tutor</span>
-      <div class="ja"><span class="kto">Ty</span>Nie podawaj mi odpowiedzi — zadawaj pytania, aż sam dojdę. Dlaczego model, który zawsze mówi „zdrowy”, ma 99% trafności?</div>
-      <div class="ai"><span class="kto">AI</span>Dobrze. Wyobraź sobie 100 badanych osób. Ile z nich jest chorych, jeśli choroba dotyczy 1%?</div>
-      <p class="maly" style="margin-bottom:0">Odpowiedź budujesz sam. Zostaje w głowie.</p>
+      <div class="ja"><span class="kto"><span data-l="pl">Ty</span><span data-l="en">You</span></span><span data-l="pl">Nie podawaj mi odpowiedzi — zadawaj pytania, aż sam dojdę. Dlaczego model, który zawsze mówi „zdrowy”, ma 99% trafności?</span><span data-l="en">Don't give me the answer — ask me questions until I get there myself. Why does a model that always says "healthy" have 99% accuracy?</span></div>
+      <div class="ai"><span class="kto">AI</span><span data-l="pl">Dobrze. Wyobraź sobie 100 badanych osób. Ile z nich jest chorych, jeśli choroba dotyczy 1%?</span><span data-l="en">All right. Imagine 100 people being tested. How many of them are ill if the disease affects 1%?</span></div>
+      <p class="maly" style="margin-bottom:0"><span data-l="pl">Odpowiedź budujesz sam. Zostaje w głowie.</span><span data-l="en">You build the answer yourself. It stays in your head.</span></p>
     </div>
   </div>
-  <p class="maly">Odpowiedzi AI są przykładowe.</p>
+  <p class="maly"><span data-l="pl">Odpowiedzi AI są przykładowe.</span><span data-l="en">The AI replies are illustrative.</span></p>
 
-  <h3>Gotowe polecenia do skopiowania</h3>
-  <p>Używaj ich do nauki własnej albo w zadaniach, w których poziom AI na to pozwala.</p>
+  <h3><span data-l="pl">Gotowe polecenia do skopiowania</span><span data-l="en">Ready prompts to copy</span></h3>
+  <p data-l="pl">Używaj ich do nauki własnej albo w zadaniach, w których poziom AI na to pozwala.</p>
+  <p data-l="en">Use them for self-study or in assignments whose AI level allows it.</p>
   <div id="prompty"></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="ocena">
-  <h2><span class="krok">5</span>Jak będziesz oceniany</h2>
-  <p>Gotowy tekst czy kod łatwo dziś wygenerować, więc sam produkt przestaje wystarczać jako dowód umiejętności. Polityka SWPS przesuwa ocenę <strong>z produktu na proces</strong>:</p>
-  <div class="karty">
+  <h2><span class="krok">5</span><span data-l="pl">Jak będziesz oceniany</span><span data-l="en">How you will be assessed</span></h2>
+  <p data-l="pl">Gotowy tekst czy kod łatwo dziś wygenerować, więc sam produkt przestaje wystarczać jako dowód umiejętności. Polityka SWPS przesuwa ocenę <strong>z produktu na proces</strong>:</p>
+  <p data-l="en">Finished text or code is easy to generate today, so the product alone is no longer enough as proof of skill. The SWPS Policy shifts assessment <strong>from the product to the process</strong>:</p>
+  <div class="karty" data-l="pl">
     <div class="karta"><h3>Weryfikacja iteracyjna</h3><p>Prowadzący może oceniać etapy: konspekt, szkice, wersje robocze, historię edycji. Brak „cyfrowego śladu” powstawania pracy może podważyć jej autorstwo.</p></div>
     <div class="karta"><h3>Transparentność</h3><p>Jeśli używasz AI, prowadzący może poprosić o historię promptów i o to, jak wybierałeś wyniki.</p></div>
     <div class="karta"><h3>Obrona ustna</h3><p>Musisz umieć wyjaśnić i obronić swoją pracę. Jeśli nie potrafisz wyjaśnić, jak działa Twoje własne „dzieło” — to podstawa do <strong>oceny negatywnej</strong>.</p></div>
   </div>
+  <div class="karty" data-l="en">
+    <div class="karta"><h3>Iterative verification</h3><p>The instructor may assess the stages: outline, sketches, drafts, edit history. A missing "digital trace" of how the work was made can call its authorship into question.</p></div>
+    <div class="karta"><h3>Transparency</h3><p>If you use AI, the instructor may ask for your prompt history and how you selected the results.</p></div>
+    <div class="karta"><h3>Oral defence</h3><p>You must be able to explain and defend your work. If you cannot explain how your own "work" functions, that is grounds for a <strong>failing grade</strong>.</p></div>
+  </div>
   <div class="ramka zielona">
-    <span class="tytul">W praktyce</span>
-    <ul class="lista">
+    <span class="tytul"><span data-l="pl">W praktyce</span><span data-l="en">In practice</span></span>
+    <ul class="lista" data-l="pl">
       <li>Zachowuj wersje robocze (historia wersji w edytorze, kolejne pliki, commity).</li>
       <li>Zachowuj historię rozmów z AI, z których korzystasz w zadaniach.</li>
       <li>Przed oddaniem sprawdź: czy umiem wyjaśnić każdy fragment bez zaglądania do AI?</li>
     </ul>
+    <ul class="lista" data-l="en">
+      <li>Keep your drafts (version history in the editor, successive files, commits).</li>
+      <li>Keep the history of the AI conversations you use in assignments.</li>
+      <li>Before submitting, check: can I explain every part without looking at the AI?</li>
+    </ul>
   </div>
-  <p class="maly">Polityka AI SWPS, pkt 3.2.</p>
+  <p class="maly"><span data-l="pl">Polityka AI SWPS, pkt 3.2.</span><span data-l="en">SWPS AI Policy, section 3.2.</span></p>
 </section>
 
 <!-- ============================================================ -->
 <section id="jawnosc">
-  <h2><span class="krok">6</span>Deklaracja i odpowiedzialność</h2>
-  <ul class="lista">
+  <h2><span class="krok">6</span><span data-l="pl">Deklaracja i odpowiedzialność</span><span data-l="en">Declaration and responsibility</span></h2>
+  <ul class="lista" data-l="pl">
     <li><strong>Deklaracja</strong> jest obowiązkowa, gdy celowo używasz modelu generatywnego do tworzenia nowych treści: tekstu, obrazu, wideo, kodu (pkt 2.3).</li>
     <li><strong>Nie musisz deklarować</strong> zwykłych narzędzi z wbudowaną AI, np. sprawdzania pisowni w edytorze — o ile główna kompozycja pracy jest Twoja (tzw. klauzula nieświadomości).</li>
     <li><strong>AI nie jest współautorem.</strong> Za wszystko, co oddajesz, odpowiadasz Ty — także za zmyślone przez model źródła (pkt 2.2).</li>
     <li><strong>Dostęp:</strong> uczelnia zapewnia dostęp do rekomendowanych narzędzi AI. Brak dostępu do konkretnego narzędzia nie może obniżyć Twojej oceny (pkt 5.1).</li>
   </ul>
+  <ul class="lista" data-l="en">
+    <li>A <strong>declaration</strong> is mandatory when you deliberately use a generative model to create new content: text, images, video, code (section 2.3).</li>
+    <li><strong>You do not need to declare</strong> ordinary tools with built-in AI, such as a spell-checker in your editor — as long as the main composition of the work is yours (the so-called unawareness clause).</li>
+    <li><strong>AI is not a co-author.</strong> You are responsible for everything you submit — including sources made up by a model (section 2.2).</li>
+    <li><strong>Access:</strong> the university provides access to recommended AI tools. Lack of access to a specific tool cannot lower your grade (section 5.1).</li>
+  </ul>
 
   <div class="ramka">
-    <span class="tytul">Przykład deklaracji — z samej Polityki AI SWPS</span>
-    <p><em>„Niniejszy dokument przygotowany został przy wsparciu modelu Gemini 3 w zakresie gromadzenia danych, porządkowania informacji i wariantowania struktury.”</em></p>
-    <p class="maly">Dobra deklaracja mówi: <strong>jakie narzędzie</strong> i <strong>do czego</strong>. Polityka nie podaje obowiązkowego wzoru — formę może określić prowadzący.</p>
+    <span class="tytul"><span data-l="pl">Przykład deklaracji — z samej Polityki AI SWPS</span><span data-l="en">An example declaration — from the SWPS AI Policy itself</span></span>
+    <p data-l="pl"><em>„Niniejszy dokument przygotowany został przy wsparciu modelu Gemini 3 w zakresie gromadzenia danych, porządkowania informacji i wariantowania struktury.”</em></p>
+    <p data-l="en"><em>"This document was prepared with the support of the Gemini 3 model for data gathering, organising information and varying the structure."</em> (translated from Polish)</p>
+    <p class="maly" data-l="pl">Dobra deklaracja mówi: <strong>jakie narzędzie</strong> i <strong>do czego</strong>. Polityka nie podaje obowiązkowego wzoru — formę może określić prowadzący.</p>
+    <p class="maly" data-l="en">A good declaration says <strong>which tool</strong> and <strong>for what</strong>. The Policy gives no mandatory template — the instructor may specify the form.</p>
   </div>
 
-  <h3>Co grozi za złamanie zasad</h3>
-  <ul class="lista">
+  <h3><span data-l="pl">Co grozi za złamanie zasad</span><span data-l="en">Consequences of breaking the rules</span></h3>
+  <ul class="lista" data-l="pl">
     <li>Niestosowanie się do sylabusu narusza obowiązki studenta (Regulamin studiów, § 19 pkt 3 i 5).</li>
     <li>Brak umiejętności obrony pracy: ocena negatywna (Polityka AI, pkt 3.2).</li>
     <li>Zadanie wykonane z naruszeniem praw własności intelektualnej: zawiadomienie o możliwym przewinieniu dyscyplinarnym; jeśli się potwierdzi — ocena niedostateczna i powtarzanie przedmiotu (Regulamin, § 108).</li>
     <li>Praca dyplomowa z przypisanym sobie fragmentem cudzego utworu lub ustalenia naukowego: brak tytułu zawodowego, a po jego nadaniu — postępowanie w sprawie stwierdzenia nieważności dyplomu (Regulamin, § 109).</li>
   </ul>
+  <ul class="lista" data-l="en">
+    <li>Not following the syllabus breaches student duties (Study Regulations, § 19 items 3 and 5).</li>
+    <li>Being unable to defend your work: a failing grade (AI Policy, section 3.2).</li>
+    <li>An assignment completed in breach of intellectual property rights: notification of a possible disciplinary offence; if confirmed — a failing grade and repeating the course (Regulations, § 108).</li>
+    <li>A thesis in which you have claimed part of someone else's work or research findings as your own: no degree awarded, and if already awarded — proceedings to declare the diploma invalid (Regulations, § 109).</li>
+  </ul>
 </section>
 
 <section id="zrodla">
-  <h2>Źródła</h2>
+  <h2><span data-l="pl">Źródła</span><span data-l="en">Sources</span></h2>
   <ul class="lista maly">
-    <li>Polityka wykorzystania i integracji narzędzi sztucznej inteligencji w Uniwersytecie SWPS — załącznik do Zarządzenia nr 55/2026 Rektora z 1 czerwca 2026 r.</li>
-    <li>Regulamin studiów w Uniwersytecie SWPS, wersja od 1 października 2026 r.</li>
-    <li>Zasady studiowania na Wydziale Projektowania w Warszawie, rok akademicki 2026/2027.</li>
+    <li><span data-l="pl">Polityka wykorzystania i integracji narzędzi sztucznej inteligencji w Uniwersytecie SWPS — załącznik do Zarządzenia nr 55/2026 Rektora z 1 czerwca 2026 r.</span><span data-l="en">Policy on the use and integration of artificial intelligence tools at SWPS University — annex to Rector's Order No. 55/2026 of 1 June 2026 (in Polish).</span></li>
+    <li><span data-l="pl">Regulamin studiów w Uniwersytecie SWPS, wersja od 1 października 2026 r.</span><span data-l="en">SWPS University Study Regulations, version in force from 1 October 2026 (in Polish).</span></li>
+    <li><span data-l="pl">Zasady studiowania na Wydziale Projektowania w Warszawie, rok akademicki 2026/2027.</span><span data-l="en">Study rules of the Faculty of Design in Warsaw, academic year 2026/2027 (in Polish).</span></li>
     <li>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em>, 122(26), e2422633122.</li>
   </ul>
 </section>
 
 </main>
 
-<footer>dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</footer>
+<footer><span data-l="pl">dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</span><span data-l="en">Paweł Róg, PhD Eng. · SWPS University · material for the lecture "AI is computer science in action"</span></footer>
 
+
+<script src="jezyk.js"></script>
 <script>
 "use strict";
+// Oba języki są w DOM (data-l); przełącznik tylko pokazuje właściwy.
+const D = ([pl, en]) => `<span data-l="pl">${pl}</span><span data-l="en">${en}</span>`;
 // ---------- słupki: wyniki Bastani i in. ----------
 const dane = [
-  ["GPT-4 bez ograniczeń", [["ćwiczenia", 48], ["egzamin bez AI", -17]]],
-  ["„GPT Tutor”", [["ćwiczenia", 127], ["egzamin bez AI", 0]]],
+  [["GPT-4 bez ograniczeń", "Unrestricted GPT-4"], [[["ćwiczenia", "practice"], 48], [["egzamin bez AI", "exam without AI"], -17]]],
+  [["„GPT Tutor”", "\"GPT Tutor\""], [[["ćwiczenia", "practice"], 127], [["egzamin bez AI", "exam without AI"], 0]]],
 ];
 const sl = document.getElementById("slupki");
 const skala = v => v / 140 * 52; // 0 % w 30 % szerokości; zostaje miejsce na etykietę
 for (const [grupa, wiersze] of dane) {
-  sl.insertAdjacentHTML("beforeend", `<div class="grupa-tytul">${grupa}</div>`);
+  sl.insertAdjacentHTML("beforeend", `<div class="grupa-tytul">${D(grupa)}</div>`);
   for (const [et, v] of wiersze) {
     const kol = v > 0 ? "var(--zielony)" : v < 0 ? "var(--czerwony)" : "var(--szary)";
     const left = v >= 0 ? 30 : 30 + skala(v), w = Math.max(Math.abs(skala(v)), 0.6);
     const tekst = v === 0 ? "≈ 0" : (v > 0 ? "+" : "−") + Math.abs(v) + "%";
     const pozT = v >= 0 ? `left:calc(${30 + w}% + 6px)` : `left:calc(${left}% - 4.2rem)`;
     sl.insertAdjacentHTML("beforeend",
-      `<div>${et}</div><div class="slupek"><div class="os"></div><div class="pasek" style="left:${left}%;width:${w}%;background:${kol}"></div><span class="wart" style="${pozT};color:${kol}">${tekst}</span></div>`);
+      `<div>${D(et)}</div><div class="slupek"><div class="os"></div><div class="pasek" style="left:${left}%;width:${w}%;background:${kol}"></div><span class="wart" style="${pozT};color:${kol}">${tekst}</span></div>`);
   }
 }
 
 // ---------- scenariusze ----------
-const OPCJE = ["Wolno, bez deklaracji", "Wolno, z deklaracją", "Nie wolno", "Najpierw zapytam prowadzącego"];
-const POZ = { c: ["Czerwony", "var(--czerwony)"], z: ["Żółty", "var(--zolty)"], g: ["Zielony", "var(--zielony)"], n: ["Brak informacji", "var(--szary)"] };
+const OPCJE = [["Wolno, bez deklaracji", "Allowed, no declaration"], ["Wolno, z deklaracją", "Allowed, with a declaration"], ["Nie wolno", "Not allowed"], ["Najpierw zapytam prowadzącego", "I'll ask the instructor first"]];
+const POZ = { c: [["Czerwony", "Red"], "var(--czerwony)"], z: [["Żółty", "Yellow"], "var(--zolty)"], g: [["Zielony", "Green"], "var(--zielony)"], n: [["Brak informacji", "No information"], "var(--szary)"] };
 const SCEN = [
-  { p: "c", t: "Esej pisany w sali. W trakcie zaglądasz do czatu AI na telefonie, „tylko żeby sprawdzić jeden argument”.", d: 2,
-    w: "Poziom czerwony to praca samodzielna w kontrolowanym środowisku — nawet krótkie sprawdzenie jest użyciem AI. Dodatkowo na zajęciach urządzeń elektronicznych wolno używać tylko do celów wskazanych przez prowadzącego (Zasady studiowania WP, § 17 ust. 1)." },
-  { p: "z", t: "Piszesz esej w domu. Edytor tekstu podkreśla literówki i podpowiada poprawki interpunkcji.", d: 0,
-    w: "To standardowe narzędzie z wbudowaną AI. Jeśli główna kompozycja jest Twoja, deklaracja nie jest wymagana („klauzula nieświadomości”, pkt 2.3)." },
-  { p: "z", t: "Wklejasz swój gotowy esej do czatu AI i prosisz o korektę językową. Przyjmujesz część poprawek.", d: 1,
-    w: "Korekta językowa to typowy przykład poziomu żółtego. Ale tym razem celowo użyłeś modelu generatywnego, który wygenerował nowy tekst — dlatego deklarujesz (pkt 2.3). Różnica z poprzednią sytuacją: tam narzędzie działało w tle, tu świadomie poprosiłeś model o przepisanie tekstu." },
-  { p: "z", t: "Prosisz model o napisanie całego eseju na podstawie Twojego konspektu, a potem poprawiasz styl.", d: 2,
-    w: "Na poziomie żółtym AI jest asystentem, nie autorem. Kluczowe etapy pracy twórczej i myślenia mają pozostać Twoje (pkt 2.1). Deklaracja tego nie naprawia — a na obronie ustnej trudno będzie wyjaśnić tekst, którego nie napisałeś (pkt 3.2)." },
-  { p: "z", t: "Na początku pracy prosisz model o listę artykułów na temat. Dwa z nich cytujesz — po sprawdzeniu, że istnieją i mówią to, co piszesz.", d: 1,
-    w: "Wstępny research to poziom żółty, a użycie modelu deklarujesz. Sprawdzenie źródeł było obowiązkowe: modele potrafią zmyślić autora, tytuł i rok, a odpowiedzialność za cytowanie ponosisz Ty (pkt 2.2)." },
-  { p: "g", t: "Projekt z analizy danych, w którym praca z AI jest wymagana. Model pisze kod do wykresów, Ty go sprawdzasz i poprawiasz.", d: 1,
-    w: "Poziom zielony — dobrze. Deklarujesz użycie, zachowujesz historię promptów i musisz umieć wyjaśnić każdy wykres, bo prowadzący może poprosić o dokumentację i obronę (pkt 3.2)." },
-  { p: "n", t: "W sylabusie nie ma nic o AI, instrukcja zadania też milczy.", d: 3,
-    w: "Poziom określa sylabus albo instrukcja zadania (pkt 3). Gdy nie ma informacji, zapytaj prowadzącego przed rozpoczęciem pracy — najlepiej na piśmie, żeby mieć odpowiedź." },
+  { p: "c", t: ["Esej pisany w sali. W trakcie zaglądasz do czatu AI na telefonie, „tylko żeby sprawdzić jeden argument”.", "An essay written in class. During it you glance at an AI chat on your phone, \"just to check one argument\"."], d: 2,
+    w: ["Poziom czerwony to praca samodzielna w kontrolowanym środowisku — nawet krótkie sprawdzenie jest użyciem AI. Dodatkowo na zajęciach urządzeń elektronicznych wolno używać tylko do celów wskazanych przez prowadzącego (Zasady studiowania WP, § 17 ust. 1).",
+        "The red level means independent work in a controlled environment — even a quick check is using AI. In addition, electronic devices may be used in class only for purposes indicated by the instructor (Faculty of Design study rules, § 17(1))."] },
+  { p: "z", t: ["Piszesz esej w domu. Edytor tekstu podkreśla literówki i podpowiada poprawki interpunkcji.", "You are writing an essay at home. The text editor underlines typos and suggests punctuation fixes."], d: 0,
+    w: ["To standardowe narzędzie z wbudowaną AI. Jeśli główna kompozycja jest Twoja, deklaracja nie jest wymagana („klauzula nieświadomości”, pkt 2.3).",
+        "This is a standard tool with built-in AI. If the main composition is yours, no declaration is required (the \"unawareness clause\", section 2.3)."] },
+  { p: "z", t: ["Wklejasz swój gotowy esej do czatu AI i prosisz o korektę językową. Przyjmujesz część poprawek.", "You paste your finished essay into an AI chat and ask for language editing. You accept some of the corrections."], d: 1,
+    w: ["Korekta językowa to typowy przykład poziomu żółtego. Ale tym razem celowo użyłeś modelu generatywnego, który wygenerował nowy tekst — dlatego deklarujesz (pkt 2.3). Różnica z poprzednią sytuacją: tam narzędzie działało w tle, tu świadomie poprosiłeś model o przepisanie tekstu.",
+        "Language editing is a typical example of the yellow level. But this time you deliberately used a generative model that produced new text — so you declare it (section 2.3). The difference from the previous situation: there the tool worked in the background, here you consciously asked a model to rewrite your text."] },
+  { p: "z", t: ["Prosisz model o napisanie całego eseju na podstawie Twojego konspektu, a potem poprawiasz styl.", "You ask a model to write the whole essay from your outline, and then you polish the style."], d: 2,
+    w: ["Na poziomie żółtym AI jest asystentem, nie autorem. Kluczowe etapy pracy twórczej i myślenia mają pozostać Twoje (pkt 2.1). Deklaracja tego nie naprawia — a na obronie ustnej trudno będzie wyjaśnić tekst, którego nie napisałeś (pkt 3.2).",
+        "At the yellow level AI is an assistant, not the author. The key stages of creative work and thinking must remain yours (section 2.1). A declaration does not fix this — and in an oral defence it will be hard to explain a text you did not write (section 3.2)."] },
+  { p: "z", t: ["Na początku pracy prosisz model o listę artykułów na temat. Dwa z nich cytujesz — po sprawdzeniu, że istnieją i mówią to, co piszesz.", "At the start of your work you ask a model for a list of articles on the topic. You cite two of them — after checking that they exist and say what you write."], d: 1,
+    w: ["Wstępny research to poziom żółty, a użycie modelu deklarujesz. Sprawdzenie źródeł było obowiązkowe: modele potrafią zmyślić autora, tytuł i rok, a odpowiedzialność za cytowanie ponosisz Ty (pkt 2.2).",
+        "Initial research is the yellow level, and you declare using the model. Checking the sources was mandatory: models can make up an author, a title and a year, and you are responsible for the citation (section 2.2)."] },
+  { p: "g", t: ["Projekt z analizy danych, w którym praca z AI jest wymagana. Model pisze kod do wykresów, Ty go sprawdzasz i poprawiasz.", "A data analysis project in which working with AI is required. A model writes the plotting code, and you check and fix it."], d: 1,
+    w: ["Poziom zielony — dobrze. Deklarujesz użycie, zachowujesz historię promptów i musisz umieć wyjaśnić każdy wykres, bo prowadzący może poprosić o dokumentację i obronę (pkt 3.2).",
+        "Green level — fine. You declare the use, keep your prompt history and must be able to explain every chart, because the instructor may ask for documentation and a defence (section 3.2)."] },
+  { p: "n", t: ["W sylabusie nie ma nic o AI, instrukcja zadania też milczy.", "The syllabus says nothing about AI, and the assignment instructions are silent too."], d: 3,
+    w: ["Poziom określa sylabus albo instrukcja zadania (pkt 3). Gdy nie ma informacji, zapytaj prowadzącego przed rozpoczęciem pracy — najlepiej na piśmie, żeby mieć odpowiedź.",
+        "The level is set by the syllabus or the assignment instructions (section 3). If there is no information, ask the instructor before you start — preferably in writing, so you have the answer on record."] },
 ];
 const kont = document.getElementById("scen"); let pkt = 0, odp = 0;
 SCEN.forEach((s, i) => {
   const [nazwa, kolor] = POZ[s.p];
   const el = document.createElement("div"); el.className = "scen";
-  el.innerHTML = `<span class="poziom" style="--k:${kolor}"><i></i>Poziom w sylabusie: ${nazwa}</span>
-    <p><strong>${i + 1}.</strong> ${s.t}</p><div class="opcje"></div><div class="wyjasnienie"></div>`;
+  el.innerHTML = `<span class="poziom" style="--k:${kolor}"><i></i>${D(["Poziom w sylabusie: " + nazwa[0], "Level in the syllabus: " + nazwa[1]])}</span>
+    <p><strong>${i + 1}.</strong> ${D(s.t)}</p><div class="opcje"></div><div class="wyjasnienie"></div>`;
   const op = el.querySelector(".opcje"), wy = el.querySelector(".wyjasnienie");
   OPCJE.forEach((o, k) => {
-    const b = document.createElement("button"); b.textContent = o;
+    const b = document.createElement("button"); b.innerHTML = D(o);
     b.onclick = () => {
       if (el.dataset.gotowe) return;
       el.dataset.gotowe = 1; odp++;
       const ok = k === s.d; if (ok) pkt++;
       op.querySelectorAll("button").forEach((x, j) => { x.disabled = j !== k && j !== s.d; if (j === s.d) x.classList.add("dobrze"); });
       if (!ok) b.classList.add("zle");
-      wy.innerHTML = `<strong>${ok ? "Tak." : "Nie do końca. Właściwa odpowiedź: " + OPCJE[s.d].toLowerCase() + "."}</strong> ${s.w}`;
+      wy.innerHTML = `<span data-l="pl"><strong>${ok ? "Tak." : "Nie do końca. Właściwa odpowiedź: " + OPCJE[s.d][0].toLowerCase() + "."}</strong> ${s.w[0]}</span>`
+                   + `<span data-l="en"><strong>${ok ? "Yes." : "Not quite. The right answer: " + OPCJE[s.d][1].replace(/^I'll/, "you'll").toLowerCase() + "."}</strong> ${s.w[1]}</span>`;
       wy.classList.add("widoczne");
-      document.getElementById("wynik").textContent = `Wynik: ${pkt} / ${odp}` + (odp === SCEN.length ? " — to wszystkie sytuacje." : "");
+      const koniec = odp === SCEN.length;
+      document.getElementById("wynik").innerHTML = D([`Wynik: ${pkt} / ${odp}` + (koniec ? " — to wszystkie sytuacje." : ""), `Score: ${pkt} / ${odp}` + (koniec ? " — that's all the situations." : "")]);
     };
     op.appendChild(b);
   });
@@ -264,24 +320,31 @@ SCEN.forEach((s, i) => {
 
 // ---------- prompty ----------
 const PROMPTY = [
-  ["Tutor sokratejski", "Uczę się: [temat]. Nie podawaj mi gotowych odpowiedzi ani rozwiązań. Zadawaj mi po jednym pytaniu naraz, aż sam dojdę do rozwiązania. Jeśli się pomylę, wskaż, w którym miejscu, ale nie poprawiaj za mnie."],
-  ["Sprawdź moje wyjaśnienie", "Poniżej wyjaśniam własnymi słowami pojęcie: [pojęcie]. Wskaż błędy i nieścisłości, ale nie pisz poprawionej wersji — chcę ją poprawić sam.\n\n[Twoje wyjaśnienie]"],
-  ["Pytania z moich notatek", "Na podstawie moich notatek ułóż 5 pytań sprawdzających zrozumienie, a nie pamięć. Nie podawaj odpowiedzi, dopóki nie odpowiem na wszystkie.\n\n[Twoje notatki]"],
-  ["Znajdź słaby punkt", "Oto moje rozumowanie: [rozumowanie]. Podaj kontrprzykład albo wskaż najsłabszy krok. Nie przepisuj całości."],
+  [["Tutor sokratejski", "Socratic tutor"], ["Uczę się: [temat]. Nie podawaj mi gotowych odpowiedzi ani rozwiązań. Zadawaj mi po jednym pytaniu naraz, aż sam dojdę do rozwiązania. Jeśli się pomylę, wskaż, w którym miejscu, ale nie poprawiaj za mnie.",
+    "I am learning: [topic]. Do not give me ready answers or solutions. Ask me one question at a time until I reach the solution myself. If I make a mistake, point out where, but do not correct it for me."]],
+  [["Sprawdź moje wyjaśnienie", "Check my explanation"], ["Poniżej wyjaśniam własnymi słowami pojęcie: [pojęcie]. Wskaż błędy i nieścisłości, ale nie pisz poprawionej wersji — chcę ją poprawić sam.\n\n[Twoje wyjaśnienie]",
+    "Below I explain the concept [concept] in my own words. Point out errors and inaccuracies, but do not write a corrected version — I want to fix it myself.\n\n[your explanation]"]],
+  [["Pytania z moich notatek", "Questions from my notes"], ["Na podstawie moich notatek ułóż 5 pytań sprawdzających zrozumienie, a nie pamięć. Nie podawaj odpowiedzi, dopóki nie odpowiem na wszystkie.\n\n[Twoje notatki]",
+    "Based on my notes, write 5 questions that test understanding, not memory. Do not give the answers until I have answered all of them.\n\n[your notes]"]],
+  [["Znajdź słaby punkt", "Find the weak spot"], ["Oto moje rozumowanie: [rozumowanie]. Podaj kontrprzykład albo wskaż najsłabszy krok. Nie przepisuj całości.",
+    "Here is my reasoning: [reasoning]. Give a counterexample or point out the weakest step. Do not rewrite the whole thing."]],
 ];
 const pr = document.getElementById("prompty");
+const NAPIS = { kopiuj: ["Kopiuj", "Copy"], ok: ["Skopiowano", "Copied"], zazn: ["Zaznaczono — Ctrl+C", "Selected — Ctrl+C"] };
 for (const [tyt, txt] of PROMPTY) {
   const d = document.createElement("div"); d.className = "prompt";
-  d.innerHTML = `<h3 style="margin:1rem 0 0.2rem;font-size:1rem">${tyt}</h3><pre></pre><button>Kopiuj</button>`;
-  d.querySelector("pre").textContent = txt;
+  d.innerHTML = `<h3 style="margin:1rem 0 0.2rem;font-size:1rem">${D(tyt)}</h3><pre data-l="pl"></pre><pre data-l="en"></pre><button>${D(NAPIS.kopiuj)}</button>`;
+  const [preP, preE] = d.querySelectorAll("pre"); preP.textContent = txt[0]; preE.textContent = txt[1];
   const b = d.querySelector("button");
   b.onclick = async () => {
-    try { await navigator.clipboard.writeText(txt); b.textContent = "Skopiowano"; }
-    catch { const r = document.createRange(); r.selectNodeContents(d.querySelector("pre")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Zaznaczono — Ctrl+C"; }
-    setTimeout(() => b.textContent = "Kopiuj", 1800);
+    const j = KA.L === "en" ? 1 : 0;
+    try { await navigator.clipboard.writeText(txt[j]); b.innerHTML = D(NAPIS.ok); }
+    catch { const r = document.createRange(); r.selectNodeContents(j ? preE : preP); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.innerHTML = D(NAPIS.zazn); }
+    setTimeout(() => b.innerHTML = D(NAPIS.kopiuj), 1800);
   };
   pr.appendChild(d);
 }
+KA.start();
 </script>
 </body>
 </html>

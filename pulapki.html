@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-tytul-pl="Gdzie AI zawodzi" data-tytul-en="Where AI fails"
+  data-opis-pl="Interaktywny materiał do wykładu: skąd się bierze fałszywe 99% skuteczności, wyciek danych i przykłady kontradyktoryjne."
+  data-opis-en="Interactive lecture material: where a misleading 99% accuracy comes from, data leakage and adversarial examples.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,20 +24,25 @@
 <body>
 
 <nav class="nav">
-  <a class="marka" href="index.html">Kompetencje akademickie · AI</a>
-  <a href="reprezentacja.html">Reprezentacja</a>
-  <a href="przeszukiwanie.html">Przeszukiwanie</a>
-  <a href="uczenie.html">Uczenie</a>
-  <a href="pulapki.html">Pułapki</a>
-  <a href="ocena.html">Ocena twierdzeń</a>
-  <a href="ai-w-nauce.html">AI w nauce</a>
+  <a class="marka" href="index.html"><span data-l="pl">Kompetencje akademickie · AI</span><span data-l="en">Academic Skills · AI</span></a>
+  <a href="reprezentacja.html"><span data-l="pl">Reprezentacja</span><span data-l="en">Representation</span></a>
+  <a href="przeszukiwanie.html"><span data-l="pl">Przeszukiwanie</span><span data-l="en">Search</span></a>
+  <a href="uczenie.html"><span data-l="pl">Uczenie</span><span data-l="en">Learning</span></a>
+  <a href="pulapki.html"><span data-l="pl">Pułapki</span><span data-l="en">Pitfalls</span></a>
+  <a href="ocena.html"><span data-l="pl">Ocena twierdzeń</span><span data-l="en">Evaluating claims</span></a>
+  <a href="ai-w-nauce.html"><span data-l="pl">AI w nauce</span><span data-l="en">AI in learning</span></a>
+  <span class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" aria-pressed="true" lang="pl">PL</button>
+    <button type="button" data-jezyk="en" aria-pressed="false" lang="en">EN</button>
+  </span>
 </nav>
 
 <header class="dzial">
   <div class="wnetrze">
     <div class="numer">5</div>
-    <h1>Gdzie AI zawodzi</h1>
-    <p>Model może mieć „99% skuteczności” i być bezużyteczny. Może świetnie wypaść w teście i zawieść w praktyce. Sprawdź sam, jak to możliwe.</p>
+    <h1><span data-l="pl">Gdzie AI zawodzi</span><span data-l="en">Where AI fails</span></h1>
+    <p data-l="pl">Model może mieć „99% skuteczności” i być bezużyteczny. Może świetnie wypaść w teście i zawieść w praktyce. Sprawdź sam, jak to możliwe.</p>
+    <p data-l="en">A model can be "99% effective" and useless. It can do brilliantly in a test and fail in practice. See for yourself how this is possible.</p>
   </div>
 </header>
 
@@ -43,35 +50,37 @@
 
 <!-- ============================================================ -->
 <section id="trafnosc">
-  <h2><span class="krok">Krok 1</span>„Model wykrywa chorobę z 99% skutecznością”</h2>
-  <p>Badamy <strong>1000 osób</strong>. Ustaw, jak często występuje choroba, i wybierz model. Każda kropka to jedna osoba.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 1</span><span data-l="en">Step 1</span></span><span data-l="pl">„Model wykrywa chorobę z 99% skutecznością”</span><span data-l="en">"Model detects disease with 99% accuracy"</span></h2>
+  <p data-l="pl">Badamy <strong>1000 osób</strong>. Ustaw, jak często występuje choroba, i wybierz model. Każda kropka to jedna osoba.</p>
+  <p data-l="en">We test <strong>1,000 people</strong>. Set how common the disease is and choose a model. Each dot is one person.</p>
 
   <div class="panel">
-    <div class="suwak"><label for="czest">choroba</label><input id="czest" type="range" min="0.1" max="50" step="0.1" value="1"><output id="oCzest">1%</output></div>
+    <div class="suwak"><label for="czest"><span data-l="pl">choroba</span><span data-l="en">disease</span></label><input id="czest" type="range" min="0.1" max="50" step="0.1" value="1"><output id="oCzest">1%</output></div>
     <div class="opcje-modelu" id="modele"></div>
     <div class="uklad">
       <div>
-        <canvas id="kropki" width="440" height="285" aria-label="1000 osób: wynik modelu dla każdej z nich"></canvas>
+        <canvas id="kropki" width="440" height="285" aria-label="1000 osób / 1,000 people"></canvas>
         <div class="legenda">
-          <span style="--k:#2e7d32">chory, wykryty</span>
-          <span style="--k:#c62828">chory, przeoczony</span>
-          <span style="--k:#e08a00">zdrowy, fałszywy alarm</span>
-          <span style="--k:#d2d6db">zdrowy, poprawnie</span>
+          <span style="--k:#2e7d32"><span data-l="pl">chory, wykryty</span><span data-l="en">ill, detected</span></span>
+          <span style="--k:#c62828"><span data-l="pl">chory, przeoczony</span><span data-l="en">ill, missed</span></span>
+          <span style="--k:#e08a00"><span data-l="pl">zdrowy, fałszywy alarm</span><span data-l="en">healthy, false alarm</span></span>
+          <span style="--k:#d2d6db"><span data-l="pl">zdrowy, poprawnie</span><span data-l="en">healthy, correct</span></span>
         </div>
       </div>
       <div>
         <div class="liczniki">
-          <div class="licznik duzy">trafność<b id="mTraf">–</b></div>
-          <div class="licznik">czułość<b id="mCzul">–</b></div>
-          <div class="licznik">precyzja<b id="mPrec">–</b></div>
+          <div class="licznik duzy"><span data-l="pl">trafność</span><span data-l="en">accuracy</span><b id="mTraf">–</b></div>
+          <div class="licznik"><span data-l="pl">czułość</span><span data-l="en">sensitivity</span><b id="mCzul">–</b></div>
+          <div class="licznik"><span data-l="pl">precyzja</span><span data-l="en">precision</span><b id="mPrec">–</b></div>
         </div>
-        <p class="maly"><strong>Trafność</strong> — jaki odsetek wszystkich osób model ocenił poprawnie. <strong>Czułość</strong> — jaki odsetek chorych wykrył. <strong>Precyzja</strong> — jaki odsetek alarmów dotyczył naprawdę chorych.</p>
+        <p class="maly" data-l="pl"><strong>Trafność</strong> — jaki odsetek wszystkich osób model ocenił poprawnie. <strong>Czułość</strong> — jaki odsetek chorych wykrył. <strong>Precyzja</strong> — jaki odsetek alarmów dotyczył naprawdę chorych.</p>
+        <p class="maly" data-l="en"><strong>Accuracy</strong> — what share of all people the model judged correctly. <strong>Sensitivity</strong> — what share of ill people it detected. <strong>Precision</strong> — what share of alarms concerned people who were actually ill.</p>
         <div class="tabela-zawijana">
           <table class="macierz">
-            <thead><tr><th></th><th>model: „chory”</th><th>model: „zdrowy”</th></tr></thead>
+            <thead><tr><th></th><th><span data-l="pl">model: „chory”</span><span data-l="en">model: "ill"</span></th><th><span data-l="pl">model: „zdrowy”</span><span data-l="en">model: "healthy"</span></th></tr></thead>
             <tbody>
-              <tr><th>naprawdę chory</th><td><b id="tp">–</b></td><td><b id="fn">–</b></td></tr>
-              <tr><th>naprawdę zdrowy</th><td><b id="fp">–</b></td><td><b id="tn">–</b></td></tr>
+              <tr><th><span data-l="pl">naprawdę chory</span><span data-l="en">actually ill</span></th><td><b id="tp">–</b></td><td><b id="fn">–</b></td></tr>
+              <tr><th><span data-l="pl">naprawdę zdrowy</span><span data-l="en">actually healthy</span></th><td><b id="fp">–</b></td><td><b id="tn">–</b></td></tr>
             </tbody>
           </table>
         </div>
@@ -80,6 +89,7 @@
     <div id="kom1" class="komunikat"></div>
   </div>
 
+  <div data-l="pl">
   <details>
     <summary>1. Przy chorobie dotykającej 1% osób model „zawsze zdrowy” ma 99% trafności. Co jest nie tak?</summary>
     <div class="odp"><p>Trafność liczy wszystkie osoby razem, a zdrowych jest 99 razy więcej niż chorych. Model, który niczego nie umie, „trafia” w 99% przypadków — i nie wykrywa ani jednego chorego (czułość 0%). Przy rzadkich zjawiskach sama trafność nic nie mówi.</p></div>
@@ -88,120 +98,161 @@
     <summary>2. Prawdziwy test ma czułość 90% i swoistość 95%. Dlaczego przy rzadkiej chorobie większość jego alarmów jest fałszywa?</summary>
     <div class="odp"><p>Przy częstości 1%: chorych jest 10, test wykrywa 9 z nich. Zdrowych jest 990, a 5% z nich (ok. 50 osób) dostaje fałszywy alarm. Na mniej więcej 58 alarmów tylko 9 dotyczy chorych — precyzja ok. 15%. To nie wada testu, tylko arytmetyka rzadkich zdarzeń. Psychologowie nazywają pomijanie tej arytmetyki <strong>zaniedbywaniem częstości bazowej</strong> (<em>base rate neglect</em>).</p></div>
   </details>
+  </div>
+  <div data-l="en">
+  <details>
+    <summary>1. For a disease affecting 1% of people, the "always healthy" model has 99% accuracy. What is wrong?</summary>
+    <div class="odp"><p>Accuracy counts all people together, and there are 99 times more healthy people than ill ones. A model that knows nothing "hits" 99% of cases — and does not detect a single ill person (sensitivity 0%). For rare events accuracy alone says nothing.</p></div>
+  </details>
+  <details>
+    <summary>2. A real test has 90% sensitivity and 95% specificity. Why are most of its alarms false for a rare disease?</summary>
+    <div class="odp"><p>At a prevalence of 1%: there are 10 ill people and the test detects 9 of them. There are 990 healthy people, and 5% of them (about 50) get a false alarm. Out of roughly 58 alarms only 9 concern ill people — a precision of about 15%. This is not a flaw of the test but the arithmetic of rare events. Psychologists call ignoring this arithmetic <strong>base rate neglect</strong>.</p></div>
+  </details>
+  </div>
 </section>
 
 <!-- ============================================================ -->
 <section id="wyciek">
-  <h2><span class="krok">Krok 2</span>Wyciek danych</h2>
-  <p>Mamy 60 pacjentów, od każdego po 6 zdjęć. Model ma rozpoznać, czy pacjent jest chory. Część danych odkładamy do testu — ale <strong>jak</strong> je podzielić?</p>
+  <h2><span class="krok"><span data-l="pl">Krok 2</span><span data-l="en">Step 2</span></span><span data-l="pl">Wyciek danych</span><span data-l="en">Data leakage</span></h2>
+  <p data-l="pl">Mamy 60 pacjentów, od każdego po 6 zdjęć. Model ma rozpoznać, czy pacjent jest chory. Część danych odkładamy do testu — ale <strong>jak</strong> je podzielić?</p>
+  <p data-l="en">We have 60 patients, with 6 images from each. The model has to recognise whether a patient is ill. We set part of the data aside for testing — but <strong>how</strong> should we split it?</p>
 
   <div class="panel">
     <div class="porownanie">
       <div class="ramka akcent" style="margin:0">
-        <span class="tytul">Podział losowy (po zdjęciach)</span>
-        <p class="maly">Zdjęcia tego samego pacjenta trafiają i do treningu, i do testu.</p>
+        <span class="tytul"><span data-l="pl">Podział losowy (po zdjęciach)</span><span data-l="en">Random split (by image)</span></span>
+        <p class="maly"><span data-l="pl">Zdjęcia tego samego pacjenta trafiają i do treningu, i do testu.</span><span data-l="en">Images of the same patient end up in both training and test.</span></p>
         <div class="wielki" id="wynA">–</div>
         <p class="maly" id="srA"></p>
-        <button id="pokA">Pokaż na wykresie</button>
+        <button id="pokA"><span data-l="pl">Pokaż na wykresie</span><span data-l="en">Show on the chart</span></button>
       </div>
       <div class="ramka zielona" style="margin:0">
-        <span class="tytul">Podział po pacjentach</span>
-        <p class="maly">Pacjenci testowi są dla modelu zupełnie nowi.</p>
+        <span class="tytul"><span data-l="pl">Podział po pacjentach</span><span data-l="en">Split by patient</span></span>
+        <p class="maly"><span data-l="pl">Pacjenci testowi są dla modelu zupełnie nowi.</span><span data-l="en">Test patients are completely new to the model.</span></p>
         <div class="wielki" id="wynB">–</div>
         <p class="maly" id="srB"></p>
-        <button id="pokB">Pokaż na wykresie</button>
+        <button id="pokB"><span data-l="pl">Pokaż na wykresie</span><span data-l="en">Show on the chart</span></button>
       </div>
     </div>
-    <canvas id="wykres" width="880" height="380" style="margin-top:1rem" aria-label="Zdjęcia pacjentów jako punkty, z zaznaczonymi danymi testowymi"></canvas>
+    <canvas id="wykres" width="880" height="380" style="margin-top:1rem" aria-label="Zdjęcia pacjentów / patient images"></canvas>
     <div class="legenda" style="justify-content:center">
-      <span style="--k:#b5162b">chory</span><span style="--k:#1f4e79">zdrowy</span>
-      <span style="--k:transparent;">○ dane testowe</span><span style="--k:transparent;">✕ błędna odpowiedź modelu</span>
+      <span style="--k:#b5162b"><span data-l="pl">chory</span><span data-l="en">ill</span></span><span style="--k:#1f4e79"><span data-l="pl">zdrowy</span><span data-l="en">healthy</span></span>
+      <span style="--k:transparent;"><span data-l="pl">○ dane testowe</span><span data-l="en">○ test data</span></span><span style="--k:transparent;"><span data-l="pl">✕ błędna odpowiedź modelu</span><span data-l="en">✕ wrong model answer</span></span>
     </div>
-    <div class="przyciski"><button id="losuj">Losuj nowe dane</button></div>
-    <p class="maly">Model to najprostszy możliwy klasyfikator: dla zdjęcia testowego znajduje najbardziej podobne zdjęcie treningowe i kopiuje jego odpowiedź (metoda najbliższego sąsiada). Każde zdjęcie opisują dwie liczby — pozycja na wykresie.</p>
+    <div class="przyciski"><button id="losuj"><span data-l="pl">Losuj nowe dane</span><span data-l="en">Draw new data</span></button></div>
+    <p class="maly" data-l="pl">Model to najprostszy możliwy klasyfikator: dla zdjęcia testowego znajduje najbardziej podobne zdjęcie treningowe i kopiuje jego odpowiedź (metoda najbliższego sąsiada). Każde zdjęcie opisują dwie liczby — pozycja na wykresie.</p>
+    <p class="maly" data-l="en">The model is the simplest possible classifier: for a test image it finds the most similar training image and copies its answer (the nearest-neighbour method). Each image is described by two numbers — its position on the chart.</p>
   </div>
 
   <div class="ramka">
-    <span class="tytul">Czego naprawdę nauczył się model?</span>
-    <p>Zdjęcia jednego pacjenta są do siebie bardzo podobne (skupisko punktów). Przy podziale losowym model <strong>rozpoznaje pacjenta, a nie chorobę</strong>: wystarczy, że w treningu widział inne zdjęcie tej samej osoby. Wynik jest świetny — i nic nie mówi o nowych pacjentach. Tylko podział po pacjentach mierzy to, co nas interesuje.</p>
+    <span class="tytul"><span data-l="pl">Czego naprawdę nauczył się model?</span><span data-l="en">What did the model really learn?</span></span>
+    <p data-l="pl">Zdjęcia jednego pacjenta są do siebie bardzo podobne (skupisko punktów). Przy podziale losowym model <strong>rozpoznaje pacjenta, a nie chorobę</strong>: wystarczy, że w treningu widział inne zdjęcie tej samej osoby. Wynik jest świetny — i nic nie mówi o nowych pacjentach. Tylko podział po pacjentach mierzy to, co nas interesuje.</p>
+    <p data-l="en">Images of one patient are very similar to each other (a cluster of points). With a random split the model <strong>recognises the patient, not the disease</strong>: it is enough that it saw another image of the same person in training. The result is excellent — and says nothing about new patients. Only the split by patient measures what we care about.</p>
   </div>
 
-  <details>
+  <details data-l="pl">
     <summary>Czy to zdarza się w prawdziwych badaniach?</summary>
     <div class="odp">
       <p>Tak, i to często. Kapoor i Narayanan znaleźli wycieki danych w setkach prac z kilkunastu dziedzin nauki. W jednym ze studiów przypadku sprawdzili prace z politologii, według których złożone modele uczenia maszynowego przewidują wojny domowe znacznie lepiej niż klasyczna regresja logistyczna. Po usunięciu wycieków ta przewaga praktycznie zniknęła.</p>
       <p class="maly">S. Kapoor, A. Narayanan, „Leakage and the reproducibility crisis in machine-learning-based science”, <em>Patterns</em>, 2023, <a href="https://doi.org/10.1016/j.patter.2023.100804">doi:10.1016/j.patter.2023.100804</a>.</p>
     </div>
   </details>
-  <details>
+  <details data-l="en">
+    <summary>Does this happen in real research?</summary>
+    <div class="odp">
+      <p>Yes, and often. Kapoor and Narayanan found data leakage in hundreds of papers from more than a dozen scientific fields. In one case study they examined political science papers claiming that complex machine-learning models predict civil wars much better than classical logistic regression. Once the leakage was removed, this advantage practically disappeared.</p>
+      <p class="maly">S. Kapoor, A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science", <em>Patterns</em>, 2023, <a href="https://doi.org/10.1016/j.patter.2023.100804">doi:10.1016/j.patter.2023.100804</a>.</p>
+    </div>
+  </details>
+  <details data-l="pl">
     <summary>Dlaczego wynik przy podziale po pacjentach tak bardzo zmienia się między losowaniami?</summary>
     <div class="odp"><p>Bo pacjentów testowych jest mało (ok. 15). Jeden czy dwóch „nietypowych” pacjentów mocno zmienia wynik. Dlatego rzetelne prace podają nie jeden wynik, ale rozrzut z wielu powtórzeń — i dlatego obok podajemy średnią ze 100 losowań.</p></div>
+  </details>
+  <details data-l="en">
+    <summary>Why does the result for the split by patient vary so much between draws?</summary>
+    <div class="odp"><p>Because there are few test patients (about 15). One or two "unusual" patients change the result a lot. That is why sound papers report not a single result but the spread over many repetitions — and why we also show the average over 100 draws.</p></div>
   </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="kontr">
-  <h2><span class="krok">Krok 3</span>Niewidoczna zmiana, inna odpowiedź</h2>
+  <h2><span class="krok"><span data-l="pl">Krok 3</span><span data-l="en">Step 3</span></span><span data-l="pl">Niewidoczna zmiana, inna odpowiedź</span><span data-l="en">An invisible change, a different answer</span></h2>
+  <div data-l="pl">
   <p>W słynnym eksperymencie sieć rozpoznawała pandę z pewnością 57,7%. Do zdjęcia dodano niewidoczny dla oka szum — i ta sama sieć uznała, że to gibon, z pewnością 99,3%. Jak to możliwe?</p>
   <p>Wyobraź sobie najprostszy model: <strong>suma ważona pikseli</strong>. Zmieniamy każdy piksel o maleńką wartość ε, zawsze w stronę, która najbardziej podnosi wynik. Pojedyncza zmiana jest niewidoczna, ale zmian jest tyle, ile pikseli.</p>
+  </div>
+  <div data-l="en">
+  <p>In a famous experiment a network recognised a panda with 57.7% confidence. Noise invisible to the eye was added to the image — and the same network decided it was a gibbon, with 99.3% confidence. How is this possible?</p>
+  <p>Imagine the simplest model: <strong>a weighted sum of pixels</strong>. We change each pixel by a tiny amount ε, always in the direction that raises the score the most. A single change is invisible, but there are as many changes as there are pixels.</p>
+  </div>
 
   <div class="panel">
     <div class="suwak"><label for="eps">ε</label><input id="eps" type="range" min="0.5" max="8" step="0.5" value="2"><output id="oEps">2</output></div>
-    <p class="maly">ε — zmiana jednego piksela w skali 0–255 (2 to mniej niż 1% jasności).</p>
+    <p class="maly"><span data-l="pl">ε — zmiana jednego piksela w skali 0–255 (2 to mniej niż 1% jasności).</span><span data-l="en">ε — the change of one pixel on the 0–255 scale (2 is less than 1% of brightness).</span></p>
     <div class="tabela-zawijana">
       <table>
-        <thead><tr><th>obraz</th><th>liczba pikseli</th><th>zmiana wyniku modelu</th></tr></thead>
+        <thead><tr data-l="pl"><th>obraz</th><th>liczba pikseli</th><th>zmiana wyniku modelu</th></tr><tr data-l="en"><th>image</th><th>number of pixel values</th><th>change in model score</th></tr></thead>
         <tbody id="tabEps"></tbody>
       </table>
     </div>
-    <p>Zmiana jednego piksela przesuwa wynik o ułamek — tyle co nic. Ale te ułamki się sumują: przy 150 tysiącach pikseli wychodzą tysiące.</p>
-    <p class="maly">Przyjęto przeciętną wagę |w| = 0,01. Zmiana wyniku = ε × liczba pikseli × |w|. Rachunek dla modelu liniowego — sieci głębokie zachowują się podobnie, bo w dużej części są „prawie liniowe”.</p>
+    <p data-l="pl">Zmiana jednego piksela przesuwa wynik o ułamek — tyle co nic. Ale te ułamki się sumują: przy 150 tysiącach pikseli wychodzą tysiące.</p>
+    <p data-l="en">Changing one pixel shifts the score by a fraction — next to nothing. But these fractions add up: with 150 thousand pixel values they come to thousands.</p>
+    <p class="maly" data-l="pl">Przyjęto przeciętną wagę |w| = 0,01. Zmiana wyniku = ε × liczba pikseli × |w|. Rachunek dla modelu liniowego — sieci głębokie zachowują się podobnie, bo w dużej części są „prawie liniowe”.</p>
+    <p class="maly" data-l="en">An average weight of |w| = 0.01 is assumed. Change in score = ε × number of pixel values × |w|. The calculation is for a linear model — deep networks behave similarly because to a large extent they are "almost linear".</p>
   </div>
 
   <div class="ramka">
-    <span class="tytul">Wniosek</span>
-    <p>Im więcej wymiarów, tym więcej „miejsc”, w których można niezauważalnie popchnąć wynik. Szumu nie losuje się — wylicza się go <strong>gradientem</strong>, tym samym narzędziem, którym model był uczony. Model nie widzi pandy, tylko liczby.</p>
-    <p class="maly">I. Goodfellow, J. Shlens, C. Szegedy, „Explaining and harnessing adversarial examples”, ICLR 2015, <a href="https://arxiv.org/abs/1412.6572">arXiv:1412.6572</a> (oryginalny rysunek z pandą: rys. 1).</p>
+    <span class="tytul"><span data-l="pl">Wniosek</span><span data-l="en">Conclusion</span></span>
+    <p data-l="pl">Im więcej wymiarów, tym więcej „miejsc”, w których można niezauważalnie popchnąć wynik. Szumu nie losuje się — wylicza się go <strong>gradientem</strong>, tym samym narzędziem, którym model był uczony. Model nie widzi pandy, tylko liczby.</p>
+    <p data-l="en">The more dimensions, the more "places" where the score can be nudged unnoticed. The noise is not random — it is computed with the <strong>gradient</strong>, the same tool used to train the model. The model does not see a panda, only numbers.</p>
+    <p class="maly"><span data-l="pl">I. Goodfellow, J. Shlens, C. Szegedy, „Explaining and harnessing adversarial examples”, ICLR 2015, <a href="https://arxiv.org/abs/1412.6572">arXiv:1412.6572</a> (oryginalny rysunek z pandą: rys. 1).</span><span data-l="en">I. Goodfellow, J. Shlens, C. Szegedy, "Explaining and harnessing adversarial examples", ICLR 2015, <a href="https://arxiv.org/abs/1412.6572">arXiv:1412.6572</a> (the original panda figure: Fig. 1).</span></p>
   </div>
 </section>
 
 <!-- ============================================================ -->
 <section id="halucynacje">
-  <h2><span class="krok">Krok 4</span>Halucynacje</h2>
-  <p>Model językowy uczy się przewidywać <strong>prawdopodobny</strong> ciąg dalszy tekstu, a nie <strong>prawdziwy</strong>. Dlatego potrafi podać nieistniejący artykuł, zmyślony cytat albo błędny wzór — tym samym pewnym tonem co fakty. To nie usterka, którą łatwo usunąć, tylko skutek tego, czego model był uczony.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 4</span><span data-l="en">Step 4</span></span><span data-l="pl">Halucynacje</span><span data-l="en">Hallucinations</span></h2>
+  <p data-l="pl">Model językowy uczy się przewidywać <strong>prawdopodobny</strong> ciąg dalszy tekstu, a nie <strong>prawdziwy</strong>. Dlatego potrafi podać nieistniejący artykuł, zmyślony cytat albo błędny wzór — tym samym pewnym tonem co fakty. To nie usterka, którą łatwo usunąć, tylko skutek tego, czego model był uczony.</p>
+  <p data-l="en">A language model learns to predict a <strong>probable</strong> continuation of text, not a <strong>true</strong> one. That is why it can give a non-existent article, a made-up quotation or a wrong formula — in the same confident tone as facts. This is not a glitch that is easy to remove, but a consequence of what the model was trained to do.</p>
   <div class="ramka akcent">
-    <span class="tytul">Co z tym zrobić</span>
-    <p>Każdy fakt, liczbę i źródło podane przez model sprawdzaj w źródle pierwotnym. Jak to robić — w materiale <a href="ocena.html">„Jak oceniać twierdzenia o AI”</a>.</p>
+    <span class="tytul"><span data-l="pl">Co z tym zrobić</span><span data-l="en">What to do about it</span></span>
+    <p data-l="pl">Każdy fakt, liczbę i źródło podane przez model sprawdzaj w źródle pierwotnym. Jak to robić — w materiale <a href="ocena.html">„Jak oceniać twierdzenia o AI”</a>.</p>
+    <p data-l="en">Check every fact, number and source given by a model against the original source. How to do it — in the material <a href="ocena.html">"How to evaluate claims about AI"</a>.</p>
   </div>
 </section>
 
 </main>
 
-<footer>dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</footer>
+<footer><span data-l="pl">dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</span><span data-l="en">Paweł Róg, PhD Eng. · SWPS University · material for the lecture "AI is computer science in action"</span></footer>
 
+
+<script src="jezyk.js"></script>
 <script>
 "use strict";
+const T = (pl, en) => KA.L === "en" ? en : pl;
+const przec = t => KA.L === "en" ? t : t.replace(".", ",");
+const lok = () => KA.L === "en" ? "en-GB" : "pl-PL";
 function plotno(id) {
   const c = document.getElementById(id), W = c.width, H = c.height, r = window.devicePixelRatio || 1;
   c.width = W * r; c.height = H * r; const ctx = c.getContext("2d"); ctx.scale(r, r);
   return { c, ctx, W, H };
 }
-const proc = (v, d = 1) => isFinite(v) ? (v * 100).toFixed(d).replace(".", ",") + "%" : "—";
+const proc = (v, d = 1) => isFinite(v) ? przec((v * 100).toFixed(d)) + "%" : "—";
 
 // ================= KROK 1 =================
 const MODELE = [
-  { n: "Zawsze „zdrowy”", czul: 0, swoi: 1 },
-  { n: "Rzut monetą", czul: 0.5, swoi: 0.5 },
-  { n: "Prawdziwy test (czułość 90%, swoistość 95%)", czul: 0.9, swoi: 0.95 },
+  { n: ["Zawsze „zdrowy”", "Always \"healthy\""], czul: 0, swoi: 1 },
+  { n: ["Rzut monetą", "Coin toss"], czul: 0.5, swoi: 0.5 },
+  { n: ["Prawdziwy test (czułość 90%, swoistość 95%)", "Real test (sensitivity 90%, specificity 95%)"], czul: 0.9, swoi: 0.95 },
 ];
 let model = 0;
 const mEl = document.getElementById("modele");
-MODELE.forEach((m, k) => { const b = document.createElement("button"); b.textContent = m.n; b.onclick = () => { model = k; krok1(); }; mEl.appendChild(b); });
+MODELE.forEach((m, k) => { const b = document.createElement("button"); b.onclick = () => { model = k; krok1(); }; mEl.appendChild(b); });
 const pK = plotno("kropki");
 function krok1() {
   const p = +document.getElementById("czest").value / 100, m = MODELE[model], N = 1000;
-  document.getElementById("oCzest").textContent = (p * 100).toFixed(1).replace(".0", "").replace(".", ",") + "%";
-  [...mEl.children].forEach((b, k) => b.classList.toggle("wybrany", k === model));
+  document.getElementById("oCzest").textContent = przec((p * 100).toFixed(1).replace(".0", "")) + "%";
+  [...mEl.children].forEach((b, k) => { b.classList.toggle("wybrany", k === model); b.textContent = MODELE[k].n[KA.L === "en" ? 1 : 0]; });
   const chorzy = Math.round(N * p), zdrowi = N - chorzy;
   const tp = Math.round(chorzy * m.czul), fn = chorzy - tp, tn = Math.round(zdrowi * m.swoi), fp = zdrowi - tn;
   for (const [id, v] of [["tp", tp], ["fn", fn], ["fp", fp], ["tn", tn]]) document.getElementById(id).textContent = v;
@@ -215,13 +266,12 @@ function krok1() {
   const lista = [...Array(tp).fill("#2e7d32"), ...Array(fn).fill("#c62828"), ...Array(fp).fill("#e08a00"), ...Array(tn).fill("#d2d6db")];
   lista.forEach((c, t) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc((t % kol + 0.5) * r, (Math.floor(t / kol) + 0.5) * (H / 25), r * 0.38, 0, 2 * Math.PI); ctx.fill(); });
   const k = document.getElementById("kom1");
-  if (model === 0) { k.textContent = `Model niczego nie umie, a ma ${proc(traf)} trafności — bo chorych jest tylko ${chorzy}.`; k.className = "komunikat zle"; }
-  else if (model === 2 && prec < 0.5) { k.textContent = `Dobry test, a jednak tylko ${proc(prec, 0)} alarmów dotyczy chorych: ${tp} prawdziwych na ${tp + fp} wszystkich.`; k.className = "komunikat"; }
-  else if (model === 1) { k.textContent = "Rzut monetą wykrywa połowę chorych — i co drugą zdrową osobę oznacza jako chorą."; k.className = "komunikat"; }
+  if (model === 0) { k.textContent = T(`Model niczego nie umie, a ma ${proc(traf)} trafności — bo chorych jest tylko ${chorzy}.`, `The model knows nothing, yet it has ${proc(traf)} accuracy — because only ${chorzy} people are ill.`); k.className = "komunikat zle"; }
+  else if (model === 2 && prec < 0.5) { k.textContent = T(`Dobry test, a jednak tylko ${proc(prec, 0)} alarmów dotyczy chorych: ${tp} prawdziwych na ${tp + fp} wszystkich.`, `A good test, and yet only ${proc(prec, 0)} of alarms concern ill people: ${tp} true out of ${tp + fp} in total.`); k.className = "komunikat"; }
+  else if (model === 1) { k.textContent = T("Rzut monetą wykrywa połowę chorych — i co drugą zdrową osobę oznacza jako chorą.", "A coin toss detects half of the ill — and marks every second healthy person as ill."); k.className = "komunikat"; }
   else { k.textContent = ""; k.className = "komunikat"; }
 }
 document.getElementById("czest").addEventListener("input", krok1);
-krok1();
 
 // ================= KROK 2: wyciek =================
 function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -252,8 +302,10 @@ function ocen(pts, test) {
 // średnia ze 100 losowań (liczona raz)
 let sA = 0, sB = 0;
 for (let s = 1; s <= 100; s++) { const d = generuj(1000 + s); sA += ocen(d.pts, d.testA).acc; sB += ocen(d.pts, d.testB).acc; }
-document.getElementById("srA").textContent = `średnio ze 100 losowań: ${proc(sA / 100, 0)}`;
-document.getElementById("srB").textContent = `średnio ze 100 losowań: ${proc(sB / 100, 0)}`;
+function srednie() {
+  document.getElementById("srA").textContent = T("średnio ze 100 losowań: ", "average over 100 draws: ") + proc(sA / 100, 0);
+  document.getElementById("srB").textContent = T("średnio ze 100 losowań: ", "average over 100 draws: ") + proc(sB / 100, 0);
+}
 
 const pW = plotno("wykres");
 let seed = 3, dane, widok = "A";
@@ -281,17 +333,17 @@ function krok2() {
 document.getElementById("pokA").onclick = () => { widok = "A"; krok2(); };
 document.getElementById("pokB").onclick = () => { widok = "B"; krok2(); };
 document.getElementById("losuj").onclick = () => { seed = Math.floor(Math.random() * 1e6) + 2000; krok2(); };
-krok2();
 
 // ================= KROK 3 =================
-const OBRAZY = [["dwa piksele", 2], ["cyfra 28 × 28", 784], ["zdjęcie 224 × 224, kolor (typowe wejście sieci rozpoznającej obrazy)", 224 * 224 * 3], ["zdjęcie 12 Mpx, kolor", 36e6]];
+const OBRAZY = [[["dwa piksele", "two pixels"], 2], [["cyfra 28 × 28", "28 × 28 digit"], 784], [["zdjęcie 224 × 224, kolor (typowe wejście sieci rozpoznającej obrazy)", "224 × 224 colour photo (typical input of an image-recognition network)"], 224 * 224 * 3], [["zdjęcie 12 Mpx, kolor", "12 MP colour photo"], 36e6]];
 function krok3() {
-  const e = +document.getElementById("eps").value; document.getElementById("oEps").textContent = String(e).replace(".", ",");
+  const e = +document.getElementById("eps").value; document.getElementById("oEps").textContent = przec(String(e));
   document.getElementById("tabEps").innerHTML = OBRAZY.map(([n, k]) =>
-    `<tr><td>${n}</td><td>${k.toLocaleString("pl-PL")}</td><td><b>${(e * k * 0.01).toLocaleString("pl-PL", { maximumFractionDigits: 2 })}</b></td></tr>`).join("");
+    `<tr><td>${n[KA.L === "en" ? 1 : 0]}</td><td>${k.toLocaleString(lok())}</td><td><b>${(e * k * 0.01).toLocaleString(lok(), { maximumFractionDigits: 2 })}</b></td></tr>`).join("");
 }
 document.getElementById("eps").addEventListener("input", krok3);
-krok3();
+KA.naZmiane(() => { krok1(); srednie(); krok2(); krok3(); });
+KA.start();
 </script>
 </body>
 </html>

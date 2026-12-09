@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-tytul-pl="Reprezentacja" data-tytul-en="Representation"
+  data-opis-pl="Interaktywny materiał do wykładu: jak komputer zapisuje obraz, tekst i wiedzę."
+  data-opis-en="Interactive lecture material: how a computer stores images, text and knowledge.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,20 +35,25 @@
 <body>
 
 <nav class="nav">
-  <a class="marka" href="index.html">Kompetencje akademickie · AI</a>
-  <a href="reprezentacja.html">Reprezentacja</a>
-  <a href="przeszukiwanie.html">Przeszukiwanie</a>
-  <a href="uczenie.html">Uczenie</a>
-  <a href="pulapki.html">Pułapki</a>
-  <a href="ocena.html">Ocena twierdzeń</a>
-  <a href="ai-w-nauce.html">AI w nauce</a>
+  <a class="marka" href="index.html"><span data-l="pl">Kompetencje akademickie · AI</span><span data-l="en">Academic Skills · AI</span></a>
+  <a href="reprezentacja.html"><span data-l="pl">Reprezentacja</span><span data-l="en">Representation</span></a>
+  <a href="przeszukiwanie.html"><span data-l="pl">Przeszukiwanie</span><span data-l="en">Search</span></a>
+  <a href="uczenie.html"><span data-l="pl">Uczenie</span><span data-l="en">Learning</span></a>
+  <a href="pulapki.html"><span data-l="pl">Pułapki</span><span data-l="en">Pitfalls</span></a>
+  <a href="ocena.html"><span data-l="pl">Ocena twierdzeń</span><span data-l="en">Evaluating claims</span></a>
+  <a href="ai-w-nauce.html"><span data-l="pl">AI w nauce</span><span data-l="en">AI in learning</span></a>
+  <span class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" aria-pressed="true" lang="pl">PL</button>
+    <button type="button" data-jezyk="en" aria-pressed="false" lang="en">EN</button>
+  </span>
 </nav>
 
 <header class="dzial">
   <div class="wnetrze">
     <div class="numer">1</div>
-    <h1>Reprezentacja</h1>
-    <p>Zanim komputer cokolwiek „zrozumie”, ktoś musi zdecydować, jak zapisać świat w liczbach. Zobacz, jak wyglądają obraz, tekst i wiedza od strony komputera.</p>
+    <h1><span data-l="pl">Reprezentacja</span><span data-l="en">Representation</span></h1>
+    <p data-l="pl">Zanim komputer cokolwiek „zrozumie”, ktoś musi zdecydować, jak zapisać świat w liczbach. Zobacz, jak wyglądają obraz, tekst i wiedza od strony komputera.</p>
+    <p data-l="en">Before a computer can "understand" anything, someone has to decide how to write the world down as numbers. See what an image, text and knowledge look like from the computer's side.</p>
   </div>
 </header>
 
@@ -54,134 +61,165 @@
 
 <!-- ============================================================ -->
 <section id="obraz">
-  <h2><span class="krok">Krok 1</span>Obraz to macierz liczb</h2>
-  <p>Narysuj cyfrę myszką lub palcem. Siatka ma <strong>28 × 28 = 784</strong> pikseli — tyle samo co w klasycznym zbiorze cyfr MNIST. Każdy piksel to liczba od 0 (czerń) do 255 (biel).</p>
+  <h2><span class="krok"><span data-l="pl">Krok 1</span><span data-l="en">Step 1</span></span><span data-l="pl">Obraz to macierz liczb</span><span data-l="en">An image is a matrix of numbers</span></h2>
+  <p data-l="pl">Narysuj cyfrę myszką lub palcem. Siatka ma <strong>28 × 28 = 784</strong> pikseli — tyle samo co w klasycznym zbiorze cyfr MNIST. Każdy piksel to liczba od 0 (czerń) do 255 (biel).</p>
+  <p data-l="en">Draw a digit with your mouse or finger. The grid has <strong>28 × 28 = 784</strong> pixels — the same as in the classic MNIST digit dataset. Each pixel is a number from 0 (black) to 255 (white).</p>
 
   <div class="panel">
     <div class="rysunek">
       <div>
-        <canvas id="plotno" width="280" height="280" aria-label="Pole do rysowania cyfry 28 na 28 pikseli"></canvas>
+        <canvas id="plotno" width="280" height="280" aria-label="Pole do rysowania cyfry 28 na 28 pikseli / 28×28 drawing area"></canvas>
         <div class="przyciski">
-          <button id="wyczysc">Wyczyść</button>
-          <button id="przyklad">Wczytaj przykład</button>
+          <button id="wyczysc"><span data-l="pl">Wyczyść</span><span data-l="en">Clear</span></button>
+          <button id="przyklad"><span data-l="pl">Wczytaj przykład</span><span data-l="en">Load example</span></button>
         </div>
       </div>
       <div>
-        <div class="przewijane"><canvas id="liczby" width="616" height="392" aria-label="Wartości wszystkich pikseli"></canvas></div>
-        <div class="podpis">te same 784 piksele zapisane jako liczby</div>
+        <div class="przewijane"><canvas id="liczby" width="616" height="392" aria-label="Wartości wszystkich pikseli / pixel values"></canvas></div>
+        <div class="podpis"><span data-l="pl">te same 784 piksele zapisane jako liczby</span><span data-l="en">the same 784 pixels written as numbers</span></div>
       </div>
     </div>
-    <h3>Tak widzi to sieć neuronowa</h3>
-    <canvas id="wektor" width="784" height="26" aria-label="Obraz rozwinięty w jeden wektor 784 liczb"></canvas>
-    <div class="podpis">wiersz po wierszu, jeden za drugim: <strong>wektor 784 liczb</strong>. Sieć nie wie nawet, że to był kwadrat.</div>
+    <h3><span data-l="pl">Tak widzi to sieć neuronowa</span><span data-l="en">This is how a neural network sees it</span></h3>
+    <canvas id="wektor" width="784" height="26" aria-label="Wektor 784 liczb / vector of 784 numbers"></canvas>
+    <div class="podpis"><span data-l="pl">wiersz po wierszu, jeden za drugim: <strong>wektor 784 liczb</strong>. Sieć nie wie nawet, że to był kwadrat.</span><span data-l="en">row after row, one after another: <strong>a vector of 784 numbers</strong>. The network does not even know it was a square.</span></div>
   </div>
 
   <div class="ramka">
-    <span class="tytul">A obraz kolorowy?</span>
-    <p>To trzy takie macierze: czerwona, zielona i niebieska. Zdjęcie z telefonu o rozdzielczości 12 megapikseli to ok. <strong>36 milionów liczb</strong>.</p>
+    <span class="tytul"><span data-l="pl">A obraz kolorowy?</span><span data-l="en">And a colour image?</span></span>
+    <p data-l="pl">To trzy takie macierze: czerwona, zielona i niebieska. Zdjęcie z telefonu o rozdzielczości 12 megapikseli to ok. <strong>36 milionów liczb</strong>.</p>
+    <p data-l="en">That is three such matrices: red, green and blue. A 12-megapixel phone photo is about <strong>36 million numbers</strong>.</p>
   </div>
 
-  <details>
+  <details data-l="pl">
     <summary>Jak komputer ma odróżnić 7 od 1, skoro widzi tylko liczby?</summary>
     <div class="odp"><p>Potrzebujemy funkcji, która z 784 liczb zrobi 10 prawdopodobieństw (po jednym dla każdej cyfry). Nikt nie pisze takiej funkcji ręcznie — jej parametry dobiera się automatycznie z tysięcy przykładów. To jest uczenie (<a href="uczenie.html">materiał 3</a>).</p></div>
+  </details>
+  <details data-l="en">
+    <summary>How is a computer supposed to tell a 7 from a 1 if it only sees numbers?</summary>
+    <div class="odp"><p>We need a function that turns 784 numbers into 10 probabilities (one for each digit). Nobody writes such a function by hand — its parameters are fitted automatically from thousands of examples. That is learning (<a href="uczenie.html">material 3</a>).</p></div>
   </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="filtr">
-  <h2><span class="krok">Krok 2</span>Przyłóż filtr do swojego rysunku</h2>
-  <p>Sieć konwolucyjna (CNN) przesuwa po obrazie mały <strong>filtr 3 × 3</strong>: mnoży piksele okna przez liczby filtra i sumuje. Wynik jest duży tam, gdzie fragment obrazu „pasuje” do filtra. Wybierz filtr albo wpisz własne liczby, a potem <strong>kliknij w mapę cech</strong>, żeby zobaczyć rachunek.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 2</span><span data-l="en">Step 2</span></span><span data-l="pl">Przyłóż filtr do swojego rysunku</span><span data-l="en">Apply a filter to your drawing</span></h2>
+  <p data-l="pl">Sieć konwolucyjna (CNN) przesuwa po obrazie mały <strong>filtr 3 × 3</strong>: mnoży piksele okna przez liczby filtra i sumuje. Wynik jest duży tam, gdzie fragment obrazu „pasuje” do filtra. Wybierz filtr albo wpisz własne liczby, a potem <strong>kliknij w mapę cech</strong>, żeby zobaczyć rachunek.</p>
+  <p data-l="en">A convolutional network (CNN) slides a small <strong>3 × 3 filter</strong> over the image: it multiplies the window's pixels by the filter's numbers and adds them up. The result is large where a part of the image "matches" the filter. Pick a filter or type your own numbers, then <strong>click the feature map</strong> to see the calculation.</p>
 
   <div class="panel">
     <div class="presety" style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center">
-      <span class="maly">Filtr:</span>
-      <button data-f="pion">krawędzie pionowe</button>
-      <button data-f="poziom">krawędzie poziome</button>
-      <button data-f="ukos">ukosy</button>
-      <button data-f="rozmycie">rozmycie</button>
+      <span class="maly"><span data-l="pl">Filtr:</span><span data-l="en">Filter:</span></span>
+      <button data-f="pion"><span data-l="pl">krawędzie pionowe</span><span data-l="en">vertical edges</span></button>
+      <button data-f="poziom"><span data-l="pl">krawędzie poziome</span><span data-l="en">horizontal edges</span></button>
+      <button data-f="ukos"><span data-l="pl">ukosy</span><span data-l="en">diagonals</span></button>
+      <button data-f="rozmycie"><span data-l="pl">rozmycie</span><span data-l="en">blur</span></button>
     </div>
     <div class="filtr-uklad" style="margin-top:0.8rem">
       <div>
-        <canvas id="wejscie" width="280" height="280" aria-label="Twój rysunek z zaznaczonym oknem filtra" style="max-width:280px;margin:0 auto"></canvas>
-        <div class="podpis">Twój rysunek</div>
+        <canvas id="wejscie" width="280" height="280" aria-label="Rysunek z oknem filtra / drawing with filter window" style="max-width:280px;margin:0 auto"></canvas>
+        <div class="podpis"><span data-l="pl">Twój rysunek</span><span data-l="en">your drawing</span></div>
       </div>
       <div style="text-align:center">
-        <div class="jadro" id="jadro" aria-label="Wartości filtra 3 na 3"></div>
-        <div class="podpis">filtr 3 × 3</div>
+        <div class="jadro" id="jadro" aria-label="Filtr 3×3 / 3×3 filter"></div>
+        <div class="podpis"><span data-l="pl">filtr 3 × 3</span><span data-l="en">3 × 3 filter</span></div>
       </div>
       <div>
-        <canvas id="mapa" width="260" height="260" aria-label="Mapa cech; kliknij komórkę, aby zobaczyć rachunek" style="max-width:260px;margin:0 auto;cursor:pointer"></canvas>
-        <div class="podpis">mapa cech 26 × 26 — czerwone: wynik dodatni, granatowe: ujemny</div>
+        <canvas id="mapa" width="260" height="260" aria-label="Mapa cech / feature map" style="max-width:260px;margin:0 auto;cursor:pointer"></canvas>
+        <div class="podpis"><span data-l="pl">mapa cech 26 × 26 — czerwone: wynik dodatni, granatowe: ujemny</span><span data-l="en">26 × 26 feature map — red: positive result, navy: negative</span></div>
       </div>
     </div>
-    <div class="rachunek" id="rachunek"><p class="maly">Kliknij komórkę mapy cech.</p></div>
+    <div class="rachunek" id="rachunek"></div>
   </div>
 
-  <details>
+  <details data-l="pl">
     <summary>Dlaczego mapa cech ma 26 × 26, a nie 28 × 28?</summary>
     <div class="odp"><p>Okno 3 × 3 da się położyć tylko tak, żeby w całości mieściło się w obrazie: 28 − 3 + 1 = 26 położeń w poziomie i tyle samo w pionie. Żeby zachować rozmiar, dokleja się dookoła ramkę zer (<em>padding</em>).</p></div>
   </details>
-  <details>
+  <details data-l="en">
+    <summary>Why is the feature map 26 × 26 and not 28 × 28?</summary>
+    <div class="odp"><p>The 3 × 3 window can only be placed so that it fits entirely inside the image: 28 − 3 + 1 = 26 positions horizontally and the same vertically. To keep the size, a border of zeros is added around the image (<em>padding</em>).</p></div>
+  </details>
+  <details data-l="pl">
     <summary>Skąd sieć bierze liczby w filtrach?</summary>
     <div class="odp"><p>Nie projektuje ich człowiek. Na początku są losowe, a uczenie poprawia je krok po kroku tak, żeby sieć rzadziej się myliła — dokładnie jak parametry <code>a</code> i <code>b</code> w <a href="uczenie.html">materiale 3</a>. Często wychodzą przy tym filtry podobne do „krawędzi pionowych” czy „ukosów”.</p></div>
+  </details>
+  <details data-l="en">
+    <summary>Where does the network get the numbers in its filters?</summary>
+    <div class="odp"><p>No human designs them. They start out random, and learning improves them step by step so that the network makes fewer mistakes — exactly like the parameters <code>a</code> and <code>b</code> in <a href="uczenie.html">material 3</a>. Filters similar to "vertical edges" or "diagonals" often come out of this.</p></div>
   </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="tekst">
-  <h2><span class="krok">Krok 3</span>Tekst to tokeny</h2>
-  <p>Model językowy nie widzi liter ani słów, tylko <strong>tokeny</strong> — kawałki tekstu, z których każdy ma swój numer. Skąd wiadomo, na jakie kawałki dzielić? <strong>Tokenizer uczy się tego z tekstu</strong>: zaczyna od pojedynczych znaków i wielokrotnie skleja parę, która występuje najczęściej (algorytm BPE).</p>
-  <p>Poniższy tokenizer nauczył się na krótkim polskim tekście (ok. 400 słów). Wpisz własne zdanie i zmieniaj liczbę sklejeń.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 3</span><span data-l="en">Step 3</span></span><span data-l="pl">Tekst to tokeny</span><span data-l="en">Text is tokens</span></h2>
+  <p data-l="pl">Model językowy nie widzi liter ani słów, tylko <strong>tokeny</strong> — kawałki tekstu, z których każdy ma swój numer. Skąd wiadomo, na jakie kawałki dzielić? <strong>Tokenizer uczy się tego z tekstu</strong>: zaczyna od pojedynczych znaków i wielokrotnie skleja parę, która występuje najczęściej (algorytm BPE).</p>
+  <p data-l="en">A language model sees neither letters nor words, only <strong>tokens</strong> — pieces of text, each with its own number. How do we know which pieces to split into? <strong>The tokenizer learns this from text</strong>: it starts from single characters and repeatedly merges the pair that occurs most often (the BPE algorithm).</p>
+  <p data-l="pl">Poniższy tokenizer nauczył się na krótkim polskim tekście (ok. 400 słów). Wpisz własne zdanie i zmieniaj liczbę sklejeń.</p>
+  <p data-l="en">The tokenizer below was trained on a short English text (about 400 words). Type your own sentence and change the number of merges.</p>
 
   <div class="panel">
-    <textarea id="wpis" aria-label="Tekst do podziału na tokeny">Uczymy się samodzielnie, a model językowy tylko przewiduje następne słowo.</textarea>
-    <div class="suwak"><label for="ileScal">sklejenia</label><input id="ileScal" type="range" min="0" max="300" step="1" value="150"><output id="oScal">150</output></div>
+    <textarea id="wpis" aria-label="Tekst do podziału na tokeny / text to tokenize"></textarea>
+    <div class="suwak"><label for="ileScal"><span data-l="pl">sklejenia</span><span data-l="en">merges</span></label><input id="ileScal" type="range" min="0" max="300" step="1" value="150"><output id="oScal">150</output></div>
     <div class="liczniki">
-      <div class="licznik">znaków<b id="nZn">–</b></div>
-      <div class="licznik duzy">tokenów<b id="nTok">–</b></div>
+      <div class="licznik"><span data-l="pl">znaków</span><span data-l="en">characters</span><b id="nZn">–</b></div>
+      <div class="licznik duzy"><span data-l="pl">tokenów</span><span data-l="en">tokens</span><b id="nTok">–</b></div>
     </div>
     <div class="tokeny" id="tokeny"></div>
-    <p class="maly">Znak ▁ oznacza początek słowa (spację przed nim). Mała liczba pod tokenem to jego numer w słowniku.</p>
+    <p class="maly" data-l="pl">Znak ▁ oznacza początek słowa (spację przed nim). Mała liczba pod tokenem to jego numer w słowniku.</p>
+    <p class="maly" data-l="en">The ▁ sign marks the start of a word (the space before it). The small number under a token is its number in the vocabulary.</p>
     <p class="scalenia" id="scalenia"></p>
   </div>
 
   <div class="ramka">
-    <span class="tytul">Co z tego wynika</span>
-    <p>Przy 0 sklejeń każdy znak to osobny token. Im więcej sklejeń, tym dłuższe tokeny i tym mniej ich trzeba na to samo zdanie. Słowa, których tokenizer „nie widział” w tekście treningowym, rozpadają się na drobne kawałki. Prawdziwe tokenizery uczą się na ogromnych zbiorach tekstów, w większości angielskich — dlatego polski tekst zwykle potrzebuje więcej tokenów niż angielski o tej samej treści.</p>
+    <span class="tytul"><span data-l="pl">Co z tego wynika</span><span data-l="en">What follows from this</span></span>
+    <p data-l="pl">Przy 0 sklejeń każdy znak to osobny token. Im więcej sklejeń, tym dłuższe tokeny i tym mniej ich trzeba na to samo zdanie. Słowa, których tokenizer „nie widział” w tekście treningowym, rozpadają się na drobne kawałki. Prawdziwe tokenizery uczą się na ogromnych zbiorach tekstów, w większości angielskich — dlatego polski tekst zwykle potrzebuje więcej tokenów niż angielski o tej samej treści.</p>
+    <p data-l="en">With 0 merges every character is a separate token. The more merges, the longer the tokens and the fewer of them the same sentence needs. Words the tokenizer "has not seen" in its training text fall apart into small pieces. Try a sentence in another language — it splits into many more tokens. Real tokenizers are trained on huge text collections, mostly in English — that is why text in languages such as Polish usually needs more tokens than English text with the same content.</p>
   </div>
 
-  <details>
+  <details data-l="pl">
     <summary>A co dalej dzieje się z tokenami?</summary>
     <div class="odp"><p>Każdy numer tokenu zamienia się na <strong>wektor</strong>: listę kilkuset albo kilku tysięcy liczb (tzw. osadzenie, <em>embedding</em>). Te liczby też są dobierane w czasie uczenia, tak że tokeny o podobnym znaczeniu dostają podobne wektory. Model językowy pracuje wyłącznie na takich wektorach.</p></div>
   </details>
-  <details>
+  <details data-l="en">
+    <summary>What happens to the tokens next?</summary>
+    <div class="odp"><p>Each token number is turned into a <strong>vector</strong>: a list of several hundred or several thousand numbers (an <em>embedding</em>). These numbers are also fitted during learning, so that tokens with similar meanings get similar vectors. A language model works only on such vectors.</p></div>
+  </details>
+  <details data-l="pl">
     <summary>Dlaczego model językowy ma kłopot z pytaniem „ile liter r jest w słowie…”?</summary>
     <div class="odp"><p>Bo nie dostaje liter, tylko tokeny. Słowo może być jednym tokenem albo trzema kawałkami — w żadnym przypadku model nie „widzi” pojedynczych liter, chyba że nauczył się ich składu z innych przykładów.</p></div>
+  </details>
+  <details data-l="en">
+    <summary>Why does a language model struggle with "how many letters r are in the word…"?</summary>
+    <div class="odp"><p>Because it gets tokens, not letters. A word may be one token or three pieces — either way the model does not "see" individual letters, unless it has learned their makeup from other examples.</p></div>
   </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="graf">
-  <h2><span class="krok">Krok 4</span>Wiedza to graf</h2>
-  <p>Fakty można zapisać jako <strong>graf</strong>: węzły to obiekty, krawędzie to relacje. Odpowiedź na pytanie to wtedy <strong>ścieżka w grafie</strong>. Wybierz pytanie:</p>
+  <h2><span class="krok"><span data-l="pl">Krok 4</span><span data-l="en">Step 4</span></span><span data-l="pl">Wiedza to graf</span><span data-l="en">Knowledge is a graph</span></h2>
+  <p data-l="pl">Fakty można zapisać jako <strong>graf</strong>: węzły to obiekty, krawędzie to relacje. Odpowiedź na pytanie to wtedy <strong>ścieżka w grafie</strong>. Wybierz pytanie:</p>
+  <p data-l="en">Facts can be written as a <strong>graph</strong>: nodes are objects, edges are relations. Answering a question is then <strong>finding a path in the graph</strong>. Choose a question:</p>
 
   <div class="panel">
-    <select id="pytanie" aria-label="Pytanie do grafu wiedzy"></select>
-    <svg id="svg" viewBox="0 0 720 300" style="width:100%;height:auto;margin-top:0.8rem" role="img" aria-label="Graf wiedzy"></svg>
-    <div class="przyciski"><button class="glowny" id="dalejG">Następny krok</button><button id="resetG">Od początku</button></div>
+    <select id="pytanie" aria-label="Pytanie / question"></select>
+    <svg id="svg" viewBox="0 0 720 300" style="width:100%;height:auto;margin-top:0.8rem" role="img" aria-label="Graf wiedzy / knowledge graph"></svg>
+    <div class="przyciski"><button class="glowny" id="dalejG"><span data-l="pl">Następny krok</span><span data-l="en">Next step</span></button><button id="resetG"><span data-l="pl">Od początku</span><span data-l="en">Restart</span></button></div>
     <div class="graf-krok" id="grafKrok"></div>
   </div>
 
   <div class="ramka">
-    <span class="tytul">Po co to, skoro są modele językowe?</span>
-    <p>Odpowiedź z grafu można <strong>uzasadnić</strong> — wskazać konkretną ścieżkę faktów. Model językowy podaje odpowiedź prawdopodobną, a nie sprawdzoną. Dlatego systemy, które muszą być wiarygodne, często łączą model językowy z bazą wiedzy, z której model pobiera fakty.</p>
+    <span class="tytul"><span data-l="pl">Po co to, skoro są modele językowe?</span><span data-l="en">Why bother, when we have language models?</span></span>
+    <p data-l="pl">Odpowiedź z grafu można <strong>uzasadnić</strong> — wskazać konkretną ścieżkę faktów. Model językowy podaje odpowiedź prawdopodobną, a nie sprawdzoną. Dlatego systemy, które muszą być wiarygodne, często łączą model językowy z bazą wiedzy, z której model pobiera fakty.</p>
+    <p data-l="en">An answer from a graph can be <strong>justified</strong> — you can point to a specific path of facts. A language model gives a probable answer, not a checked one. That is why systems that must be reliable often combine a language model with a knowledge base from which the model retrieves facts.</p>
   </div>
 </section>
 
 </main>
 
-<footer>dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</footer>
+<footer><span data-l="pl">dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</span><span data-l="en">Paweł Róg, PhD Eng. · SWPS University · material for the lecture "AI is computer science in action"</span></footer>
 
+
+<script src="jezyk.js"></script>
 <script>
 "use strict";
 const N = 28;
@@ -253,7 +291,7 @@ const FILTRY = {
 const jadroEl = document.getElementById("jadro"), wejscia = [];
 for (let t = 0; t < 9; t++) {
   const inp = document.createElement("input"); inp.type = "number"; inp.step = "0.1";
-  inp.setAttribute("aria-label", `wartość filtra, wiersz ${Math.floor(t / 3) + 1}, kolumna ${t % 3 + 1}`);
+  inp.setAttribute("aria-label", `filtr / filter ${Math.floor(t / 3) + 1},${t % 3 + 1}`);
   inp.addEventListener("input", filtruj); jadroEl.appendChild(inp); wejscia.push(inp);
 }
 function ustawFiltr(nazwa) { FILTRY[nazwa].flat().forEach((v, t) => wejscia[t].value = v); filtruj(); }
@@ -284,10 +322,11 @@ function filtruj() {
   rysujObraz(pW, true);
   pokazRachunek(out);
 }
-const fl = v => (Math.round(v * 100) / 100).toString().replace(".", ",");
+const fl = v => { const t = (Math.round(v * 100) / 100).toString(); return KA.L === "pl" ? t.replace(".", ",") : t; };
 function pokazRachunek(out) {
   const el = document.getElementById("rachunek");
-  if (!okno) { el.innerHTML = '<p class="maly">Kliknij komórkę mapy cech.</p>'; return; }
+  const en = KA.L === "en";
+  if (!okno) { el.innerHTML = `<p class="maly">${en ? "Click a cell of the feature map." : "Kliknij komórkę mapy cech."}</p>`; return; }
   const [i, j] = okno, k = jadro();
   let wiersze = "", skladniki = [];
   for (let a = 0; a < 3; a++) {
@@ -298,9 +337,11 @@ function pokazRachunek(out) {
     }
     wiersze += "</tr>";
   }
-  el.innerHTML = `<p><strong>Komórka (${i + 1}, ${j + 1})</strong> — okno zaznaczone na rysunku czerwoną ramką. Piksel × liczba filtra:</p>
+  el.innerHTML = (en
+      ? `<p><strong>Cell (${i + 1}, ${j + 1})</strong> — the window is marked on the drawing with a red frame. Pixel × filter number:</p>`
+      : `<p><strong>Komórka (${i + 1}, ${j + 1})</strong> — okno zaznaczone na rysunku czerwoną ramką. Piksel × liczba filtra:</p>`) + `
     <table>${wiersze}</table>
-    <p>Suma: ${skladniki.length ? skladniki.map(fl).join(" + ").replace(/\+ -/g, "− ") : "0"} = <strong>${fl(out[i * M + j])}</strong></p>`;
+    <p>${en ? "Sum" : "Suma"}: ${skladniki.length ? skladniki.map(fl).join(" + ").replace(/\+ -/g, "− ") : "0"} = <strong>${fl(out[i * M + j])}</strong></p>`;
 }
 pM.c.addEventListener("click", e => {
   const r = pM.c.getBoundingClientRect();
@@ -314,34 +355,46 @@ ustawFiltr("pion");
 odswiez();
 
 // ================= KROK 3: tokenizer BPE =================
-const KORPUS = `Studia to czas, w którym uczymy się samodzielnie myśleć. Na wykładzie poznajemy pojęcia, a na ćwiczeniach sprawdzamy, czy naprawdę je rozumiemy. Dobry student zadaje pytania, sprawdza źródła i nie przyjmuje niczego na wiarę.
+const KORPUS_PL = `Studia to czas, w którym uczymy się samodzielnie myśleć. Na wykładzie poznajemy pojęcia, a na ćwiczeniach sprawdzamy, czy naprawdę je rozumiemy. Dobry student zadaje pytania, sprawdza źródła i nie przyjmuje niczego na wiarę.
 Sztuczna inteligencja nie jest magią. Model językowy przewiduje następne słowo na podstawie słów, które już widział. Model uczy się na danych, a dane trzeba najpierw zapisać w postaci liczb. Obraz zapisujemy jako macierz liczb, a tekst jako ciąg tokenów. Każdy token ma swój numer, a każdy numer zamienia się na wektor liczb.
 Uczenie modelu polega na tym, że model popełnia błąd, a my poprawiamy jego parametry tak, żeby następnym razem pomylił się mniej. Powtarzamy to wiele razy. Dlatego mówimy, że uczenie to optymalizacja. Im więcej danych i parametrów, tym więcej obliczeń potrzebujemy.
 Modele językowe potrafią pisać teksty, tłumaczyć, streszczać i odpowiadać na pytania. Potrafią też się mylić, i to bardzo przekonująco. Model może wymyślić cytat, autora albo artykuł, którego nigdy nie było. Dlatego każdą informację od modelu trzeba sprawdzić w źródle.
 Na uczelni obowiązują zasady korzystania z narzędzi sztucznej inteligencji. W sylabusie przedmiotu prowadzący określa, czy w danym zadaniu wolno używać takich narzędzi. Jeśli wolno, student deklaruje, w jaki sposób z nich korzystał. Student odpowiada za każdą pracę, którą oddaje, i musi umieć ją wyjaśnić.
 Najlepiej uczymy się wtedy, gdy sami próbujemy rozwiązać problem. Model może zadawać nam pytania, wskazywać błędy i podpowiadać, ale myśleć musimy sami. Wysiłek jest częścią nauki. Kto oddaje myślenie maszynie, ten szybko zapomina, czego się nauczył.
 Informatyka daje nam narzędzia: struktury danych, algorytmy, metody numeryczne i statystykę. Dzięki nim rozumiemy, jak działają systemy sztucznej inteligencji, i potrafimy ocenić, czy ich wyniki są wiarygodne. Warto pytać, na jakich danych model był uczony, z czym go porównano i jak zmierzono jego skuteczność.`;
+const KORPUS_EN = `University is a time when we learn to think independently. In lectures we meet new concepts, and in classes we check whether we really understand them. A good student asks questions, checks sources and does not take anything on faith.
+Artificial intelligence is not magic. A language model predicts the next word based on the words it has already seen. A model learns from data, and the data must first be written down as numbers. We store an image as a matrix of numbers and a text as a sequence of tokens. Every token has its own number, and every number is turned into a vector of numbers.
+Training a model means that the model makes an error and we correct its parameters so that next time it makes a smaller error. We repeat this many times. That is why we say that learning is optimisation. The more data and parameters there are, the more computation we need.
+Language models can write texts, translate, summarise and answer questions. They can also be wrong, and very convincingly. A model can invent a quotation, an author or an article that never existed. That is why every piece of information from a model must be checked against the source.
+The university has rules for using artificial intelligence tools. In the course syllabus the teacher states whether such tools may be used in a given assignment. If they may, the student declares how they were used. The student is responsible for every piece of work they submit and must be able to explain it.
+We learn best when we try to solve a problem ourselves. A model can ask us questions, point out mistakes and give hints, but we have to do the thinking. Effort is part of learning. Whoever hands their thinking over to a machine quickly forgets what they have learned.
+Computer science gives us tools: data structures, algorithms, numerical methods and statistics. Thanks to them we understand how artificial intelligence systems work, and we can judge whether their results are reliable. It is worth asking what data the model was trained on, what it was compared with and how its performance was measured.`;
 const BAZA = "▁";
 function slowa(tekst) { return tekst.toLowerCase().split(/\s+/).filter(Boolean).map(s => BAZA + s); }
-// uczenie BPE
-const czestosc = new Map();
-for (const s of slowa(KORPUS)) czestosc.set(s, (czestosc.get(s) || 0) + 1);
-let podzialy = [...czestosc.keys()].map(s => [...s]);
-const wagi = [...czestosc.values()];
-const znaki = [...new Set(podzialy.flat())].sort();
-const slownik = new Map(znaki.map((z, t) => [z, t]));
-const SCALENIA = [];
-for (let it = 0; it < 300; it++) {
-  const pary = new Map();
-  podzialy.forEach((p, w) => { for (let t = 0; t + 1 < p.length; t++) { const k = p[t] + "\u0000" + p[t + 1]; pary.set(k, (pary.get(k) || 0) + wagi[w]); } });
-  let naj = null, ile = 1;
-  for (const [k, v] of pary) if (v > ile) { naj = k; ile = v; }
-  if (!naj) break;
-  const [a, b] = naj.split("\u0000");
-  SCALENIA.push([a, b]); slownik.set(a + b, slownik.size);
-  podzialy = podzialy.map(p => { const q = []; for (let t = 0; t < p.length; t++) { if (t + 1 < p.length && p[t] === a && p[t + 1] === b) { q.push(a + b); t++; } else q.push(p[t]); } return q; });
+// uczenie BPE: zwraca listę sklejeń i słownik
+function naucz(korpus) {
+  const czestosc = new Map();
+  for (const s of slowa(korpus)) czestosc.set(s, (czestosc.get(s) || 0) + 1);
+  let podzialy = [...czestosc.keys()].map(s => [...s]);
+  const wagi = [...czestosc.values()];
+  const znaki = [...new Set(podzialy.flat())].sort();
+  const slownik = new Map(znaki.map((z, t) => [z, t]));
+  const scalenia = [];
+  for (let it = 0; it < 300; it++) {
+    const pary = new Map();
+    podzialy.forEach((p, w) => { for (let t = 0; t + 1 < p.length; t++) { const k = p[t] + "\u0000" + p[t + 1]; pary.set(k, (pary.get(k) || 0) + wagi[w]); } });
+    let naj = null, ile = 1;
+    for (const [k, v] of pary) if (v > ile) { naj = k; ile = v; }
+    if (!naj) break;
+    const [a, b] = naj.split("\u0000");
+    scalenia.push([a, b]); slownik.set(a + b, slownik.size);
+    podzialy = podzialy.map(p => { const q = []; for (let t = 0; t < p.length; t++) { if (t + 1 < p.length && p[t] === a && p[t + 1] === b) { q.push(a + b); t++; } else q.push(p[t]); } return q; });
+  }
+  return { scalenia, slownik };
 }
-document.getElementById("ileScal").max = SCALENIA.length;
+const TOK = { pl: naucz(KORPUS_PL), en: naucz(KORPUS_EN) };
+const ZDANIE = { pl: "Uczymy się samodzielnie, a model językowy tylko przewiduje następne słowo.", en: "We learn independently, and a language model only predicts the next word." };
+let SCALENIA = TOK.pl.scalenia, slownik = TOK.pl.slownik;
 function tokenizuj(tekst, ile) {
   const wynik = [];
   for (const s of tekst.split(/(\s+)/).filter(x => x && !/^\s+$/.test(x))) {
@@ -368,48 +421,68 @@ function tokenyOdswiez() {
     s.textContent = tok; const id = document.createElement("small");
     id.textContent = slownik.has(tok) ? slownik.get(tok) : "?"; s.appendChild(id); el.appendChild(s);
   });
+  const en = KA.L === "en";
   document.getElementById("scalenia").textContent = ile
-    ? "Pierwsze sklejenia, których nauczył się tokenizer: " + SCALENIA.slice(0, Math.min(ile, 14)).map(([a, b]) => `${a}+${b}`).join(", ") + (ile > 14 ? ", …" : "")
-    : "Bez sklejeń: każdy znak to osobny token.";
+    ? (en ? "The first merges the tokenizer learned: " : "Pierwsze sklejenia, których nauczył się tokenizer: ") + SCALENIA.slice(0, Math.min(ile, 14)).map(([a, b]) => `${a}+${b}`).join(", ") + (ile > 14 ? ", …" : "")
+    : (en ? "No merges: every character is a separate token." : "Bez sklejeń: każdy znak to osobny token.");
 }
 document.getElementById("ileScal").addEventListener("input", tokenyOdswiez);
 document.getElementById("wpis").addEventListener("input", tokenyOdswiez);
-tokenyOdswiez();
+function tokenizerJezyk(L) {
+  const w = document.getElementById("wpis"), inny = L === "en" ? "pl" : "en";
+  if (!w.value.trim() || w.value === ZDANIE[inny]) w.value = ZDANIE[L];
+  ({ scalenia: SCALENIA, slownik } = TOK[L]);
+  const s = document.getElementById("ileScal"); s.max = SCALENIA.length; if (+s.value > SCALENIA.length) s.value = SCALENIA.length;
+  tokenyOdswiez();
+}
 
 // ================= KROK 4: graf wiedzy =================
-const WEZLY = { wisla: ["Wisła", 110, 230], warszawa: ["Warszawa", 110, 70], polska: ["Polska", 360, 70], ue: ["Unia Europejska", 610, 70], niemcy: ["Niemcy", 360, 230], berlin: ["Berlin", 610, 230] };
-const KRAW = [["warszawa", "polska", "jest stolicą"], ["polska", "ue", "należy do"], ["wisla", "warszawa", "przepływa przez"], ["polska", "niemcy", "graniczy z"], ["berlin", "niemcy", "jest stolicą"], ["niemcy", "ue", "należy do"]];
+const WEZLY = { wisla: [["Wisła", "Vistula"], 110, 230], warszawa: [["Warszawa", "Warsaw"], 110, 70], polska: [["Polska", "Poland"], 360, 70], ue: [["Unia Europejska", "European Union"], 610, 70], niemcy: [["Niemcy", "Germany"], 360, 230], berlin: [["Berlin", "Berlin"], 610, 230] };
+const KRAW = [["warszawa", "polska", ["jest stolicą", "is the capital of"]], ["polska", "ue", ["należy do", "belongs to"]], ["wisla", "warszawa", ["przepływa przez", "flows through"]], ["polska", "niemcy", ["graniczy z", "borders"]], ["berlin", "niemcy", ["jest stolicą", "is the capital of"]], ["niemcy", "ue", ["należy do", "belongs to"]]];
 const PYT = [
-  { q: "Jaka rzeka płynie przez stolicę Polski?", s: [["polska", null, "Zaczynamy od węzła „Polska”."], ["warszawa", 0, "Idziemy krawędzią „jest stolicą” w przeciwną stronę: stolicą Polski jest Warszawa."], ["wisla", 2, "Szukamy krawędzi „przepływa przez” prowadzącej do Warszawy: to Wisła. Odpowiedź: Wisła."]] },
-  { q: "Do jakiej organizacji należy kraj, którego stolicą jest Warszawa?", s: [["warszawa", null, "Zaczynamy od węzła „Warszawa”."], ["polska", 0, "Krawędź „jest stolicą” prowadzi do Polski."], ["ue", 1, "Krawędź „należy do” prowadzi do Unii Europejskiej. Odpowiedź: Unia Europejska."]] },
-  { q: "Jaka jest stolica kraju, z którym graniczy Polska?", s: [["polska", null, "Zaczynamy od węzła „Polska”."], ["niemcy", 3, "Krawędź „graniczy z” prowadzi do Niemiec (w tym małym grafie to jedyny sąsiad)."], ["berlin", 4, "Szukamy krawędzi „jest stolicą” prowadzącej do Niemiec: Berlin. Odpowiedź: Berlin."]] },
+  { q: ["Jaka rzeka płynie przez stolicę Polski?", "Which river flows through the capital of Poland?"], s: [
+    ["polska", null, ["Zaczynamy od węzła „Polska”.", "We start at the node “Poland”."]],
+    ["warszawa", 0, ["Idziemy krawędzią „jest stolicą” w przeciwną stronę: stolicą Polski jest Warszawa.", "We follow the edge “is the capital of” backwards: the capital of Poland is Warsaw."]],
+    ["wisla", 2, ["Szukamy krawędzi „przepływa przez” prowadzącej do Warszawy: to Wisła. Odpowiedź: Wisła.", "We look for a “flows through” edge leading to Warsaw: it is the Vistula. Answer: the Vistula."]]] },
+  { q: ["Do jakiej organizacji należy kraj, którego stolicą jest Warszawa?", "Which organisation does the country whose capital is Warsaw belong to?"], s: [
+    ["warszawa", null, ["Zaczynamy od węzła „Warszawa”.", "We start at the node “Warsaw”."]],
+    ["polska", 0, ["Krawędź „jest stolicą” prowadzi do Polski.", "The edge “is the capital of” leads to Poland."]],
+    ["ue", 1, ["Krawędź „należy do” prowadzi do Unii Europejskiej. Odpowiedź: Unia Europejska.", "The edge “belongs to” leads to the European Union. Answer: the European Union."]]] },
+  { q: ["Jaka jest stolica kraju, z którym graniczy Polska?", "What is the capital of the country that borders Poland?"], s: [
+    ["polska", null, ["Zaczynamy od węzła „Polska”.", "We start at the node “Poland”."]],
+    ["niemcy", 3, ["Krawędź „graniczy z” prowadzi do Niemiec (w tym małym grafie to jedyny sąsiad).", "The edge “borders” leads to Germany (the only neighbour in this small graph)."]],
+    ["berlin", 4, ["Szukamy krawędzi „jest stolicą” prowadzącej do Niemiec: Berlin. Odpowiedź: Berlin.", "We look for an “is the capital of” edge leading to Germany: Berlin. Answer: Berlin."]]] },
 ];
+const J = () => KA.L === "en" ? 1 : 0;
 const sel = document.getElementById("pytanie");
-PYT.forEach((p, k) => sel.add(new Option(p.q, k)));
+function pytaniaOpcje() { const v = sel.value || "0"; sel.innerHTML = ""; PYT.forEach((p, k) => sel.add(new Option(p.q[J()], k))); sel.value = v; }
 let gKrok = 0;
 function rysujGraf() {
   const p = PYT[+sel.value], aktW = new Set(), aktK = new Set();
   p.s.slice(0, gKrok + 1).forEach(([w, k]) => { aktW.add(w); if (k !== null) aktK.add(k); });
   let h = `<defs><marker id="gr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa0a8"/></marker><marker id="gra" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.akcent}"/></marker></defs>`;
-  KRAW.forEach(([a, b, et], k) => {
+  KRAW.forEach(([a, b, ety], k) => {
+    const et = ety[J()];
     const [, x1, y1] = WEZLY[a], [, x2, y2] = WEZLY[b], dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy);
     const sx = x1 + dx / d * 62, sy = y1 + dy / d * 24, ex = x2 - dx / d * 62, ey = y2 - dy / d * 24, akt = aktK.has(k);
     h += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${akt ? C.akcent : "#9aa0a8"}" stroke-width="${akt ? 3.5 : 1.6}" marker-end="url(#${akt ? "gra" : "gr"})"/>`;
     h += `<text x="${(x1 + x2) / 2 + (dx === 0 ? 8 : 0)}" y="${(y1 + y2) / 2 - (dx === 0 ? 0 : 8)}" font-size="14" fill="${akt ? C.akcent : C.szary}" font-style="italic" text-anchor="${dx === 0 ? "start" : "middle"}">${et}</text>`;
   });
-  for (const [id, [et, x, y]] of Object.entries(WEZLY)) {
+  for (const [id, [ety, x, y]] of Object.entries(WEZLY)) {
+    const et = ety[J()];
     const akt = aktW.has(id), w = Math.max(96, et.length * 9.5 + 24);
     h += `<rect x="${x - w / 2}" y="${y - 20}" width="${w}" height="40" rx="20" fill="${akt ? "#f6e3e6" : "#e6edf4"}" stroke="${akt ? C.akcent : C.granat}" stroke-width="${akt ? 2.5 : 1.2}"/>`;
     h += `<text x="${x}" y="${y + 5}" font-size="16" font-weight="600" text-anchor="middle" fill="#1d1f23">${et}</text>`;
   }
   document.getElementById("svg").innerHTML = h;
-  document.getElementById("grafKrok").innerHTML = `<p><strong>Krok ${gKrok + 1} z ${p.s.length}:</strong> ${p.s[gKrok][2]}</p>`;
+  document.getElementById("grafKrok").innerHTML = `<p><strong>${J() ? "Step" : "Krok"} ${gKrok + 1} ${J() ? "of" : "z"} ${p.s.length}:</strong> ${p.s[gKrok][2][J()]}</p>`;
   document.getElementById("dalejG").disabled = gKrok >= p.s.length - 1;
 }
 sel.onchange = () => { gKrok = 0; rysujGraf(); };
 document.getElementById("dalejG").onclick = () => { gKrok++; rysujGraf(); };
 document.getElementById("resetG").onclick = () => { gKrok = 0; rysujGraf(); };
-rysujGraf();
+KA.naZmiane(L => { filtruj(); tokenizerJezyk(L); pytaniaOpcje(); rysujGraf(); });
+KA.start();
 </script>
 </body>
 </html>

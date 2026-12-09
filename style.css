@@ -144,3 +144,9 @@ footer { border-top: 1px solid var(--linia); padding: 1.2rem 16px; text-align: c
   .dzial .numer { font-size: 3rem; }
   .suwak { grid-template-columns: 4.2rem 1fr 3.6rem; }
 }
+
+/* Przełącznik języka */
+html[lang="pl"] [data-l="en"], html[lang="en"] [data-l="pl"] { display: none !important; }
+.jezyk { display: inline-flex; border: 1.5px solid var(--granat); border-radius: 4px; overflow: hidden; }
+.jezyk button { border: 0; border-radius: 0; padding: 0.2rem 0.6rem; font-size: 0.85rem; font-weight: 700; }
+.jezyk button[aria-pressed="true"] { background: var(--granat); color: #fff; }

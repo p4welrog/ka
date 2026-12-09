@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-tytul-pl="Przeszukiwanie" data-tytul-en="Search"
+  data-opis-pl="Interaktywny materiał do wykładu: przesuwanka, graf stanów, heurystyka i algorytm A*."
+  data-opis-en="Interactive lecture material: the sliding puzzle, the state graph, heuristics and the A* algorithm.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,20 +68,25 @@
 <body>
 
 <nav class="nav">
-  <a class="marka" href="index.html">Kompetencje akademickie · AI</a>
-  <a href="reprezentacja.html">Reprezentacja</a>
-  <a href="przeszukiwanie.html">Przeszukiwanie</a>
-  <a href="uczenie.html">Uczenie</a>
-  <a href="pulapki.html">Pułapki</a>
-  <a href="ocena.html">Ocena twierdzeń</a>
-  <a href="ai-w-nauce.html">AI w nauce</a>
+  <a class="marka" href="index.html"><span data-l="pl">Kompetencje akademickie · AI</span><span data-l="en">Academic Skills · AI</span></a>
+  <a href="reprezentacja.html"><span data-l="pl">Reprezentacja</span><span data-l="en">Representation</span></a>
+  <a href="przeszukiwanie.html"><span data-l="pl">Przeszukiwanie</span><span data-l="en">Search</span></a>
+  <a href="uczenie.html"><span data-l="pl">Uczenie</span><span data-l="en">Learning</span></a>
+  <a href="pulapki.html"><span data-l="pl">Pułapki</span><span data-l="en">Pitfalls</span></a>
+  <a href="ocena.html"><span data-l="pl">Ocena twierdzeń</span><span data-l="en">Evaluating claims</span></a>
+  <a href="ai-w-nauce.html"><span data-l="pl">AI w nauce</span><span data-l="en">AI in learning</span></a>
+  <span class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" aria-pressed="true" lang="pl">PL</button>
+    <button type="button" data-jezyk="en" aria-pressed="false" lang="en">EN</button>
+  </span>
 </nav>
 
 <header class="dzial">
   <div class="wnetrze">
     <div class="numer">2</div>
-    <h1>Przeszukiwanie</h1>
-    <p>Wiele problemów to szukanie drogi w grafie: od stanu początkowego do celu. Ułóż przesuwankę sam, a potem porównaj, jak robią to różne algorytmy.</p>
+    <h1><span data-l="pl">Przeszukiwanie</span><span data-l="en">Search</span></h1>
+    <p data-l="pl">Wiele problemów to szukanie drogi w grafie: od stanu początkowego do celu. Ułóż przesuwankę sam, a potem porównaj, jak robią to różne algorytmy.</p>
+    <p data-l="en">Many problems come down to finding a path in a graph: from the start state to the goal. Solve the sliding puzzle yourself, then compare how different algorithms do it.</p>
   </div>
 </header>
 
@@ -87,157 +94,198 @@
 
 <!-- ============================================================ -->
 <section id="sam">
-  <h2><span class="krok">Krok 1</span>Ułóż sam</h2>
-  <p>Kliknij klocek sąsiadujący z pustym polem, żeby go przesunąć. Cel: klocki 1–8 po kolei, puste pole w prawym dolnym rogu.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 1</span><span data-l="en">Step 1</span></span><span data-l="pl">Ułóż sam</span><span data-l="en">Solve it yourself</span></h2>
+  <p data-l="pl">Kliknij klocek sąsiadujący z pustym polem, żeby go przesunąć. Cel: klocki 1–8 po kolei, puste pole w prawym dolnym rogu.</p>
+  <p data-l="en">Click a tile next to the empty square to slide it. Goal: tiles 1–8 in order, with the empty square in the bottom-right corner.</p>
 
   <div class="panel">
     <div class="gra">
-      <div class="plansza" id="plansza" aria-label="Przesuwanka 3 na 3"></div>
+      <div class="plansza" id="plansza" aria-label="Przesuwanka 3×3 / 3×3 sliding puzzle"></div>
       <div>
         <div class="liczniki">
-          <div class="licznik">Twoje ruchy<b id="ruchy">0</b></div>
-          <div class="licznik">heurystyka h<b id="hTeraz">–</b></div>
+          <div class="licznik"><span data-l="pl">Twoje ruchy</span><span data-l="en">your moves</span><b id="ruchy">0</b></div>
+          <div class="licznik"><span data-l="pl">heurystyka h</span><span data-l="en">heuristic h</span><b id="hTeraz">–</b></div>
         </div>
-        <p class="maly" style="margin:0.2rem 0 0.4rem">cel:</p>
+        <p class="maly" style="margin:0.2rem 0 0.4rem"><span data-l="pl">cel:</span><span data-l="en">goal:</span></p>
         <div class="cel-mini" id="celMini"></div>
         <div id="kom1" class="komunikat"></div>
       </div>
     </div>
     <div class="przyciski">
-      <span class="maly" style="align-self:center">Wymieszaj:</span>
-      <button data-mix="8">łatwo</button>
-      <button data-mix="20">średnio</button>
-      <button class="glowny" data-mix="60">trudno</button>
+      <span class="maly" style="align-self:center"><span data-l="pl">Wymieszaj:</span><span data-l="en">Shuffle:</span></span>
+      <button data-mix="8"><span data-l="pl">łatwo</span><span data-l="en">easy</span></button>
+      <button data-mix="20"><span data-l="pl">średnio</span><span data-l="en">medium</span></button>
+      <button class="glowny" data-mix="60"><span data-l="pl">trudno</span><span data-l="en">hard</span></button>
     </div>
   </div>
 
   <div class="ramka">
-    <span class="tytul">Heurystyka h — „ile jeszcze zostało?”</span>
-    <p>Dla każdego klocka liczymy, o ile pól (w poziomie i w pionie) jest oddalony od swojego miejsca, i sumujemy. To <strong>odległość Manhattan</strong>. Jest optymistyczna: każdy ruch przesuwa tylko jeden klocek o jedno pole, więc prawdziwe rozwiązanie nigdy nie jest krótsze niż h.</p>
+    <span class="tytul"><span data-l="pl">Heurystyka h — „ile jeszcze zostało?”</span><span data-l="en">Heuristic h — "how much is left?"</span></span>
+    <p data-l="pl">Dla każdego klocka liczymy, o ile pól (w poziomie i w pionie) jest oddalony od swojego miejsca, i sumujemy. To <strong>odległość Manhattan</strong>. Jest optymistyczna: każdy ruch przesuwa tylko jeden klocek o jedno pole, więc prawdziwe rozwiązanie nigdy nie jest krótsze niż h.</p>
+    <p data-l="en">For each tile we count how many squares (horizontally and vertically) it is from its place, and add these up. This is the <strong>Manhattan distance</strong>. It is optimistic: each move shifts only one tile by one square, so the real solution is never shorter than h.</p>
   </div>
 </section>
 
 <!-- ============================================================ -->
 <section id="graf">
-  <h2><span class="krok">Krok 2</span>Każdy stan to węzeł grafu</h2>
+  <h2><span class="krok"><span data-l="pl">Krok 2</span><span data-l="en">Step 2</span></span><span data-l="pl">Każdy stan to węzeł grafu</span><span data-l="en">Every state is a node of a graph</span></h2>
+  <div data-l="pl">
   <p>Z bieżącego ustawienia da się zrobić 2, 3 albo 4 ruchy. Każdy prowadzi do nowego stanu — to <strong>krawędzie grafu</strong>. Algorytm A* ocenia każdy stan liczbą <span style="font-family:var(--mono)">f = g + h</span>:</p>
   <ul>
     <li><strong>g</strong> — ile ruchów już wykonano od startu,</li>
     <li><strong>h</strong> — ile ruchów jeszcze (co najmniej) zostało, według heurystyki.</li>
   </ul>
   <p>A* zawsze rozwija najpierw stan o <strong>najmniejszym f</strong>. Poniżej stan z kroku 1 i jego sąsiedzi. <strong>Kliknij sąsiada</strong>, żeby wykonać ten ruch — plansza w kroku 1 i drzewo zmienią się razem. Spróbuj ułożyć przesuwankę, wybierając zawsze stan o najmniejszym f.</p>
+  </div>
+  <div data-l="en">
+  <p>From the current position you can make 2, 3 or 4 moves. Each leads to a new state — these are the <strong>edges of the graph</strong>. The A* algorithm scores each state with the number <span style="font-family:var(--mono)">f = g + h</span>:</p>
+  <ul>
+    <li><strong>g</strong> — how many moves have been made since the start,</li>
+    <li><strong>h</strong> — how many moves (at least) are left, according to the heuristic.</li>
+  </ul>
+  <p>A* always expands the state with the <strong>smallest f</strong> first. Below is the state from step 1 and its neighbours. <strong>Click a neighbour</strong> to make that move — the board in step 1 and the tree change together. Try to solve the puzzle by always choosing the state with the smallest f.</p>
+  </div>
   <div class="panel"><div class="drzewo-okno"><div class="drzewo" id="drzewo"></div></div><p class="maly" id="drzewoOpis" style="text-align:center;margin:0.4rem 0 0"></p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="algorytmy">
-  <h2><span class="krok">Krok 3</span>Cztery algorytmy, jeden problem</h2>
-  <p>Wszystkie algorytmy rozwiązują <strong>to samo ustawienie</strong>, które masz w kroku 1. Liczymy, ile stanów każdy musiał rozwinąć, zanim znalazł rozwiązanie.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 3</span><span data-l="en">Step 3</span></span><span data-l="pl">Cztery algorytmy, jeden problem</span><span data-l="en">Four algorithms, one problem</span></h2>
+  <p data-l="pl">Wszystkie algorytmy rozwiązują <strong>to samo ustawienie</strong>, które masz w kroku 1. Liczymy, ile stanów każdy musiał rozwinąć, zanim znalazł rozwiązanie.</p>
+  <p data-l="en">All algorithms solve <strong>the same position</strong> you have in step 1. We count how many states each one had to expand before it found a solution.</p>
 
   <div class="panel">
     <div class="przyciski">
-      <button class="glowny" id="uruchom">Uruchom wszystkie</button>
+      <button class="glowny" id="uruchom"><span data-l="pl">Uruchom wszystkie</span><span data-l="en">Run all</span></button>
     </div>
     <div class="tabela-zawijana">
       <table>
-        <thead><tr><th>algorytm</th><th>rozwinięte stany</th><th></th><th>długość rozwiązania</th><th>najkrótsze?</th></tr></thead>
-        <tbody id="wyniki"><tr><td colspan="5" class="maly">Kliknij „Uruchom wszystkie”.</td></tr></tbody>
+        <thead><tr data-l="pl"><th>algorytm</th><th>rozwinięte stany</th><th></th><th>długość rozwiązania</th><th>najkrótsze?</th></tr><tr data-l="en"><th>algorithm</th><th>expanded states</th><th></th><th>solution length</th><th>shortest?</th></tr></thead>
+        <tbody id="wyniki"></tbody>
       </table>
     </div>
-    <p class="maly">Długość paska — liczba rozwiniętych stanów w skali logarytmicznej.</p>
+    <p class="maly"><span data-l="pl">Długość paska — liczba rozwiniętych stanów w skali logarytmicznej.</span><span data-l="en">Bar length — number of expanded states on a logarithmic scale.</span></p>
 
     <div id="odtwarzacz" hidden>
-      <h3>Rozwiązanie A* krok po kroku</h3>
+      <h3><span data-l="pl">Rozwiązanie A* krok po kroku</span><span data-l="en">The A* solution step by step</span></h3>
       <div class="gra">
-        <div class="plansza" id="plansza2" aria-label="Plansza z rozwiązaniem A*"></div>
+        <div class="plansza" id="plansza2" aria-label="Rozwiązanie A* / A* solution"></div>
         <div style="flex:1;min-width:240px">
           <div class="opis-kroku" id="opisKroku" aria-live="polite"></div>
           <div class="liczniki" style="margin:0">
-            <div class="licznik">g — ruchy wykonane<b id="gK">0</b></div>
+            <div class="licznik"><span data-l="pl">g — ruchy wykonane</span><span data-l="en">g — moves made</span><b id="gK">0</b></div>
             <div class="licznik">h — Manhattan<b id="hK">0</b></div>
-            <div class="licznik">zostało naprawdę<b id="rK">0</b></div>
+            <div class="licznik"><span data-l="pl">zostało naprawdę</span><span data-l="en">actually left</span><b id="rK">0</b></div>
           </div>
         </div>
       </div>
       <div class="sterowanie">
-        <button id="pPocz" aria-label="Na początek">⏮</button>
-        <button id="pWst" aria-label="Krok wstecz">◀ krok</button>
-        <button class="glowny" id="pGraj">▶ Odtwórz</button>
-        <button id="pDal" aria-label="Krok naprzód">krok ▶</button>
-        <select id="pTempo" aria-label="Tempo odtwarzania">
-          <option value="1000">wolno</option>
-          <option value="550" selected>średnio</option>
-          <option value="220">szybko</option>
+        <button id="pPocz" aria-label="Na początek / to start">⏮</button>
+        <button id="pWst" aria-label="Wstecz / back">◀ <span data-l="pl">krok</span><span data-l="en">step</span></button>
+        <button class="glowny" id="pGraj"></button>
+        <button id="pDal" aria-label="Naprzód / forward"><span data-l="pl">krok</span><span data-l="en">step</span> ▶</button>
+        <select id="pTempo" aria-label="Tempo / speed">
+          <option value="1000"></option>
+          <option value="550" selected></option>
+          <option value="220"></option>
         </select>
       </div>
-      <div class="suwak"><label for="pSuwak">krok</label><input id="pSuwak" type="range" min="0" max="1" step="1" value="0"><output id="pSuwakO">0</output></div>
-      <h3 style="font-size:1rem">Co A* widzi w tym kroku</h3>
+      <div class="suwak"><label for="pSuwak"><span data-l="pl">krok</span><span data-l="en">step</span></label><input id="pSuwak" type="range" min="0" max="1" step="1" value="0"><output id="pSuwakO">0</output></div>
+      <h3 style="font-size:1rem"><span data-l="pl">Co A* widzi w tym kroku</span><span data-l="en">What A* sees at this step</span></h3>
       <div class="drzewo-okno"><div class="drzewo" id="drzewo2"></div></div>
       <p class="maly" id="drzewo2Opis" style="text-align:center;margin:0.4rem 0 1rem"></p>
-      <canvas id="wykresH" width="860" height="190" aria-label="Heurystyka h i prawdziwa liczba pozostałych ruchów wzdłuż rozwiązania"></canvas>
-      <div class="legenda-h"><span style="--k:#b5162b">h — heurystyka Manhattan</span><span class="przer" style="--k:#1f4e79">ile ruchów zostało naprawdę</span></div>
+      <canvas id="wykresH" width="860" height="190" aria-label="h i prawdziwa liczba pozostałych ruchów / h and the true number of remaining moves"></canvas>
+      <div class="legenda-h"><span style="--k:#b5162b"><span data-l="pl">h — heurystyka Manhattan</span><span data-l="en">h — Manhattan heuristic</span></span><span class="przer" style="--k:#1f4e79"><span data-l="pl">ile ruchów zostało naprawdę</span><span data-l="en">how many moves are actually left</span></span></div>
       <p class="maly" id="wniosekH"></p>
     </div>
   </div>
 
-  <details>
+  <details data-l="pl">
     <summary>Przeszukiwanie wszerz — sprawdza wszystko po kolei</summary>
     <div class="odp"><p>Najpierw wszystkie stany o 1 ruch od startu, potem o 2 ruchy, potem o 3… Zawsze znajdzie najkrótsze rozwiązanie, ale nie ma żadnej podpowiedzi, gdzie szukać. Przy trudnym ustawieniu przegląda dziesiątki tysięcy stanów.</p></div>
   </details>
-  <details>
+  <details data-l="en">
+    <summary>Breadth-first search — checks everything in turn</summary>
+    <div class="odp"><p>First all states 1 move from the start, then 2 moves, then 3… It always finds the shortest solution, but it has no hint about where to look. For a hard position it goes through tens of thousands of states.</p></div>
+  </details>
+  <details data-l="pl">
     <summary>Zachłanny — patrzy tylko na h</summary>
     <div class="odp"><p>Zawsze idzie do stanu, który <em>wydaje się</em> najbliżej celu, i nie liczy, ile już przeszedł. Bywa bardzo szybki, ale jego rozwiązania często są dłuższe niż trzeba — sprawdź kolumnę „najkrótsze?”.</p></div>
   </details>
-  <details>
+  <details data-l="en">
+    <summary>Greedy — looks only at h</summary>
+    <div class="odp"><p>It always goes to the state that <em>seems</em> closest to the goal and does not count how far it has already come. It can be very fast, but its solutions are often longer than necessary — check the "shortest?" column.</p></div>
+  </details>
+  <details data-l="pl">
     <summary>A* z dwiema różnymi heurystykami</summary>
     <div class="odp">
       <p><strong>„Klocki nie na miejscu”</strong> liczy tylko, ile klocków stoi źle. <strong>„Manhattan”</strong> liczy też, jak daleko. Obie są optymistyczne, więc A* z każdą z nich znajduje najkrótsze rozwiązanie — ale Manhattan jest „mądrzejsza” (bliższa prawdzie), więc A* rozwija dużo mniej stanów.</p>
       <p>To główna lekcja: <strong>dobra heurystyka to wiedza o problemie</strong>, która oszczędza obliczeń.</p>
     </div>
   </details>
+  <details data-l="en">
+    <summary>A* with two different heuristics</summary>
+    <div class="odp">
+      <p><strong>"Misplaced tiles"</strong> only counts how many tiles are in the wrong place. <strong>"Manhattan"</strong> also counts how far they are. Both are optimistic, so A* finds the shortest solution with either — but Manhattan is "smarter" (closer to the truth), so A* expands far fewer states.</p>
+      <p>This is the main lesson: <strong>a good heuristic is knowledge about the problem</strong> that saves computation.</p>
+    </div>
+  </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="wybuch">
-  <h2><span class="krok">Krok 4</span>Wybuch kombinatoryczny</h2>
-  <p>Przesuwanka 3 × 3 ma 181 440 osiągalnych stanów — komputer przejrzy je wszystkie w ułamku sekundy. Ale liczba stanów rośnie bardzo szybko:</p>
+  <h2><span class="krok"><span data-l="pl">Krok 4</span><span data-l="en">Step 4</span></span><span data-l="pl">Wybuch kombinatoryczny</span><span data-l="en">Combinatorial explosion</span></h2>
+  <p data-l="pl">Przesuwanka 3 × 3 ma 181 440 osiągalnych stanów — komputer przejrzy je wszystkie w ułamku sekundy. Ale liczba stanów rośnie bardzo szybko:</p>
+  <p data-l="en">The 3 × 3 sliding puzzle has 181,440 reachable states — a computer goes through all of them in a fraction of a second. But the number of states grows very fast:</p>
 
   <div class="panel">
     <div class="kalk" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:0.5rem 0.8rem;align-items:center;max-width:620px">
-      <label for="problem">problem</label>
+      <label for="problem"><span data-l="pl">problem</span><span data-l="en">problem</span></label>
       <select id="problem"></select>
-      <label for="szybkosc">komputer sprawdza</label>
+      <label for="szybkosc"><span data-l="pl">komputer sprawdza</span><span data-l="en">the computer checks</span></label>
       <select id="szybkosc">
-        <option value="1e6">milion stanów na sekundę</option>
-        <option value="1e9" selected>miliard stanów na sekundę</option>
-        <option value="1e15">biliard stanów na sekundę (superkomputer)</option>
+        <option value="1e6"></option>
+        <option value="1e9" selected></option>
+        <option value="1e15"></option>
       </select>
     </div>
     <div class="liczniki" style="margin-top:0.8rem">
-      <div class="licznik">liczba stanów<b id="lStanow">–</b></div>
-      <div class="licznik duzy">czas sprawdzenia wszystkich<b id="czasW">–</b></div>
+      <div class="licznik"><span data-l="pl">liczba stanów</span><span data-l="en">number of states</span><b id="lStanow">–</b></div>
+      <div class="licznik duzy"><span data-l="pl">czas sprawdzenia wszystkich</span><span data-l="en">time to check them all</span><b id="czasW">–</b></div>
     </div>
     <p class="maly" id="porownanie"></p>
   </div>
 
   <div class="ramka">
-    <span class="tytul">Wniosek</span>
-    <p>Dla prawdziwych problemów pełne przeszukanie jest niemożliwe nawet w zasadzie. Zostają <strong>heurystyki</strong>. W szachach i go programy łączą przeszukiwanie z heurystyką <strong>wyuczoną</strong> przez sieć neuronową, która ocenia pozycję — tak działał AlphaGo. Tak spotykają się przeszukiwanie i uczenie (<a href="uczenie.html">materiał 3</a>).</p>
+    <span class="tytul"><span data-l="pl">Wniosek</span><span data-l="en">Conclusion</span></span>
+    <p data-l="pl">Dla prawdziwych problemów pełne przeszukanie jest niemożliwe nawet w zasadzie. Zostają <strong>heurystyki</strong>. W szachach i go programy łączą przeszukiwanie z heurystyką <strong>wyuczoną</strong> przez sieć neuronową, która ocenia pozycję — tak działał AlphaGo. Tak spotykają się przeszukiwanie i uczenie (<a href="uczenie.html">materiał 3</a>).</p>
+    <p data-l="en">For real problems a full search is impossible even in principle. What remains are <strong>heuristics</strong>. In chess and go, programs combine search with a heuristic <strong>learned</strong> by a neural network that evaluates the position — this is how AlphaGo worked. This is where search and learning meet (<a href="uczenie.html">material 3</a>).</p>
   </div>
-  <details>
+  <details data-l="pl">
     <summary>Skąd te liczby?</summary>
     <div class="odp maly">
       <p>Przesuwanka 3 × 3: 9!/2 = 181 440 (osiągalna jest tylko połowa ustawień). Przesuwanka 4 × 4: 16!/2 ≈ 1,05 · 10¹³. Kółko i krzyżyk: 5478 legalnych pozycji. Szachy: oszacowanie J. Trompa ≈ 4,8 · 10⁴⁴ legalnych pozycji. Go 19 × 19: J. Tromp i G. Farnebäck policzyli ≈ 2,08 · 10¹⁷⁰ legalnych pozycji.</p>
+    </div>
+  </details>
+  <details data-l="en">
+    <summary>Where do these numbers come from?</summary>
+    <div class="odp maly">
+      <p>3 × 3 sliding puzzle: 9!/2 = 181,440 (only half of the arrangements are reachable). 4 × 4 sliding puzzle: 16!/2 ≈ 1.05 · 10¹³. Tic-tac-toe: 5,478 legal positions. Chess: J. Tromp's estimate ≈ 4.8 · 10⁴⁴ legal positions. Go 19 × 19: J. Tromp and G. Farnebäck computed ≈ 2.08 · 10¹⁷⁰ legal positions.</p>
     </div>
   </details>
 </section>
 
 </main>
 
-<footer>dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</footer>
+<footer><span data-l="pl">dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</span><span data-l="en">Paweł Róg, PhD Eng. · SWPS University · material for the lecture "AI is computer science in action"</span></footer>
 
+
+<script src="jezyk.js"></script>
 <script>
 "use strict";
+const T = (pl, en) => KA.L === "en" ? en : pl;
+const liczbaTys = v => v.toLocaleString(KA.L === "en" ? "en-GB" : "pl-PL");
+const przec = t => KA.L === "en" ? t : t.replace(".", ",");
 const CEL = [1, 2, 3, 4, 5, 6, 7, 8, 0];
 const RUCHY = [[1, 3], [0, 2, 4], [1, 5], [0, 4, 6], [1, 3, 5, 7], [2, 4, 8], [3, 7], [4, 6, 8], [5, 7]];
 const klucz = s => s.join("");
@@ -293,7 +341,7 @@ const plansza = document.getElementById("plansza"), klocki = {};
 const POZ = i => `translate(${(i % 3) * 74 + 4}px, ${Math.floor(i / 3) * 74 + 4}px)`;
 for (let v = 1; v <= 8; v++) {
   const d = document.createElement("div"); d.className = "klocek"; d.textContent = v; d.tabIndex = 0;
-  d.setAttribute("role", "button"); d.setAttribute("aria-label", "klocek " + v);
+  d.setAttribute("role", "button"); d.setAttribute("aria-label", "klocek / tile " + v);
   d.onclick = () => przesun(v);
   d.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); przesun(v); } };
   plansza.appendChild(d); klocki[v] = d;
@@ -304,7 +352,7 @@ function rysuj() {
   document.getElementById("ruchy").textContent = ruchy;
   document.getElementById("hTeraz").textContent = manhattan(stan);
   const k = document.getElementById("kom1");
-  if (jestCel(stan) && ruchy > 0) { k.textContent = `Ułożone w ${ruchy} ruchach!`; k.className = "komunikat ok"; }
+  if (jestCel(stan) && ruchy > 0) { k.textContent = T(`Ułożone w ${ruchy} ruchach!`, `Solved in ${ruchy} moves!`); k.className = "komunikat ok"; }
   else { k.textContent = ""; k.className = "komunikat"; }
   rysujDrzewo();
 }
@@ -337,8 +385,8 @@ function drzewo(el, s, g, { poprz = null, nast = null, klik = null } = {}) {
     <div class="pien"></div>
     <div class="dzieci">${dz.map(d => {
       const f = g + 1 + d.h, kl = ["wezel", !d.powrot && f === minF ? "najlepszy" : "", d.nast ? "sciezka" : "", d.powrot ? "powrot" : ""].join(" ");
-      const et = d.powrot ? "powrót" : d.nast ? `<span style="color:var(--zielony)">ruch A*</span>` : "";
-      return `<div class="galaz"><${tag} class="${kl}" ${klik ? `data-v="${d.ruszony}" aria-label="przesuń klocek ${d.ruszony}, f = ${f}"` : ""}>${mini(d.t, d.ruszony)}<div class="fgh">ruch: ${d.ruszony}<br>g = ${g + 1}, h = ${d.h}<br><b>f = ${f}</b></div>${et ? `<span class="etykieta">${et}</span>` : ""}</${tag}></div>`;
+      const et = d.powrot ? T("powrót", "back") : d.nast ? `<span style="color:var(--zielony)">${T("ruch A*", "A* move")}</span>` : "";
+      return `<div class="galaz"><${tag} class="${kl}" ${klik ? `data-v="${d.ruszony}" aria-label="${T("przesuń klocek", "move tile")} ${d.ruszony}, f = ${f}"` : ""}>${mini(d.t, d.ruszony)}<div class="fgh">${T("ruch", "move")}: ${d.ruszony}<br>g = ${g + 1}, h = ${d.h}<br><b>f = ${f}</b></div>${et ? `<span class="etykieta">${et}</span>` : ""}</${tag}></div>`;
     }).join("")}</div>`;
   if (klik) el.querySelectorAll("button.wezel").forEach(b => b.onclick = () => klik(+b.dataset.v));
   return { dz, minF };
@@ -347,57 +395,71 @@ let poprzedni = null;
 function rysujDrzewo() {
   drzewo(document.getElementById("drzewo"), stan, ruchy, { poprz: poprzedni, klik: przesun });
   document.getElementById("drzewoOpis").innerHTML = jestCel(stan)
-    ? (ruchy ? `Ułożone w ${ruchy} ruchach. ` : "") + "Wymieszaj planszę w kroku 1, żeby zacząć od nowa."
-    : "Czerwone — najmniejsze f. Wyszarzony — powrót do stanu, z którego właśnie przyszliśmy (A* go nie powtarza). g liczymy od wymieszania.";
+    ? (ruchy ? T(`Ułożone w ${ruchy} ruchach. `, `Solved in ${ruchy} moves. `) : "") + T("Wymieszaj planszę w kroku 1, żeby zacząć od nowa.", "Shuffle the board in step 1 to start again.")
+    : T("Czerwone — najmniejsze f. Wyszarzony — powrót do stanu, z którego właśnie przyszliśmy (A* go nie powtarza). g liczymy od wymieszania.", "Red — the smallest f. Greyed out — going back to the state we have just come from (A* does not repeat it). g is counted from the shuffle.");
 }
 
 // ================= KROK 3: algorytmy =================
 function wynikiNieaktualne() {
   if (typeof stopP === "function") stopP();
   document.getElementById("odtwarzacz").hidden = true;
-  document.getElementById("wyniki").innerHTML = '<tr><td colspan="5" class="maly">Ustawienie się zmieniło — kliknij „Uruchom wszystkie”.</td></tr>';
+  ostWyn = null; zmienione = true; tabela();
 }
 document.getElementById("uruchom").onclick = () => {
   const start = stan.slice();
-  const wyn = [
-    ["Przeszukiwanie wszerz (bez heurystyki)", wszerz(start)],
-    ["Zachłanny (tylko h = Manhattan)", najpierwNajlepszy(start, manhattan, 0)],
-    ["A*, h = klocki nie na miejscu", najpierwNajlepszy(start, nieNaMiejscu, 1)],
-    ["A*, h = Manhattan", najpierwNajlepszy(start, manhattan, 1)],
-  ];
-  const opt = wyn[0][1].sciezka.length - 1, maxR = Math.max(...wyn.map(w => w[1].rozw), 1);
-  document.getElementById("wyniki").innerHTML = wyn.map(([n, w]) => {
-    const dl = w.sciezka.length - 1, szer = w.rozw ? Math.max(2, Math.log10(w.rozw + 1) / Math.log10(maxR + 1) * 100) : 2;
-    return `<tr><td>${n}</td><td class="liczba">${w.rozw.toLocaleString("pl-PL")}</td><td style="min-width:7rem"><div class="pasek-wyn" style="width:${szer}%"></div></td><td class="liczba">${dl}</td><td>${dl === opt ? '<span style="color:var(--zielony);font-weight:700">tak</span>' : `<span style="color:var(--czerwony);font-weight:700">nie (+${dl - opt})</span>`}</td></tr>`;
-  }).join("");
-  pokazOdtwarzacz(wyn[3][1].sciezka.map(k => [...k].map(Number)));
+  ostWyn = [wszerz(start), najpierwNajlepszy(start, manhattan, 0), najpierwNajlepszy(start, nieNaMiejscu, 1), najpierwNajlepszy(start, manhattan, 1)];
+  tabela();
+  pokazOdtwarzacz(ostWyn[3].sciezka.map(k => [...k].map(Number)));
 };
+let ostWyn = null, zmienione = false;
+const NAZWY_ALG = [
+  ["Przeszukiwanie wszerz (bez heurystyki)", "Breadth-first search (no heuristic)"],
+  ["Zachłanny (tylko h = Manhattan)", "Greedy (only h = Manhattan)"],
+  ["A*, h = klocki nie na miejscu", "A*, h = misplaced tiles"],
+  ["A*, h = Manhattan", "A*, h = Manhattan"],
+];
+function tabela() {
+  const el = document.getElementById("wyniki");
+  if (!ostWyn) { el.innerHTML = `<tr><td colspan="5" class="maly">${zmienione ? T("Ustawienie się zmieniło — kliknij „Uruchom wszystkie”.", "The position has changed — click “Run all”.") : T("Kliknij „Uruchom wszystkie”.", "Click “Run all”.")}</td></tr>`; return; }
+  const wyn = ostWyn.map((w, k) => [NAZWY_ALG[k][KA.L === "en" ? 1 : 0], w]);
+  const opt = wyn[0][1].sciezka.length - 1, maxR = Math.max(...wyn.map(w => w[1].rozw), 1);
+  el.innerHTML = wyn.map(([n, w]) => {
+    const dl = w.sciezka.length - 1, szer = w.rozw ? Math.max(2, Math.log10(w.rozw + 1) / Math.log10(maxR + 1) * 100) : 2;
+    return `<tr><td>${n}</td><td class="liczba">${liczbaTys(w.rozw)}</td><td style="min-width:7rem"><div class="pasek-wyn" style="width:${szer}%"></div></td><td class="liczba">${dl}</td><td>${dl === opt ? `<span style="color:var(--zielony);font-weight:700">${T("tak", "yes")}</span>` : `<span style="color:var(--czerwony);font-weight:700">${T("nie", "no")} (+${dl - opt})</span>`}</td></tr>`;
+  }).join("");
+}
 
 // ---------- odtwarzacz rozwiązania A* ----------
 const plansza2 = document.getElementById("plansza2"), klocki2 = {};
 for (let v = 1; v <= 8; v++) { const d = document.createElement("div"); d.className = "klocek"; d.textContent = v; d.style.cursor = "default"; plansza2.appendChild(d); klocki2[v] = d; }
 let sciezka = [], krokP = 0, zegar = null;
 const pW = (() => { const c = document.getElementById("wykresH"), W = c.width, H = c.height, r = window.devicePixelRatio || 1; c.width = W * r; c.height = H * r; const ctx = c.getContext("2d"); ctx.scale(r, r); return { c, ctx, W, H }; })();
-const KIER = { "-3": "w górę", "3": "w dół", "-1": "w lewo", "1": "w prawo" };
+const KIER = { "-3": ["w górę", "up"], "3": ["w dół", "down"], "-1": ["w lewo", "left"], "1": ["w prawo", "right"] };
 function pokazOdtwarzacz(s) {
   stopP(); sciezka = s; krokP = 0;
   const n = s.length - 1, suw = document.getElementById("pSuwak");
   suw.max = n; document.getElementById("odtwarzacz").hidden = n < 1;
-  const hs = s.map(manhattan); let wzrosty = 0;
-  for (let t = 1; t <= n; t++) if (hs[t] > hs[t - 1]) wzrosty++;
-  document.getElementById("wniosekH").textContent = wzrosty
-    ? `W ${wzrosty} z ${n} kroków h rośnie: najkrótsza droga czasem chwilowo „oddala się” od celu. Algorytm zachłanny, który patrzy tylko na h, zawsze wybiera ruch najlepiej wyglądający w tej chwili — dlatego błądzi, a jego rozwiązania są dłuższe. Czerwona linia nigdy nie jest nad niebieską: heurystyka Manhattan nigdy nie przeszacowuje.`
-    : `Tym razem h maleje w każdym kroku. Wymieszaj mocniej, a zobaczysz kroki, w których h rośnie. Czerwona linia nigdy nie jest nad niebieską: heurystyka Manhattan nigdy nie przeszacowuje.`;
   rysujP();
   requestAnimationFrame(() => requestAnimationFrame(() => plansza2.classList.add("gotowa")));
 }
+function wniosekH() {
+  const n = sciezka.length - 1, hs = sciezka.map(manhattan); let wzrosty = 0;
+  for (let t = 1; t <= n; t++) if (hs[t] > hs[t - 1]) wzrosty++;
+  document.getElementById("wniosekH").textContent = wzrosty
+    ? T(`W ${wzrosty} z ${n} kroków h rośnie: najkrótsza droga czasem chwilowo „oddala się” od celu. Algorytm zachłanny, który patrzy tylko na h, zawsze wybiera ruch najlepiej wyglądający w tej chwili — dlatego błądzi, a jego rozwiązania są dłuższe. Czerwona linia nigdy nie jest nad niebieską: heurystyka Manhattan nigdy nie przeszacowuje.`,
+        `In ${wzrosty} of ${n} steps h goes up: the shortest path sometimes temporarily "moves away" from the goal. The greedy algorithm, which looks only at h, always picks the move that looks best right now — that is why it wanders and its solutions are longer. The red line is never above the blue one: the Manhattan heuristic never overestimates.`)
+    : T(`Tym razem h maleje w każdym kroku. Wymieszaj mocniej, a zobaczysz kroki, w których h rośnie. Czerwona linia nigdy nie jest nad niebieską: heurystyka Manhattan nigdy nie przeszacowuje.`,
+        `This time h goes down at every step. Shuffle harder and you will see steps where h goes up. The red line is never above the blue one: the Manhattan heuristic never overestimates.`);
+}
 function rysujP() {
+  if (!sciezka.length) return;
+  wniosekH();
   const s = sciezka[krokP], n = sciezka.length - 1;
   let ruszany = 0, opis;
-  if (krokP === 0) opis = `<strong>Start.</strong> A* znalazł rozwiązanie w ${n} ruchach.`;
+  if (krokP === 0) opis = T(`<strong>Start.</strong> A* znalazł rozwiązanie w ${n} ruchach.`, `<strong>Start.</strong> A* found a solution in ${n} moves.`);
   else {
     const prev = sciezka[krokP - 1], p = prev.indexOf(0), i = s.indexOf(0); ruszany = prev[i];
-    opis = `<strong>Krok ${krokP} z ${n}:</strong> klocek ${ruszany} ${KIER[p - i]}.` + (krokP === n ? " <strong>Cel osiągnięty.</strong>" : "");
+    opis = T(`<strong>Krok ${krokP} z ${n}:</strong> klocek ${ruszany} ${KIER[p - i][0]}.`, `<strong>Step ${krokP} of ${n}:</strong> tile ${ruszany} ${KIER[p - i][1]}.`) + (krokP === n ? T(" <strong>Cel osiągnięty.</strong>", " <strong>Goal reached.</strong>") : "");
   }
   s.forEach((v, i) => { if (v) { klocki2[v].style.transform = POZ(i); klocki2[v].classList.toggle("na-miejscu", CEL[i] === v); klocki2[v].classList.toggle("ruszany", v === ruszany); } });
   document.getElementById("opisKroku").innerHTML = opis;
@@ -409,9 +471,9 @@ function rysujP() {
     const { dz, minF } = drzewo(d2, s, krokP, { poprz: krokP ? sciezka[krokP - 1] : null, nast: sciezka[krokP + 1] });
     const wyb = dz.find(d => d.nast), fw = krokP + 1 + wyb.h;
     o2.innerHTML = fw === minF
-      ? "Zielona obwódka — ruch, który znalazł się w rozwiązaniu. Tu ma też najmniejsze f."
-      : `Zielona obwódka — ruch z rozwiązania (f = ${fw}). Stan w czerwieni ma mniejsze f (${minF}), więc A* sprawdził go wcześniej — ale ta droga okazała się dłuższa.`;
-  } else { d2.innerHTML = ""; o2.textContent = "Cel osiągnięty — nie ma już czego rozwijać."; }
+      ? T("Zielona obwódka — ruch, który znalazł się w rozwiązaniu. Tu ma też najmniejsze f.", "Green outline — the move that ended up in the solution. Here it also has the smallest f.")
+      : T(`Zielona obwódka — ruch z rozwiązania (f = ${fw}). Stan w czerwieni ma mniejsze f (${minF}), więc A* sprawdził go wcześniej — ale ta droga okazała się dłuższa.`, `Green outline — the move from the solution (f = ${fw}). The red state has a smaller f (${minF}), so A* checked it first — but that path turned out to be longer.`);
+  } else { d2.innerHTML = ""; o2.textContent = T("Cel osiągnięty — nie ma już czego rozwijać.", "Goal reached — nothing left to expand."); }
   document.getElementById("pSuwak").value = krokP;
   document.getElementById("pSuwakO").textContent = krokP;
   document.getElementById("pWst").disabled = document.getElementById("pPocz").disabled = krokP === 0;
@@ -424,7 +486,7 @@ function wykresP() {
   ctx.clearRect(0, 0, W, H); ctx.font = "11px system-ui, sans-serif"; ctx.fillStyle = "#6b7280"; ctx.strokeStyle = "#e3e5e8"; ctx.lineWidth = 1;
   const krokY = top > 20 ? 10 : 5;
   for (let v = 0; v <= top; v += krokY) { ctx.beginPath(); ctx.moveTo(x0, sy(v)); ctx.lineTo(x1, sy(v)); ctx.stroke(); ctx.fillText(v, 6, sy(v) + 4); }
-  ctx.fillText("krok 0", x0, H - 6); ctx.fillText("krok " + n, x1 - 44, H - 6);
+  ctx.fillText(T("krok", "step") + " 0", x0, H - 6); ctx.fillText(T("krok ", "step ") + n, x1 - 44, H - 6);
   // bieżący krok
   ctx.fillStyle = "rgba(181,22,43,0.08)"; ctx.fillRect(sx(krokP) - 6, y1, 12, y0 - y1);
   // prawdziwa reszta
@@ -434,7 +496,7 @@ function wykresP() {
   hs.forEach((v, t) => t ? ctx.lineTo(sx(t), sy(v)) : ctx.moveTo(sx(t), sy(v))); ctx.stroke();
   hs.forEach((v, t) => { ctx.beginPath(); ctx.arc(sx(t), sy(v), t === krokP ? 6 : 2.6, 0, 2 * Math.PI); ctx.fillStyle = t === krokP ? "#fff" : "#b5162b"; ctx.fill(); if (t === krokP) { ctx.lineWidth = 3; ctx.stroke(); } });
 }
-function stopP() { if (zegar) { clearInterval(zegar); zegar = null; } document.getElementById("pGraj").textContent = "▶ Odtwórz"; }
+function stopP() { if (zegar) { clearInterval(zegar); zegar = null; } document.getElementById("pGraj").textContent = T("▶ Odtwórz", "▶ Play"); }
 function idz(t) { krokP = Math.max(0, Math.min(sciezka.length - 1, t)); rysujP(); }
 document.getElementById("pPocz").onclick = () => { stopP(); idz(0); };
 document.getElementById("pWst").onclick = () => { stopP(); idz(krokP - 1); };
@@ -442,7 +504,7 @@ document.getElementById("pDal").onclick = () => { stopP(); idz(krokP + 1); };
 document.getElementById("pSuwak").oninput = e => { stopP(); idz(+e.target.value); };
 function graj() {
   if (krokP >= sciezka.length - 1) idz(0);
-  document.getElementById("pGraj").textContent = "⏸ Pauza";
+  document.getElementById("pGraj").textContent = T("⏸ Pauza", "⏸ Pause");
   zegar = setInterval(() => { if (krokP >= sciezka.length - 1) return stopP(); idz(krokP + 1); }, +document.getElementById("pTempo").value);
 }
 document.getElementById("pGraj").onclick = () => { if (zegar) stopP(); else graj(); };
@@ -450,25 +512,33 @@ document.getElementById("pTempo").onchange = () => { if (zegar) { stopP(); graj(
 
 // ================= KROK 4: wybuch =================
 const PROBLEMY = [
-  ["Kółko i krzyżyk", 5478],
-  ["Przesuwanka 3 × 3", 181440],
-  ["Przesuwanka 4 × 4", 1.046139494e13],
-  ["Szachy", 4.8e44],
-  ["Go 19 × 19", 2.08e170],
+  [["Kółko i krzyżyk", "Tic-tac-toe"], 5478],
+  [["Przesuwanka 3 × 3", "3 × 3 sliding puzzle"], 181440],
+  [["Przesuwanka 4 × 4", "4 × 4 sliding puzzle"], 1.046139494e13],
+  [["Szachy", "Chess"], 4.8e44],
+  [["Go 19 × 19", "Go 19 × 19"], 2.08e170],
 ];
+const SZYBK = [["milion stanów na sekundę", "a million states per second"], ["miliard stanów na sekundę", "a billion states per second"], ["biliard stanów na sekundę (superkomputer)", "a quadrillion states per second (supercomputer)"]];
+const TEMPO = [["wolno", "slow"], ["średnio", "medium"], ["szybko", "fast"]];
 const pSel = document.getElementById("problem");
-PROBLEMY.forEach(([n], k) => pSel.add(new Option(n, k)));
+PROBLEMY.forEach(([n], k) => pSel.add(new Option(n[0], k)));
 pSel.value = 3;
+function opcjeJezyk() {
+  const j = KA.L === "en" ? 1 : 0;
+  [...pSel.options].forEach((o, k) => o.textContent = PROBLEMY[k][0][j]);
+  [...document.getElementById("szybkosc").options].forEach((o, k) => o.textContent = SZYBK[k][j]);
+  [...document.getElementById("pTempo").options].forEach((o, k) => o.textContent = TEMPO[k][j]);
+}
 const sup = e => String(e).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c] ?? "⁻").join("");
-function potega(v) { if (v < 1e6) return Math.round(v).toLocaleString("pl-PL"); const e = Math.floor(Math.log10(v)); return `${(v / 10 ** e).toFixed(2).replace(".", ",")} · 10${sup(e)}`; }
+function potega(v) { if (v < 1e6) return liczbaTys(Math.round(v)); const e = Math.floor(Math.log10(v)); return `${przec((v / 10 ** e).toFixed(2))} · 10${sup(e)}`; }
 function czas(s) {
   const ROK = 3.156e7;
-  if (s < 1e-3) return "poniżej milisekundy";
-  if (s < 60) return s.toFixed(s < 10 ? 2 : 0).replace(".", ",") + " s";
+  if (s < 1e-3) return T("poniżej milisekundy", "under a millisecond");
+  if (s < 60) return przec(s.toFixed(s < 10 ? 2 : 0)) + " s";
   if (s < 3600) return (s / 60).toFixed(0) + " min";
-  if (s < 86400) return (s / 3600).toFixed(1).replace(".", ",") + " godz.";
-  if (s < ROK) return (s / 86400).toFixed(0) + " dni";
-  const lata = s / ROK; return lata < 1e6 ? Math.round(lata).toLocaleString("pl-PL") + " lat" : potega(lata) + " lat";
+  if (s < 86400) return przec((s / 3600).toFixed(1)) + T(" godz.", " h");
+  if (s < ROK) return (s / 86400).toFixed(0) + T(" dni", " days");
+  const lata = s / ROK; return (lata < 1e6 ? liczbaTys(Math.round(lata)) : potega(lata)) + T(" lat", " years");
 }
 function krok4() {
   const [, n] = PROBLEMY[+pSel.value], v = +document.getElementById("szybkosc").value, s = n / v;
@@ -476,13 +546,14 @@ function krok4() {
   document.getElementById("czasW").textContent = czas(s);
   const wiek = 1.38e10 * 3.156e7;
   document.getElementById("porownanie").textContent = s > wiek
-    ? `To ok. ${potega(s / wiek)} razy dłużej niż istnieje Wszechświat (ok. 13,8 mld lat).`
+    ? T(`To ok. ${potega(s / wiek)} razy dłużej niż istnieje Wszechświat (ok. 13,8 mld lat).`, `That is about ${potega(s / wiek)} times longer than the age of the Universe (about 13.8 billion years).`)
     : "";
 }
 pSel.onchange = krok4; document.getElementById("szybkosc").onchange = krok4;
-krok4();
 
-wymieszaj(20);
+wymieszaj(20); zmienione = false;
+KA.naZmiane(() => { opcjeJezyk(); krok4(); rysuj(); tabela(); rysujP(); if (!zegar) stopP(); });
+KA.start();
 requestAnimationFrame(() => requestAnimationFrame(() => plansza.classList.add("gotowa")));
 </script>
 </body>

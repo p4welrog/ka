@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-tytul-pl="Uczenie to optymalizacja" data-tytul-en="Learning is optimisation"
+  data-opis-pl="Interaktywny materiał do wykładu: jak model uczy się, schodząc w dół funkcji błędu."
+  data-opis-en="Interactive lecture material: how a model learns by walking down the error function.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,20 +23,25 @@
 <body>
 
 <nav class="nav">
-  <a class="marka" href="index.html">Kompetencje akademickie · AI</a>
-  <a href="reprezentacja.html">Reprezentacja</a>
-  <a href="przeszukiwanie.html">Przeszukiwanie</a>
-  <a href="uczenie.html">Uczenie</a>
-  <a href="pulapki.html">Pułapki</a>
-  <a href="ocena.html">Ocena twierdzeń</a>
-  <a href="ai-w-nauce.html">AI w nauce</a>
+  <a class="marka" href="index.html"><span data-l="pl">Kompetencje akademickie · AI</span><span data-l="en">Academic Skills · AI</span></a>
+  <a href="reprezentacja.html"><span data-l="pl">Reprezentacja</span><span data-l="en">Representation</span></a>
+  <a href="przeszukiwanie.html"><span data-l="pl">Przeszukiwanie</span><span data-l="en">Search</span></a>
+  <a href="uczenie.html"><span data-l="pl">Uczenie</span><span data-l="en">Learning</span></a>
+  <a href="pulapki.html"><span data-l="pl">Pułapki</span><span data-l="en">Pitfalls</span></a>
+  <a href="ocena.html"><span data-l="pl">Ocena twierdzeń</span><span data-l="en">Evaluating claims</span></a>
+  <a href="ai-w-nauce.html"><span data-l="pl">AI w nauce</span><span data-l="en">AI in learning</span></a>
+  <span class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" aria-pressed="true" lang="pl">PL</button>
+    <button type="button" data-jezyk="en" aria-pressed="false" lang="en">EN</button>
+  </span>
 </nav>
 
 <header class="dzial">
   <div class="wnetrze">
     <div class="numer">3</div>
-    <h1>Uczenie to optymalizacja</h1>
-    <p>„Uczenie się” modelu to szukanie takich liczb, przy których model myli się najmniej. Najpierw zrobisz to sam, potem zobaczysz, jak robi to komputer.</p>
+    <h1><span data-l="pl">Uczenie to optymalizacja</span><span data-l="en">Learning is optimisation</span></h1>
+    <p data-l="pl">„Uczenie się” modelu to szukanie takich liczb, przy których model myli się najmniej. Najpierw zrobisz to sam, potem zobaczysz, jak robi to komputer.</p>
+    <p data-l="en">A model "learning" means searching for the numbers with which the model makes the smallest errors. First you will do it yourself, then you will see how the computer does it.</p>
   </div>
 </header>
 
@@ -42,81 +49,94 @@
 
 <!-- ============================================================ -->
 <section id="sam">
-  <h2><span class="krok">Krok 1</span>Bądź optymalizatorem</h2>
-  <p>Mamy 50 punktów pomiarowych. Model to prosta <span class="wzor">ŷ = a·x + b</span> — ma tylko <strong>dwa parametry</strong>: nachylenie <code>a</code> i przesunięcie <code>b</code>. Przesuwaj suwaki tak, żeby prosta jak najlepiej pasowała do punktów.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 1</span><span data-l="en">Step 1</span></span><span data-l="pl">Bądź optymalizatorem</span><span data-l="en">Be the optimiser</span></h2>
+  <p data-l="pl">Mamy 50 punktów pomiarowych. Model to prosta <span class="wzor">ŷ = a·x + b</span> — ma tylko <strong>dwa parametry</strong>: nachylenie <code>a</code> i przesunięcie <code>b</code>. Przesuwaj suwaki tak, żeby prosta jak najlepiej pasowała do punktów.</p>
+  <p data-l="en">We have 50 data points. The model is a line <span class="wzor">ŷ = a·x + b</span> — it has only <strong>two parameters</strong>: the slope <code>a</code> and the intercept <code>b</code>. Move the sliders so that the line fits the points as well as possible.</p>
 
   <div class="panel">
     <div class="uklad">
       <div>
-        <canvas id="c1" width="440" height="330" aria-label="Wykres punktów i prostej"></canvas>
-        <div class="legenda"><span style="--k:#1f4e79">dane</span><span style="--k:#b5162b">Twoja prosta</span><span style="--k:#f0b4bd">błędy</span></div>
+        <canvas id="c1" width="440" height="330" aria-label="Punkty i prosta / points and line"></canvas>
+        <div class="legenda"><span style="--k:#1f4e79"><span data-l="pl">dane</span><span data-l="en">data</span></span><span style="--k:#b5162b"><span data-l="pl">Twoja prosta</span><span data-l="en">your line</span></span><span style="--k:#f0b4bd"><span data-l="pl">błędy</span><span data-l="en">errors</span></span></div>
       </div>
       <div>
         <div class="suwak"><label for="sa">a</label><input id="sa" type="range" min="-1" max="4" step="0.01" value="0.5"><output id="oa">0.50</output></div>
         <div class="suwak"><label for="sb">b</label><input id="sb" type="range" min="-1" max="3" step="0.01" value="0.5"><output id="ob">0.50</output></div>
         <div class="liczniki">
-          <div class="licznik duzy">błąd (MSE)<b id="mse1">–</b></div>
-          <div class="licznik">Twój najlepszy wynik<b id="rek1">–</b></div>
+          <div class="licznik duzy"><span data-l="pl">błąd (MSE)</span><span data-l="en">error (MSE)</span><b id="mse1">–</b></div>
+          <div class="licznik"><span data-l="pl">Twój najlepszy wynik</span><span data-l="en">your best result</span><b id="rek1">–</b></div>
         </div>
         <div id="kom1" class="komunikat"></div>
         <div class="przyciski">
-          <button id="pokazNajlepsza">Pokaż najlepszą możliwą prostą</button>
+          <button id="pokazNajlepsza"></button>
         </div>
       </div>
     </div>
   </div>
 
   <div class="ramka">
-    <span class="tytul">Co to jest „błąd”?</span>
-    <p>Dla każdego punktu liczymy, o ile prosta chybia (różowe odcinki), podnosimy to do kwadratu i bierzemy średnią. To <strong>błąd średniokwadratowy</strong> (MSE, <em>mean squared error</em>). Im mniejszy, tym lepiej model pasuje do danych.</p>
+    <span class="tytul"><span data-l="pl">Co to jest „błąd”?</span><span data-l="en">What is the "error"?</span></span>
+    <p data-l="pl">Dla każdego punktu liczymy, o ile prosta chybia (różowe odcinki), podnosimy to do kwadratu i bierzemy średnią. To <strong>błąd średniokwadratowy</strong> (MSE, <em>mean squared error</em>). Im mniejszy, tym lepiej model pasuje do danych.</p>
+    <p data-l="en">For each point we measure how far the line misses it (pink segments), square it and take the mean. This is the <strong>mean squared error</strong> (MSE). The smaller it is, the better the model fits the data.</p>
   </div>
 
-  <details>
+  <details data-l="pl">
     <summary>Dlaczego kwadraty, a nie po prostu odległości?</summary>
     <div class="odp"><p>Bo chybienia w górę i w dół by się znosiły (+0,3 i −0,3 dają 0). Kwadrat zawsze jest dodatni i dodatkowo mocniej karze duże pomyłki. Ma też praktyczną zaletę: łatwo go różniczkować, co przyda się w kroku 2.</p></div>
+  </details>
+  <details data-l="en">
+    <summary>Why squares and not just distances?</summary>
+    <div class="odp"><p>Because misses upwards and downwards would cancel out (+0.3 and −0.3 give 0). A square is always positive and also punishes big mistakes more. It has a practical advantage too: it is easy to differentiate, which will be useful in step 2.</p></div>
   </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="komputer">
-  <h2><span class="krok">Krok 2</span>Niech zrobi to komputer</h2>
+  <h2><span class="krok"><span data-l="pl">Krok 2</span><span data-l="en">Step 2</span></span><span data-l="pl">Niech zrobi to komputer</span><span data-l="en">Let the computer do it</span></h2>
+  <div data-l="pl">
   <p>Każda para <code>(a, b)</code> daje jakiś błąd. Można to narysować jak <strong>mapę terenu</strong>: każdy punkt mapy to jedna prosta, a „wysokość” to jej błąd. Najlepsza prosta leży na dnie doliny (gwiazdka).</p>
   <p>Komputer nie widzi całej mapy. W miejscu, w którym stoi, zna tylko <strong>nachylenie terenu</strong> (gradient) i robi mały krok w dół. Potem znowu. To jest <strong>spadek gradientu</strong> — cały „trening”.</p>
+  </div>
+  <div data-l="en">
+  <p>Every pair <code>(a, b)</code> gives some error. This can be drawn like a <strong>terrain map</strong>: each point of the map is one line, and the "height" is its error. The best line lies at the bottom of the valley (the star).</p>
+  <p>The computer does not see the whole map. Where it stands it only knows the <strong>slope of the terrain</strong> (the gradient), and it takes a small step downhill. Then again. This is <strong>gradient descent</strong> — the whole of "training".</p>
+  </div>
 
   <div class="panel">
     <div class="uklad">
       <div>
-        <canvas id="c2a" width="440" height="330" aria-label="Wykres punktów i bieżącej prostej"></canvas>
-        <div class="podpis">dane i prosta po kolejnych krokach</div>
+        <canvas id="c2a" width="440" height="330" aria-label="Punkty i bieżąca prosta / points and current line"></canvas>
+        <div class="podpis"><span data-l="pl">dane i prosta po kolejnych krokach</span><span data-l="en">data and the line after successive steps</span></div>
       </div>
       <div>
-        <canvas id="c2b" width="440" height="330" aria-label="Mapa błędu w zależności od a i b ze ścieżką uczenia"></canvas>
-        <div class="podpis">mapa błędu: oś pozioma — a, oś pionowa — b. Ciemniej = większy błąd</div>
+        <canvas id="c2b" width="440" height="330" aria-label="Mapa błędu / error map"></canvas>
+        <div class="podpis"><span data-l="pl">mapa błędu: oś pozioma — a, oś pionowa — b. Ciemniej = większy błąd</span><span data-l="en">error map: horizontal axis — a, vertical axis — b. Darker = larger error</span></div>
       </div>
     </div>
     <div class="przyciski">
-      <button class="glowny" id="k1">1 krok</button>
-      <button id="k10">10 kroków</button>
-      <button id="kAnim">Animuj do 200 kroków</button>
-      <button id="kReset">Od nowa z (0, 0)</button>
-      <button id="kMoja">Zacznij od mojej prostej z kroku 1</button>
+      <button class="glowny" id="k1"><span data-l="pl">1 krok</span><span data-l="en">1 step</span></button>
+      <button id="k10"><span data-l="pl">10 kroków</span><span data-l="en">10 steps</span></button>
+      <button id="kAnim"></button>
+      <button id="kReset"><span data-l="pl">Od nowa z (0, 0)</span><span data-l="en">Restart from (0, 0)</span></button>
+      <button id="kMoja"><span data-l="pl">Zacznij od mojej prostej z kroku 1</span><span data-l="en">Start from my line from step 1</span></button>
     </div>
     <div class="liczniki">
-      <div class="licznik">krok<b id="n2">0</b></div>
+      <div class="licznik"><span data-l="pl">krok</span><span data-l="en">step</span><b id="n2">0</b></div>
       <div class="licznik">a<b id="a2">0.00</b></div>
       <div class="licznik">b<b id="b2">0.00</b></div>
-      <div class="licznik duzy">błąd (MSE)<b id="l2">–</b></div>
+      <div class="licznik duzy"><span data-l="pl">błąd (MSE)</span><span data-l="en">error (MSE)</span><b id="l2">–</b></div>
     </div>
-    <canvas id="c2c" width="900" height="170" aria-label="Wykres błędu w kolejnych krokach"></canvas>
-    <div class="podpis">błąd w kolejnych krokach (skala logarytmiczna)</div>
+    <canvas id="c2c" width="900" height="170" aria-label="Błąd w kolejnych krokach / error over steps"></canvas>
+    <div class="podpis"><span data-l="pl">błąd w kolejnych krokach (skala logarytmiczna)</span><span data-l="en">error over successive steps (logarithmic scale)</span></div>
   </div>
 
   <div class="ramka">
-    <span class="tytul">Krok w dół</span>
-    <p>W każdym kroku: <span class="wzor">a ← a − η · (nachylenie w kierunku a)</span>, i tak samo dla <code>b</code>. Liczba <strong>η</strong> (eta) to długość kroku. Strzałka na mapie pokazuje kierunek, w którym komputer zaraz pójdzie.</p>
+    <span class="tytul"><span data-l="pl">Krok w dół</span><span data-l="en">A step downhill</span></span>
+    <p data-l="pl">W każdym kroku: <span class="wzor">a ← a − η · (nachylenie w kierunku a)</span>, i tak samo dla <code>b</code>. Liczba <strong>η</strong> (eta) to długość kroku. Strzałka na mapie pokazuje kierunek, w którym komputer zaraz pójdzie.</p>
+    <p data-l="en">At each step: <span class="wzor">a ← a − η · (slope in the a direction)</span>, and the same for <code>b</code>. The number <strong>η</strong> (eta) is the step size. The arrow on the map shows the direction the computer is about to go.</p>
   </div>
 
-  <details>
+  <details data-l="pl">
     <summary>Tak wygląda to w kodzie (Python)</summary>
     <div class="odp">
 <pre><code>import numpy as np
@@ -133,42 +153,61 @@ for epoka in range(201):
       <p>To ten sam kod, co na wykładzie, i te same dane: strona używa dokładnie tych 50 punktów. Dwie ostatnie linie pętli to całe „uczenie”.</p>
     </div>
   </details>
+  <details data-l="en">
+    <summary>This is what it looks like in code (Python)</summary>
+    <div class="odp">
+<pre><code>import numpy as np
+rng = np.random.default_rng(0)
+x = rng.uniform(0, 1, 50)
+y = 2 * x + 1 + rng.normal(0, 0.1, 50)   # data from the "true" line + noise
+
+a, b, eta = 0.0, 0.0, 0.5
+for epoch in range(201):
+    error = a * x + b - y
+    loss = np.mean(error ** 2)           # MSE
+    a -= eta * 2 * np.mean(error * x)    # step downhill: slope with respect to a
+    b -= eta * 2 * np.mean(error)        # step downhill: slope with respect to b</code></pre>
+      <p>This is the same code as in the lecture, and the same data: the page uses exactly these 50 points. The last two lines of the loop are the whole of "learning".</p>
+    </div>
+  </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="eta">
-  <h2><span class="krok">Krok 3</span>Za mały i za duży krok</h2>
-  <p>Długość kroku <strong>η</strong> wybiera człowiek. Zmieniaj ją i obserwuj 50 kroków uczenia, zawsze od <code>(0, 0)</code>.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 3</span><span data-l="en">Step 3</span></span><span data-l="pl">Za mały i za duży krok</span><span data-l="en">Steps too small and too large</span></h2>
+  <p data-l="pl">Długość kroku <strong>η</strong> wybiera człowiek. Zmieniaj ją i obserwuj 50 kroków uczenia, zawsze od <code>(0, 0)</code>.</p>
+  <p data-l="en">The step size <strong>η</strong> is chosen by a human. Change it and watch 50 learning steps, always starting from <code>(0, 0)</code>.</p>
 
   <div class="panel">
     <div class="suwak"><label for="se">η</label><input id="se" type="range" min="0.01" max="1" step="0.01" value="0.5"><output id="oe">0.50</output></div>
-    <div class="presety"><span class="maly">Spróbuj:</span>
+    <div class="presety"><span class="maly"><span data-l="pl">Spróbuj:</span><span data-l="en">Try:</span></span>
       <button data-eta="0.05">0.05</button><button data-eta="0.3">0.3</button><button data-eta="0.5">0.5</button><button data-eta="0.7">0.7</button><button data-eta="0.75">0.75</button><button data-eta="0.8">0.8</button>
     </div>
     <div class="uklad" style="margin-top:0.8rem">
       <div>
-        <canvas id="c3a" width="440" height="330" aria-label="Mapa błędu ze ścieżką dla wybranego eta"></canvas>
-        <div class="podpis">ścieżka 50 kroków na mapie błędu</div>
+        <canvas id="c3a" width="440" height="330" aria-label="Mapa błędu ze ścieżką / error map with path"></canvas>
+        <div class="podpis"><span data-l="pl">ścieżka 50 kroków na mapie błędu</span><span data-l="en">the 50-step path on the error map</span></div>
       </div>
       <div>
-        <canvas id="c3b" width="440" height="330" aria-label="Błąd w kolejnych krokach dla wybranego eta"></canvas>
-        <div class="podpis">błąd w kolejnych krokach (skala logarytmiczna)</div>
+        <canvas id="c3b" width="440" height="330" aria-label="Błąd w kolejnych krokach / error over steps"></canvas>
+        <div class="podpis"><span data-l="pl">błąd w kolejnych krokach (skala logarytmiczna)</span><span data-l="en">error over successive steps (logarithmic scale)</span></div>
       </div>
     </div>
     <div id="kom3" class="komunikat"></div>
   </div>
 
   <div class="ramka akcent">
-    <span class="tytul">Wyzwanie</span>
-    <p>Znajdź <strong>największe η</strong>, przy którym uczenie jeszcze nie „wybucha”. Podaj z dokładnością do 0,01.</p>
+    <span class="tytul"><span data-l="pl">Wyzwanie</span><span data-l="en">Challenge</span></span>
+    <p data-l="pl">Znajdź <strong>największe η</strong>, przy którym uczenie jeszcze nie „wybucha”. Podaj z dokładnością do 0,01.</p>
+    <p data-l="en">Find the <strong>largest η</strong> for which learning does not yet "blow up". Give it to two decimal places.</p>
     <div class="przyciski" style="align-items:center">
-      <input id="zgad" type="number" min="0" max="2" step="0.01" placeholder="np. 0.65" aria-label="Twoja odpowiedź">
-      <button class="glowny" id="sprawdz">Sprawdź</button>
+      <input id="zgad" type="number" min="0" max="2" step="0.01" placeholder="0.65" aria-label="Odpowiedź / answer">
+      <button class="glowny" id="sprawdz"><span data-l="pl">Sprawdź</span><span data-l="en">Check</span></button>
     </div>
     <div id="kom3b" class="komunikat"></div>
   </div>
 
-  <details>
+  <details data-l="pl">
     <summary>Dlaczego za duży krok psuje uczenie?</summary>
     <div class="odp">
       <p>Dolina na mapie jest wąska i stroma w jednym kierunku. Za długi krok <strong>przeskakuje dno</strong> i ląduje na przeciwnym zboczu — wyżej niż przedtem. Stamtąd nachylenie jest jeszcze większe, więc następny skok jest jeszcze dłuższy. Błąd rośnie lawinowo.</p>
@@ -176,38 +215,49 @@ for epoka in range(201):
       <p class="maly">Dla zaawansowanych: dla błędu średniokwadratowego granica to η = 2/λ<sub>max</sub>, gdzie λ<sub>max</sub> to największa wartość własna macierzy drugich pochodnych błędu (hesjanu). Dla tych danych λ<sub>max</sub> ≈ 2,594, więc granica wynosi ok. 0,771.</p>
     </div>
   </details>
+  <details data-l="en">
+    <summary>Why does a step that is too large break learning?</summary>
+    <div class="odp">
+      <p>The valley on the map is narrow and steep in one direction. A step that is too long <strong>jumps over the bottom</strong> and lands on the opposite slope — higher than before. From there the slope is even steeper, so the next jump is even longer. The error grows like an avalanche.</p>
+      <p>A step that is too small is a problem too: learning goes in the right direction, but very slowly. With η = 0.05 the model is still far from the bottom after 50 steps.</p>
+      <p class="maly">For advanced readers: for the mean squared error the limit is η = 2/λ<sub>max</sub>, where λ<sub>max</sub> is the largest eigenvalue of the matrix of second derivatives of the error (the Hessian). For these data λ<sub>max</sub> ≈ 2.594, so the limit is about 0.771.</p>
+    </div>
+  </details>
 </section>
 
 <!-- ============================================================ -->
 <section id="skala">
-  <h2><span class="krok">Krok 4</span>Ten sam przepis, inna skala</h2>
-  <p>Nasz model ma 2 parametry i 50 punktów — komputer liczy to w ułamku sekundy. Duże modele językowe uczą się <strong>dokładnie tym samym sposobem</strong>, tylko parametrów są miliardy, a danych biliony tokenów. Koszt treningu szacuje się wzorem <span class="wzor">C ≈ 6 · N · D</span> operacji.</p>
+  <h2><span class="krok"><span data-l="pl">Krok 4</span><span data-l="en">Step 4</span></span><span data-l="pl">Ten sam przepis, inna skala</span><span data-l="en">Same recipe, different scale</span></h2>
+  <p data-l="pl">Nasz model ma 2 parametry i 50 punktów — komputer liczy to w ułamku sekundy. Duże modele językowe uczą się <strong>dokładnie tym samym sposobem</strong>, tylko parametrów są miliardy, a danych biliony tokenów. Koszt treningu szacuje się wzorem <span class="wzor">C ≈ 6 · N · D</span> operacji.</p>
+  <p data-l="en">Our model has 2 parameters and 50 points — a computer handles this in a fraction of a second. Large language models learn <strong>in exactly the same way</strong>, only with billions of parameters and trillions of tokens of data. The cost of training is estimated with the formula <span class="wzor">C ≈ 6 · N · D</span> operations.</p>
 
   <div class="panel">
-    <div class="presety" style="margin-bottom:0.7rem"><span class="maly">Gotowe przykłady:</span>
+    <div class="presety" style="margin-bottom:0.7rem"><span class="maly"><span data-l="pl">Gotowe przykłady:</span><span data-l="en">Ready examples:</span></span>
       <button id="pGpt3">GPT-3 (2020)</button>
     </div>
     <div class="kalk">
-      <label for="kN">N — parametry</label><input id="kN" type="text" value="175e9">
-      <label for="kD">D — tokeny treningowe</label><input id="kD" type="text" value="300e9">
-      <label for="kS">sprzęt</label>
+      <label for="kN"><span data-l="pl">N — parametry</span><span data-l="en">N — parameters</span></label><input id="kN" type="text" value="175e9">
+      <label for="kD"><span data-l="pl">D — tokeny treningowe</span><span data-l="en">D — training tokens</span></label><input id="kD" type="text" value="300e9">
+      <label for="kS"><span data-l="pl">sprzęt</span><span data-l="en">hardware</span></label>
       <select id="kS">
-        <option value="1e12">laptop (ok. 10¹² operacji/s)</option>
-        <option value="1e15">jedna karta GPU do AI (ok. 10¹⁵ operacji/s)</option>
-        <option value="1e19">10 000 takich kart (ok. 10¹⁹ operacji/s)</option>
+        <option value="1e12"></option>
+        <option value="1e15"></option>
+        <option value="1e19"></option>
       </select>
     </div>
     <div class="liczniki" style="margin-top:0.9rem">
-      <div class="licznik">operacji (C)<b id="kC">–</b></div>
-      <div class="licznik duzy">czas obliczeń<b id="kT">–</b></div>
+      <div class="licznik"><span data-l="pl">operacji (C)</span><span data-l="en">operations (C)</span><b id="kC">–</b></div>
+      <div class="licznik duzy"><span data-l="pl">czas obliczeń</span><span data-l="en">computation time</span><b id="kT">–</b></div>
     </div>
-    <p class="maly">Wydajność sprzętu to rząd wielkości dla pracy z pełną wydajnością teoretyczną; w praktyce osiąga się zwykle jej część, więc trening trwa dłużej.</p>
+    <p class="maly" data-l="pl">Wydajność sprzętu to rząd wielkości dla pracy z pełną wydajnością teoretyczną; w praktyce osiąga się zwykle jej część, więc trening trwa dłużej.</p>
+    <p class="maly" data-l="en">Hardware speed is an order of magnitude for running at full theoretical performance; in practice only part of it is usually achieved, so training takes longer.</p>
   </div>
 </section>
 
 <!-- ============================================================ -->
 <section id="pytania">
-  <h2>Sprawdź się</h2>
+  <h2><span data-l="pl">Sprawdź się</span><span data-l="en">Test yourself</span></h2>
+  <div data-l="pl">
   <details>
     <summary>1. Dlaczego błąd nie spada do zera, nawet po 200 krokach?</summary>
     <div class="odp"><p>Bo punkty mają <strong>szum</strong>: dane wygenerowano z prostej <code>y = 2x + 1</code> plus losowe zaburzenie o odchyleniu 0,1. Szumu nie da się przewidzieć, więc najmniejszy możliwy błąd to ok. 0,1² = 0,01. Model, który „dopasowałby się” także do szumu, byłby przeuczony — na nowych danych radziłby sobie gorzej.</p></div>
@@ -224,28 +274,53 @@ for epoka in range(201):
     <summary>4. Czym różni się ten przykład od uczenia dużego modelu językowego?</summary>
     <div class="odp"><p>Przepis jest ten sam: dane, model z parametrami, funkcja błędu, kroki w dół. Różnią się skala (miliardy parametrów zamiast dwóch), rodzaj błędu (zamiast odległości od prostej — jak mało prawdopodobny był prawdziwy następny token) i to, że pochodne liczy automatycznie biblioteka, a nie my ręcznie.</p></div>
   </details>
+  </div>
+  <div data-l="en">
+  <details>
+    <summary>1. Why doesn't the error drop to zero, even after 200 steps?</summary>
+    <div class="odp"><p>Because the points contain <strong>noise</strong>: the data were generated from the line <code>y = 2x + 1</code> plus a random disturbance with standard deviation 0.1. Noise cannot be predicted, so the smallest possible error is about 0.1² = 0.01. A model that "fitted" the noise as well would be overfitted — it would do worse on new data.</p></div>
+  </details>
+  <details>
+    <summary>2. The model did not know the formula y = 2x + 1. How does it "know" that a ≈ 2 and b ≈ 1?</summary>
+    <div class="odp"><p>It doesn't. It found the numbers for which the error on these 50 points is smallest: a ≈ 2.05, b ≈ 0.98. They came out close to the true ones because there was enough data and the model had the right shape (a line). If the true relationship were a curve, the best line would still be "learned" — just less well.</p></div>
+  </details>
+  <details>
+    <summary>3. The valley on the map is elongated. What does that mean for learning?</summary>
+    <div class="odp"><p>In one direction the terrain is steep, in the other almost flat. A step suited to the steep direction is too small for the flat one — that is why the path first quickly drops into the valley and then "crawls" along its floor for a long time. One remedy is standardising the data (see the materials below).</p></div>
+  </details>
+  <details>
+    <summary>4. How does this example differ from training a large language model?</summary>
+    <div class="odp"><p>The recipe is the same: data, a model with parameters, a loss function, steps downhill. What differs is the scale (billions of parameters instead of two), the kind of error (instead of the distance from a line — how improbable the actual next token was), and the fact that derivatives are computed automatically by a library, not by hand.</p></div>
+  </details>
+  </div>
 </section>
 
 <section id="dalej">
-  <h2>Chcesz więcej?</h2>
+  <h2><span data-l="pl">Chcesz więcej?</span><span data-l="en">Want more?</span></h2>
+  <p class="maly" data-l="en">The pages below are in Polish.</p>
   <div class="karty">
     <a class="karta" href="https://p4welrog.github.io/puai/gradient.html">
-      <h3>Spadek gradientu — dokładniej</h3>
-      <p class="maly">Warianty wsadowy, stochastyczny i mini-wsadowy, wpływ standaryzacji. Z przedmiotu „Proces uczenia się w AI”.</p>
+      <h3><span data-l="pl">Spadek gradientu — dokładniej</span><span data-l="en">Gradient descent — in more detail</span></h3>
+      <p class="maly" data-l="pl">Warianty wsadowy, stochastyczny i mini-wsadowy, wpływ standaryzacji. Z przedmiotu „Proces uczenia się w AI”.</p>
+      <p class="maly" data-l="en">Batch, stochastic and mini-batch variants, the effect of standardisation. From the course "The learning process in AI".</p>
     </a>
     <a class="karta" href="https://p4welrog.github.io/puai/overfitting.html">
-      <h3>Przeuczenie</h3>
-      <p class="maly">Co się dzieje, gdy model jest zbyt elastyczny i uczy się szumu.</p>
+      <h3><span data-l="pl">Przeuczenie</span><span data-l="en">Overfitting</span></h3>
+      <p class="maly" data-l="pl">Co się dzieje, gdy model jest zbyt elastyczny i uczy się szumu.</p>
+      <p class="maly" data-l="en">What happens when a model is too flexible and learns the noise.</p>
     </a>
   </div>
 </section>
 
 </main>
 
-<footer>dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</footer>
+<footer><span data-l="pl">dr inż. Paweł Róg · Uniwersytet SWPS · materiał do wykładu „AI to informatyka w działaniu”</span><span data-l="en">Paweł Róg, PhD Eng. · SWPS University · material for the lecture "AI is computer science in action"</span></footer>
 
+
+<script src="jezyk.js"></script>
 <script>
 "use strict";
+const T = (pl, en) => KA.L === "en" ? en : pl;
 // Dane: dokładnie te same 50 punktów co w demo.py (NumPy, seed 0), zaokrąglone do 4 miejsc.
 const X = [0.637,0.2698,0.041,0.0165,0.8133,0.9128,0.6066,0.7295,0.5436,0.9351,0.8159,0.0027,0.8574,0.0336,0.7297,0.1757,0.8632,0.5415,0.2997,0.4227,0.0283,0.1243,0.6706,0.6472,0.6154,0.3837,0.9972,0.9808,0.6855,0.6505,0.6884,0.3889,0.1351,0.7215,0.5254,0.3102,0.4858,0.8895,0.934,0.3578,0.5715,0.3219,0.5943,0.3379,0.3916,0.8903,0.2272,0.6232,0.084,0.8326];
 const Y = [2.3097,1.4187,1.0815,1.0987,2.4977,2.865,2.2563,2.5286,1.9688,2.804,2.5881,0.8885,2.8887,1.0176,2.4922,1.3255,2.8847,2.215,1.6628,1.625,1.0618,1.3169,2.4416,2.2326,2.413,1.6353,2.9283,3.0552,2.376,2.5012,2.3957,1.7145,1.2324,2.3339,1.9229,1.6835,2.0298,2.9084,2.7926,1.8845,2.1143,1.8012,2.1453,1.6023,1.8082,2.8837,1.4704,2.1878,1.0339,2.5251];
@@ -262,7 +337,7 @@ const ETA_MAX = (() => { // 2 / największa wartość własna hesjanu
 })();
 
 const C = { granat: "#1f4e79", akcent: "#b5162b", roz: "#f0b4bd", szary: "#6b7280", linia: "#d7dade", zielony: "#2e7d32" };
-const pl = v => String(v).replace(".", ",");
+const pl = v => KA.L === "en" ? String(v) : String(v).replace(".", ",");
 const fmt = (v, d = 4) => (!isFinite(v) || Math.abs(v) > 1e6) ? (v > 0 ? "> 10⁶" : "–") : v.toFixed(d);
 
 // --- płótno z obsługą ekranów o dużej gęstości pikseli ---
@@ -366,8 +441,8 @@ function wykresStraty(p, wart, maxKrokow) {
   const sx = i => x0 + i / Math.max(1, maxKrokow) * (x1 - x0);
   const sy = v => y0 - (Math.max(lo, Math.min(hi, Math.log10(v))) - lo) / (hi - lo) * (y0 - y1);
   ctx.font = "11px system-ui, sans-serif"; ctx.fillStyle = C.szary; ctx.strokeStyle = C.linia; ctx.lineWidth = 1;
-  for (const e of [-2, -1, 0, 1]) { ctx.beginPath(); ctx.moveTo(x0, sy(10 ** e)); ctx.lineTo(x1, sy(10 ** e)); ctx.stroke(); ctx.fillText(String(10 ** e).replace(".", ","), 4, sy(10 ** e) + 4); }
-  ctx.fillText("krok " + maxKrokow, x1 - 50, H - 6); ctx.fillText("0", x0, H - 6);
+  for (const e of [-2, -1, 0, 1]) { ctx.beginPath(); ctx.moveTo(x0, sy(10 ** e)); ctx.lineTo(x1, sy(10 ** e)); ctx.stroke(); ctx.fillText(pl(10 ** e), 4, sy(10 ** e) + 4); }
+  ctx.fillText(T("krok ", "step ") + maxKrokow, x1 - 50, H - 6); ctx.fillText("0", x0, H - 6);
   ctx.setLineDash([4, 4]); ctx.strokeStyle = C.zielony; ctx.beginPath(); ctx.moveTo(x0, sy(bestL)); ctx.lineTo(x1, sy(bestL)); ctx.stroke(); ctx.setLineDash([]);
   if (!wart.length) return;
   ctx.strokeStyle = C.akcent; ctx.lineWidth = 2.2; ctx.beginPath();
@@ -388,16 +463,18 @@ function krok1() {
   document.getElementById("rek1").textContent = rekord.toFixed(4);
   wykresDanych(p1, a, b, { bledy: true, cien: pokazano ? [bestA, bestB] : null });
   const k = document.getElementById("kom1");
-  if (L < bestL * 1.15) { k.textContent = "Świetnie! Lepiej się prawie nie da."; k.className = "komunikat ok"; }
-  else if (L < 0.05) { k.textContent = "Bardzo blisko — popraw jeszcze trochę."; k.className = "komunikat"; }
+  if (L < bestL * 1.15) { k.textContent = T("Świetnie! Lepiej się prawie nie da.", "Excellent! It hardly gets any better."); k.className = "komunikat ok"; }
+  else if (L < 0.05) { k.textContent = T("Bardzo blisko — popraw jeszcze trochę.", "Very close — improve it a little more."); k.className = "komunikat"; }
   else { k.textContent = ""; k.className = "komunikat"; }
 }
 s_a.addEventListener("input", krok1); s_b.addEventListener("input", krok1);
-document.getElementById("pokazNajlepsza").addEventListener("click", e => {
-  pokazano = true; e.target.disabled = true;
-  e.target.textContent = `Najlepsza: a = ${bestA.toFixed(2)}, b = ${bestB.toFixed(2)}, błąd = ${bestL.toFixed(4)}`;
-  krok1();
-});
+const przNajl = document.getElementById("pokazNajlepsza");
+function napisNajl() {
+  przNajl.textContent = pokazano
+    ? T(`Najlepsza: a = ${bestA.toFixed(2)}, b = ${bestB.toFixed(2)}, błąd = ${bestL.toFixed(4)}`, `Best: a = ${bestA.toFixed(2)}, b = ${bestB.toFixed(2)}, error = ${bestL.toFixed(4)}`)
+    : T("Pokaż najlepszą możliwą prostą", "Show the best possible line");
+}
+przNajl.addEventListener("click", () => { pokazano = true; przNajl.disabled = true; napisNajl(); krok1(); });
 krok1();
 
 // ================= KROK 2 =================
@@ -422,15 +499,16 @@ function krok(ile) {
   }
   rysuj2();
 }
-function stopAnim() { if (anim) { clearInterval(anim); anim = null; document.getElementById("kAnim").textContent = "Animuj do 200 kroków"; } }
+function stopAnim() { if (anim) { clearInterval(anim); anim = null; } napisAnim(); }
+function napisAnim() { document.getElementById("kAnim").textContent = anim ? T("Zatrzymaj", "Stop") : T("Animuj do 200 kroków", "Animate up to 200 steps"); }
 document.getElementById("k1").onclick = () => { stopAnim(); krok(1); };
 document.getElementById("k10").onclick = () => { stopAnim(); krok(10); };
 document.getElementById("kReset").onclick = () => { stopAnim(); sc2 = [[0, 0]]; rysuj2(); };
 document.getElementById("kMoja").onclick = () => { stopAnim(); sc2 = [[+s_a.value, +s_b.value]]; rysuj2(); };
-document.getElementById("kAnim").onclick = e => {
+document.getElementById("kAnim").onclick = () => {
   if (anim) return stopAnim();
-  e.target.textContent = "Zatrzymaj";
   anim = setInterval(() => { if (sc2.length > 200) return stopAnim(); krok(1); }, 60);
+  napisAnim();
 };
 rysuj2();
 
@@ -450,31 +528,35 @@ function krok3() {
   rysujMape(p3a, tlo3, sc);
   wykresStraty(p3b, L, 50);
   const k = document.getElementById("kom3");
-  if (ost > L[0]) { k.textContent = `η = ${pl(eta.toFixed(2))}: uczenie się rozbiega — błąd rośnie z każdym krokiem.`; k.className = "komunikat zle"; }
-  else if (ost < bestL * 1.05) { k.textContent = `η = ${pl(eta.toFixed(2))}: model dochodzi do dna doliny.`; k.className = "komunikat ok"; }
-  else if (eta < 0.2) { k.textContent = `η = ${pl(eta.toFixed(2))}: idzie w dobrą stronę, ale bardzo wolno — 50 kroków to za mało.`; k.className = "komunikat"; }
-  else { k.textContent = `η = ${pl(eta.toFixed(2))}: skacze z jednego zbocza na drugie — jeszcze się nie rozbiega, ale zbliża się powoli.`; k.className = "komunikat"; }
+  const e2 = pl(eta.toFixed(2));
+  if (ost > L[0]) { k.textContent = T(`η = ${e2}: uczenie się rozbiega — błąd rośnie z każdym krokiem.`, `η = ${e2}: learning diverges — the error grows with every step.`); k.className = "komunikat zle"; }
+  else if (ost < bestL * 1.05) { k.textContent = T(`η = ${e2}: model dochodzi do dna doliny.`, `η = ${e2}: the model reaches the bottom of the valley.`); k.className = "komunikat ok"; }
+  else if (eta < 0.2) { k.textContent = T(`η = ${e2}: idzie w dobrą stronę, ale bardzo wolno — 50 kroków to za mało.`, `η = ${e2}: it goes in the right direction, but very slowly — 50 steps are not enough.`); k.className = "komunikat"; }
+  else { k.textContent = T(`η = ${e2}: skacze z jednego zbocza na drugie — jeszcze się nie rozbiega, ale zbliża się powoli.`, `η = ${e2}: it jumps from one slope to the other — it does not diverge yet, but it gets closer slowly.`); k.className = "komunikat"; }
 }
 s_e.addEventListener("input", krok3);
 document.querySelectorAll("[data-eta]").forEach(bt => bt.onclick = () => { s_e.value = bt.dataset.eta; krok3(); });
-document.getElementById("sprawdz").onclick = () => {
+let ostSpr = false;
+document.getElementById("sprawdz").onclick = () => { ostSpr = true; sprawdzEta(); };
+function sprawdzEta() {
+  if (!ostSpr) return;
   const g = parseFloat(String(document.getElementById("zgad").value).replace(",", "."));
   const k = document.getElementById("kom3b"), gr = Math.floor(ETA_MAX * 100) / 100;
-  if (!isFinite(g)) { k.textContent = "Wpisz liczbę."; k.className = "komunikat"; return; }
-  if (Math.abs(g - gr) < 0.005) { k.textContent = `Tak! Granica to ok. ${pl(ETA_MAX.toFixed(3))}. Powyżej uczenie się rozbiega.`; k.className = "komunikat ok"; }
-  else if (g < gr) { k.textContent = "Przy tej wartości uczenie jeszcze działa. Spróbuj większej."; k.className = "komunikat zle"; }
-  else { k.textContent = "Przy tej wartości uczenie już się rozbiega. Spróbuj mniejszej."; k.className = "komunikat zle"; }
-};
+  if (!isFinite(g)) { k.textContent = T("Wpisz liczbę.", "Enter a number."); k.className = "komunikat"; return; }
+  if (Math.abs(g - gr) < 0.005) { k.textContent = T(`Tak! Granica to ok. ${pl(ETA_MAX.toFixed(3))}. Powyżej uczenie się rozbiega.`, `Yes! The limit is about ${pl(ETA_MAX.toFixed(3))}. Above it, learning diverges.`); k.className = "komunikat ok"; }
+  else if (g < gr) { k.textContent = T("Przy tej wartości uczenie jeszcze działa. Spróbuj większej.", "At this value learning still works. Try a larger one."); k.className = "komunikat zle"; }
+  else { k.textContent = T("Przy tej wartości uczenie już się rozbiega. Spróbuj mniejszej.", "At this value learning already diverges. Try a smaller one."); k.className = "komunikat zle"; }
+}
 krok3();
 
 // ================= KROK 4 =================
 const liczba = s => parseFloat(String(s).replace(/\s/g, "").replace(",", ".").replace("·10^", "e").replace("×10^", "e"));
-const potega = v => { if (!isFinite(v) || v <= 0) return "–"; const e = Math.floor(Math.log10(v)), m = v / 10 ** e; return `${m.toFixed(2).replace(".", ",")} · 10${String(e).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c] ?? "⁻").join("")}`; };
+const potega = v => { if (!isFinite(v) || v <= 0) return "–"; const e = Math.floor(Math.log10(v)), m = v / 10 ** e; return `${pl(m.toFixed(2))} · 10${String(e).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c] ?? "⁻").join("")}`; };
 function czas(s) {
   if (!isFinite(s)) return "–";
-  const jedn = [["lat", 3.156e7], ["dni", 86400], ["godz.", 3600], ["min", 60], ["s", 1]];
-  for (const [n, w] of jedn) if (s >= w) { const v = s / w; return (v >= 100 ? Math.round(v).toLocaleString("pl-PL") : v.toFixed(1).replace(".", ",")) + " " + n; }
-  return s < 1e-3 ? "poniżej 1 ms" : (s * 1000).toFixed(1).replace(".", ",") + " ms";
+  const jedn = [[T("lat", "years"), 3.156e7], [T("dni", "days"), 86400], [T("godz.", "h"), 3600], ["min", 60], ["s", 1]];
+  for (const [n, w] of jedn) if (s >= w) { const v = s / w; return (v >= 100 ? Math.round(v).toLocaleString(KA.L === "en" ? "en-GB" : "pl-PL") : pl(v.toFixed(1))) + " " + n; }
+  return s < 1e-3 ? T("poniżej 1 ms", "under 1 ms") : pl((s * 1000).toFixed(1)) + " ms";
 }
 function krok4() {
   const N = liczba(document.getElementById("kN").value), D = liczba(document.getElementById("kD").value), S = +document.getElementById("kS").value;
@@ -484,7 +566,12 @@ function krok4() {
 }
 ["kN", "kD", "kS"].forEach(id => document.getElementById(id).addEventListener("input", krok4));
 document.getElementById("pGpt3").onclick = () => { document.getElementById("kN").value = "175e9"; document.getElementById("kD").value = "300e9"; krok4(); };
-krok4();
+const SPRZET = [["laptop (ok. 10¹² operacji/s)", "laptop (about 10¹² operations/s)"], ["jedna karta GPU do AI (ok. 10¹⁵ operacji/s)", "one AI GPU (about 10¹⁵ operations/s)"], ["10 000 takich kart (ok. 10¹⁹ operacji/s)", "10,000 such GPUs (about 10¹⁹ operations/s)"]];
+KA.naZmiane(L => {
+  [...document.getElementById("kS").options].forEach((o, k) => o.textContent = SPRZET[k][L === "en" ? 1 : 0]);
+  napisNajl(); napisAnim(); krok1(); rysuj2(); krok3(); sprawdzEta(); krok4();
+});
+KA.start();
 </script>
 </body>
 </html>

@@ -33,7 +33,11 @@
   .streszczenie span.zd.chybione { background: var(--akcent-jasny); box-shadow: inset 0 -2px 0 var(--czerwony); }
   .streszczenie span.zd.pominiete { box-shadow: inset 0 -3px 0 var(--czerwony); }
   .prace li { margin: 0.7rem 0; }
-  textarea.szablon { width: 100%; min-height: 15rem; font-family: var(--mono); font-size: 0.85rem; padding: 0.7rem; border: 1.5px solid var(--linia); border-radius: 5px; }
+  .notatka .pole { margin: 0.8rem 0; }
+  .notatka label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+  .notatka textarea, .notatka input { width: 100%; font: inherit; font-size: 0.98rem; padding: 0.5rem 0.6rem; border: 1.5px solid var(--linia); border-radius: 5px; resize: vertical; }
+  .notatka textarea:focus, .notatka input:focus { outline: 2px solid var(--granat); border-color: var(--granat); }
+  .notatka .stan { font-size: 0.85rem; color: var(--szary); }
 </style>
 </head>
 <body>
@@ -187,10 +191,15 @@
 <!-- ============================================================ -->
 <section id="notatka">
   <h2><span class="krok"><span data-l="pl">Krok 5</span><span data-l="en">Step 5</span></span><span data-l="pl">Notatka w 5 minut</span><span data-l="en">A 5-minute note</span></h2>
-  <p data-l="pl">Skopiuj szablon do swoich notatek albo do wpisu w menedżerze bibliografii (np. Zotero). Przy każdej liczbie zapisuj, <strong>skąd</strong> jest.</p>
-  <p data-l="en">Copy the template into your notes or into a reference manager entry (e.g. Zotero). For every number, write down <strong>where</strong> it comes from.</p>
-  <textarea class="szablon" id="szablon" readonly></textarea>
-  <div class="przyciski"><button id="kopiuj"></button></div>
+  <p data-l="pl">Wypełnij notatkę tutaj. Tekst zapisuje się automatycznie <strong>tylko w tej przeglądarce</strong> (nikt inny go nie widzi). Gotową notatkę pobierz jako plik albo skopiuj do swoich notatek lub menedżera bibliografii (np. Zotero). Przy każdej liczbie zapisuj, <strong>skąd</strong> jest.</p>
+  <p data-l="en">Fill in the note here. Your text is saved automatically <strong>only in this browser</strong> (nobody else can see it). Download the finished note as a file or copy it into your notes or a reference manager (e.g. Zotero). For every number, write down <strong>where</strong> it comes from.</p>
+  <div class="panel notatka" id="notatkaPola"></div>
+  <div class="przyciski" style="align-items:center">
+    <button class="glowny" id="pobierzNot"></button>
+    <button id="kopiuj"></button>
+    <button id="wyczyscNot"></button>
+    <span class="stan" id="stanNot" aria-live="polite"></span>
+  </div>
 </section>
 
 <!-- ============================================================ -->
@@ -264,7 +273,11 @@ const T = {
     ],
     strWynik: (t, z) => `Znalezione błędy: ${t} z 3` + (z ? `, zdania poprawne oznaczone jako błędne: ${z}.` : "."),
     strLegenda: "Zielone — trafione, różowe — poprawne zdania oznaczone jako błędne, czerwone podkreślenie — pominięty błąd.",
-    kopiuj: "Kopiuj szablon", skopiowano: "Skopiowano", zaznaczono: "Zaznaczono — Ctrl+C",
+    kopiuj: "Kopiuj notatkę", skopiowano: "Skopiowano", zaznaczono: "Skopiuj ręcznie: zaznacz pole i naciśnij Ctrl+C",
+    pobierz: "Pobierz notatkę (.md)", wyczysc: "Wyczyść", wyczyscPewno: "Na pewno? Kliknij jeszcze raz",
+    zapisano: "Zapisano w przeglądarce", brakPamieci: "Przeglądarka nie pozwala zapisywać — pobierz notatkę przed zamknięciem strony",
+    notPola: ["Dane bibliograficzne (autorzy, rok, tytuł, czasopismo/konferencja, tom(numer), strony, DOI)", "Główne twierdzenie (jedno zdanie, swoimi słowami)", "Na czym oparte (dane, metoda, miara, z czym porównano)", "Ograniczenia (podane przez autorów / zauważone przeze mnie)", "Moja ocena (co mocne, co słabe)", "Do zacytowania — i skąd dokładnie (sekcja, strona, rysunek, tabela)", "Do przeczytania z bibliografii"],
+    notTytul: "Krótki tytuł notatki (np. Zech i in. 2018 — pneumonia)", notBezTytulu: "Notatka z pracy",
     SZABLON: `# [Autorzy, rok] — [skrócony tytuł]
 
 Dane bibliograficzne:
@@ -323,7 +336,11 @@ Do przeczytania z bibliografii:
     ],
     strWynik: (t, z) => `Errors found: ${t} of 3` + (z ? `; correct sentences marked as wrong: ${z}.` : "."),
     strLegenda: "Green — found, pink — correct sentences marked as wrong, red underline — missed error.",
-    kopiuj: "Copy template", skopiowano: "Copied", zaznaczono: "Selected — Ctrl+C",
+    kopiuj: "Copy note", skopiowano: "Copied", zaznaczono: "Copy manually: select the field and press Ctrl+C",
+    pobierz: "Download note (.md)", wyczysc: "Clear", wyczyscPewno: "Are you sure? Click again",
+    zapisano: "Saved in this browser", brakPamieci: "This browser does not allow saving — download the note before closing the page",
+    notPola: ["Bibliographic data (authors, year, title, journal/conference, volume(issue), pages, DOI)", "Main claim (one sentence, in your own words)", "What it rests on (data, method, metric, comparison)", "Limitations (given by the authors / noticed by me)", "My assessment (strengths, weaknesses)", "To cite — and exactly where from (section, page, figure, table)", "To read from the references"],
+    notTytul: "Short note title (e.g. Zech et al. 2018 — pneumonia)", notBezTytulu: "Note on a paper",
     SZABLON: `# [Authors, year] — [short title]
 
 Bibliographic data:
@@ -498,12 +515,49 @@ function rysujStr() {
 $("sprawdzStr").onclick = () => { sprawdzoneStr = true; rysujStr(); };
 $("resetStr").onclick = () => { sprawdzoneStr = false; wybraneStr = new Set(); rysujStr(); };
 
-// ================= szablon =================
+// ================= notatka (zapis tylko w przeglądarce) =================
+const KLUCZ_NOT = "ka-notatka", WIERSZE = [3, 2, 3, 3, 3, 3, 2];
+let notatka = {};
+try { notatka = JSON.parse(localStorage.getItem(KLUCZ_NOT)) || {}; } catch { notatka = {}; }
+function budujNotatke() {
+  const el = $("notatkaPola"), pola = [["tytul", t("notTytul"), 1], ...t("notPola").map((e, k) => ["p" + k, e, WIERSZE[k]])];
+  el.innerHTML = pola.map(([id, e, w]) => `<div class="pole"><label for="not-${id}">${e}</label>${w === 1
+    ? `<input type="text" id="not-${id}" maxlength="200">`
+    : `<textarea id="not-${id}" rows="${w}"></textarea>`}</div>`).join("");
+  for (const [id] of pola) $("not-" + id).value = notatka[id] || "";
+}
+function notatkaMd() {
+  const tyt = (notatka.tytul || "").trim() || t("notBezTytulu");
+  return `# ${tyt}\n\n` + t("notPola").map((e, k) => `## ${e}\n\n${(notatka["p" + k] || "").trim()}\n`).join("\n");
+}
+let zegarNot = null;
+$("notatkaPola").addEventListener("input", (e) => {
+  notatka[e.target.id.replace("not-", "")] = e.target.value;
+  clearTimeout(zegarNot);
+  zegarNot = setTimeout(() => {
+    try { localStorage.setItem(KLUCZ_NOT, JSON.stringify(notatka)); $("stanNot").textContent = "✓ " + t("zapisano"); }
+    catch { $("stanNot").textContent = t("brakPamieci"); }
+  }, 400);
+});
+$("pobierzNot").onclick = () => {
+  const a = document.createElement("a"), nazwa = ((notatka.tytul || "").trim() || t("notBezTytulu")).replace(/[^\p{L}\p{N} ._-]/gu, "").trim().replace(/\s+/g, "-").slice(0, 60) || "notatka";
+  a.href = URL.createObjectURL(new Blob([notatkaMd()], { type: "text/markdown;charset=utf-8" }));
+  a.download = nazwa + ".md"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
 $("kopiuj").onclick = async () => {
   const b = $("kopiuj");
-  try { await navigator.clipboard.writeText($("szablon").value); b.textContent = t("skopiowano"); }
-  catch { $("szablon").select(); b.textContent = t("zaznaczono"); }
-  setTimeout(() => b.textContent = t("kopiuj"), 1800);
+  try { await navigator.clipboard.writeText(notatkaMd()); b.textContent = t("skopiowano"); }
+  catch { b.textContent = t("zaznaczono"); }
+  setTimeout(() => b.textContent = t("kopiuj"), 2200);
+};
+let pewnoNot = false;
+$("wyczyscNot").onclick = () => {
+  const b = $("wyczyscNot");
+  if (!pewnoNot) { pewnoNot = true; b.textContent = t("wyczyscPewno"); setTimeout(() => { pewnoNot = false; b.textContent = t("wyczysc"); }, 4000); return; }
+  pewnoNot = false; notatka = {};
+  try { localStorage.removeItem(KLUCZ_NOT); } catch {}
+  budujNotatke(); b.textContent = t("wyczysc"); $("stanNot").textContent = "";
 };
 
 // ================= przełącznik języka =================
@@ -516,8 +570,8 @@ function ustawJezyk(j, zapisz) {
   etykietaStart(); $("reset").textContent = t("odNowa");
   if ($("komMin").dataset.koniec) $("komMin").textContent = t("koniecMin");
   rysujAbstrakty(); w1(); w2(); w3(); rysujStr();
-  $("szablon").value = t("SZABLON"); $("szablon").setAttribute("aria-label", t("szablonAria"));
-  $("kopiuj").textContent = t("kopiuj");
+  budujNotatke(); $("stanNot").textContent = "";
+  $("kopiuj").textContent = t("kopiuj"); $("pobierzNot").textContent = t("pobierz"); $("wyczyscNot").textContent = t("wyczysc"); pewnoNot = false;
   if (zapisz) {
     try { localStorage.setItem("ka-jezyk", L); } catch {}
     const u = new URL(location.href); if (L === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");

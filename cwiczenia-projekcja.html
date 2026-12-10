@@ -43,16 +43,25 @@
   <div><span data-l="pl">Odpowiadaj na telefonie lub laptopie:</span><span data-l="en">Answer on your phone or laptop:</span><br><span class="adr" id="adr"></span></div>
 </div>
 <script type="module">
-import { SALA, ADRES } from "./cwiczenia.js";
+import { SALA, ADRES_SALI, QR_PASUJE } from "./cwiczenia.js";
 const $ = (id) => document.getElementById(id);
-$("adr").textContent = ADRES + (SALA !== "czytanie" ? "?sala=" + SALA : "");
+$("adr").textContent = ADRES_SALI;
+if (!QR_PASUJE) document.querySelector("#bok img").remove();
+
+// Język: od razu taki jak w panelu (?lang= albo zapamiętany), potem według widoku z panelu.
+function ustawJezyk(l) {
+  document.documentElement.lang = l === "en" ? "en" : "pl";
+  document.title = l === "en" ? "Exercises · projection" : "Ćwiczenia · projekcja";
+}
+let jezyk = new URLSearchParams(location.search).get("lang");
+if (!jezyk) { try { jezyk = localStorage.getItem("ka-jezyk"); } catch { /* brak pamięci przeglądarki */ } }
+ustawJezyk(jezyk);
 
 // Okno nie łączy się z bazą: dostaje gotowy widok od panelu prowadzącego w tej samej przeglądarce.
 const kanal = new BroadcastChannel("ka-cw-projekcja:" + SALA);
 kanal.onmessage = ({ data: d }) => {
   if (!d || d.typ !== "widok") return;
-  document.documentElement.lang = d.lang === "en" ? "en" : "pl";
-  document.title = d.lang === "en" ? "Exercises · projection" : "Ćwiczenia · projekcja";
+  ustawJezyk(d.lang);
   $("ekran").innerHTML = d.html || `<p id="czekaj">${d.lang === "en" ? "The session will start in a moment." : "Za chwilę zaczynamy."}</p>`;
 };
 kanal.postMessage({ typ: "witaj" });

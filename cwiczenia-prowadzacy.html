@@ -104,12 +104,12 @@
   </div>
 </main>
 
-<footer><span data-l="pl">Odpowiedzi są anonimowe. Ukrycie odpowiedzi działa tylko w tym oknie (np. przed projekcją).</span><span data-l="en">Answers are anonymous. Hiding an answer only affects this window (e.g. before projecting).</span></footer>
+<footer><span data-l="pl">Odpowiedzi są anonimowe. Ukrycie odpowiedzi działa tylko na tym komputerze (w panelu i w oknie projekcji) i nie usuwa jej z bazy.</span><span data-l="en">Answers are anonymous. Hiding an answer only affects this computer (the panel and the projection window) and does not delete it from the database.</span></footer>
 
 <script src="jezyk.js"></script>
 <script>KA.start();</script>
 <script type="module">
-import { backend, ZADANIA, KOLEJNOSC, podsumuj, ADRES, DEMO, SALA, D, esc } from "./cwiczenia.js";
+import { backend, ZADANIA, KOLEJNOSC, podsumuj, ADRES_SALI, QR_PASUJE, DEMO, SALA, D, esc } from "./cwiczenia.js";
 
 const $ = (s) => document.querySelector(s);
 const J = () => KA.L === "en" ? 1 : 0;
@@ -152,7 +152,7 @@ $("#wyloguj").onclick = async () => { await B.wyloguj(); location.reload(); };
 
 function start(kto) {
   $("#logowanie").hidden = true; $("#panel").hidden = false;
-  $("#kto").textContent = kto;
+  $("#kto").innerHTML = DEMO ? D(["tryb próbny", "demo mode"]) : esc(kto);
   $("#przyklady").hidden = !DEMO;
   B.sluchajSali((s) => {
     stan = s;
@@ -216,7 +216,7 @@ function rysujWyniki() {
   const el = $("#wyniki"), Z = ZADANIA[widok], P = podsumuj(widok, odp), klucz = $("#pokazKlucz").checked;
   let h = `<h2 style="margin-top:0">${D(Z.nazwa)}</h2>`;
   if (!stan?.runda) { el.innerHTML = h + `<p class="pusto">${D(["Kliknij „Rozpocznij zajęcia”.", "Click “Start the session”."])}</p>`; nadaj({ typ: "widok", html: "", lang: KA.L, qr: true }); return; }
-  if (!P.ile) h += `<div class="qr"><img src="cwiczenia-qr.svg" alt="QR"><div><p style="font-size:1.3em;margin:0"><strong>${ADRES}</strong></p><p class="pusto">${D(["Czekam na odpowiedzi…", "Waiting for answers…"])}</p></div></div>`;
+  if (!P.ile) h += `<div class="qr">${QR_PASUJE ? `<img src="cwiczenia-qr.svg" alt="QR">` : ""}<div><p style="font-size:1.3em;margin:0"><strong>${esc(ADRES_SALI)}</strong></p><p class="pusto">${D(["Czekam na odpowiedzi…", "Waiting for answers…"])}</p></div></div>`;
   if (widok === "decyzja") {
     h += `<div class="slupki">` + Z.opcje.map((o, k) => `<div class="et">${D(o)}</div><div class="tor"><i style="width:${P.ile ? 100 * P.n[k] / P.ile : 0}%"></i></div><div class="wart">${P.n[k]} · ${proc(P.n[k], P.ile)}</div>`).join("") + `</div>`;
     if (P.tlo.length) h += `<p class="pyt">${D(Z.tloPole)}</p>` + P.tlo.map((t, k) => odpowiedz("tlo" + k + t, t)).join("");

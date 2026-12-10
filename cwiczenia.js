@@ -13,8 +13,12 @@ const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 
 export const parametry = new URLSearchParams(location.search);
 export const DEMO = parametry.has("demo");
-export const SALA = (parametry.get("sala") || "czytanie").replace(/[^a-z0-9_-]/gi, "").slice(0, 40) || "czytanie";
+export const SALA_DOMYSLNA = "czytanie";
+export const SALA = (parametry.get("sala") || SALA_DOMYSLNA).replace(/[^a-z0-9_-]/gi, "").slice(0, 40) || SALA_DOMYSLNA;
 export const ADRES = "p4welrog.github.io/ka/cwiczenia.html";
+export const ADRES_SALI = ADRES + (SALA !== SALA_DOMYSLNA ? "?sala=" + SALA : "");
+// cwiczenia-qr.svg koduje adres sali domyślnej — przy innej sali kod QR się nie wyświetla, zostaje sam adres.
+export const QR_PASUJE = SALA === SALA_DOMYSLNA;
 export const MAKS = 800;   // znaków na pole (tak samo w firestore.rules)
 
 // ───────── Treść zadań (z kart do wydruku) ─────────
